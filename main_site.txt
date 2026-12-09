@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>関東フリー切符ナビ（関東1都6県対応版）</title>
-  <!-- Google Search Console 所有権確認用メタタグ -->
-  <meta name="google-site-verification" content="qEQo6vN-E9TEjdcUHJogNHcrHCEptFpb-2Vnf1FfXR8" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>フリー切符ナビ（関東1都6県＋山梨県対応版）</title>
+  <script type="text/javascript" nonce="c87800c74aa046ac8a4553e69fa" src="//injections.adguard.org?ts=1796213684567&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA2ZjYxMTNlYWUxYmUwZDI2MDAwNjYxYTViOWQ4Y2ZhYTA0N2RhZDU4NDcyMDk5NmMSCxIHEP_EqILjGBgB%26filename%3Dv1.18.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="c87800c74aa046ac8a4553e69fa" src="//injections.adguard.org?ts=1796213684567&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.m1_8bO0OT4dV4NEy2GBB0w&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -64,13 +62,13 @@
     <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex items-center gap-2">
-          <span class="text-sky-100 text-xs font-medium">関東1都6県対応版</span>
+          <span class="text-sky-100 text-xs font-medium">関東1都6県＋山梨県対応版</span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold mt-0.5 flex items-center gap-2">
           <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
           </svg>
-          関東フリー切符ナビ
+          フリー切符ナビ
         </h1>
         <p class="text-xs sm:text-sm text-sky-100 mt-0.5">旅行初心者〜中級者のための「失敗しないお得切符」診断</p>
       </div>
@@ -196,7 +194,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
             <span>おすすめのフリー切符</span>
-            <span id="result-badge-count" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">18件</span>
+            <span id="result-badge-count" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">24件</span>
           </h3>
           <span class="text-xs text-slate-500">日程条件＆マッチ度順に表示中</span>
         </div>
@@ -241,11 +239,11 @@
       <p>※記載の料金・条件は目安です。期間限定発売や発駅による料金変動があるため、購入前には各鉄道会社の公式サイトをご確認ください。</p>
       <p class="text-slate-600">
         情報の誤りや掲載内容の修正依頼はこちら：
-        <a href="mailto:support@example.com?subject=%E9%96%A2%E6%9D%B1%E3%83%95%E3%83%AA%E3%83%BC%E5%88%87%E7%AC%A6%E3%83%8A%E3%83%93%20%E4%BF%AE%E6%AD%A3%E4%BE%9D%E9%A0%BC" class="text-sky-700 font-semibold underline hover:text-sky-900">
-          support@example.com
+        <a href="mailto:softwarenetuki2500@gmail.com?subject=%E3%83%95%E3%83%AA%E3%83%BC%E5%88%87%E7%AC%A6%E3%83%8A%E3%83%93%20%E4%BF%AE%E6%AD%A3%E4%BE%9D%E9%A0%BC" class="text-sky-700 font-semibold underline hover:text-sky-900">
+          softwarenetuki2500@gmail.com
         </a>
       </p>
-      <p class="text-slate-400">関東フリー切符ナビ</p>
+      <p class="text-slate-400">フリー切符ナビ</p>
     </div>
   </footer>
 
@@ -278,7 +276,7 @@
     const sanqChibaSchedule = getSanqChibaSchedule();
 
     // ==========================================
-    // マスターデータ（関東1都6県のフリー切符18件）
+    // マスターデータ（関東1都6県＋山梨県のフリー切符24件）
     // ==========================================
     const ticketsData = [
       {
@@ -317,7 +315,7 @@
         id: 3,
         name: "のんびりホリデーSuicaパス",
         railways: "JR東日本（東京近郊エリアの普通・快速列車）",
-        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県"],
+        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県", "山梨県"],
         dayCondition: "weekend_only",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
@@ -545,7 +543,7 @@
         id: 14,
         name: "休日おでかけパス",
         railways: "JR東日本（東京近郊フリーエリア）・りんかい線・東京モノレール",
-        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県"],
+        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県", "山梨県"],
         dayCondition: "weekend_or_designated",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
@@ -644,6 +642,193 @@
         good_point: "NIKKO MaaSで購入するデジタルパス。世界遺産エリアから中禅寺湖・華厳の滝方面まで、対象の鉄道・バスを組み合わせて4日間周遊できます。",
         caution: "表示価格は浅草発の目安です。発駅や季節で価格が異なる場合があり、特急・SL・DLは別料金です。購入画面で対象区間を確認してください。",
         model_course: "東武日光駅 → 日光東照宮 → 中禅寺湖 → 華厳の滝 → 奥日光散策"
+      },
+      {
+        id: 19,
+        name: "富士山・富士五湖パスポート",
+        railways: "富士急バス（河口湖・西湖・鳴沢・精進湖・本栖湖周遊バス、ふじっ湖号ほか）・富士急行線（河口湖〜下吉田間 ※電車セットのみ）",
+        prefectures: ["山梨県"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        fitDurations: [2],
+        style: ["王道観光", "乗り物・景色"],
+        level: "超初心者向け",
+        price: "券種で変動\nバスのみ：大人 3,300円 小児 1,660円\n富士急電車セット：大人 4,700円 小児 2,360円",
+        fareVariants: [
+          {
+            id: "bus",
+            name: "バスのみ",
+            summary: "富士五湖エリアの周遊バス・対象路線バスが2日間乗り放題",
+            area: "河口湖・西湖・鳴沢・精進湖・本栖湖周遊バス、ふじっ湖号、重複区間の富士急路線バス",
+            benefits: ["富士五湖エリアの対象バスが2日間乗り放題", "河口湖遊覧船・パノラマロープウェイ・美術館など周辺施設の優待特典"]
+          },
+          {
+            id: "train_set",
+            name: "富士急電車セット",
+            summary: "対象バス＋富士急行線（河口湖駅〜下吉田駅間）が2日間乗り放題",
+            area: "バスのみの対象区間＋富士急行線（河口湖駅〜下吉田駅間）",
+            benefits: ["対象バス＋富士急行線（河口湖〜下吉田）が2日間乗り放題", "周辺観光施設の割引・優待特典"]
+          }
+        ],
+        fareStations: [
+          { name: "河口湖駅・富士山駅・大月駅（共通価格）", prices: { bus: { adult: 3300, child: 1660 }, train_set: { adult: 4700, child: 2360 } } }
+        ],
+        fareSource: "https://www.fujikyu-railway.jp/ticket/ticket17.php",
+        catchcopy: "1泊2日で富士五湖・忍野八海・新倉山浅間公園を網羅する定番パス",
+        good_point: "河口湖・山中湖・忍野八海など富士五湖の主要スポットを結ぶ周遊バスに2日間乗り放題。電車セットなら下吉田駅（新倉山浅間公園最寄り）への移動もスムーズです。",
+        caution: "富士登山バス・高速バス・富士吉田市内コミュニティバス（タウンスニーカー）は対象外です。大月〜下吉田間の電車運賃は含まれません。",
+        model_course: "1日目：河口湖駅 → パノラマロープウェイ・遊覧船 → 大石公園 / 2日目：忍野八海 → 山中湖 → 下吉田（新倉山浅間公園）"
+      },
+      {
+        id: 20,
+        name: "富士山まるごときっぷ",
+        railways: "富士急行線（河口湖〜下吉田）・富士急バス（河口湖・西湖・本栖湖周遊バス、ふじっ湖号ほか）",
+        prefectures: ["山梨県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
+        style: ["街歩き・グルメ", "王道観光"],
+        level: "超初心者向け",
+        price: "大人 3,000円 小児 2,000円",
+        catchcopy: "電車＆周遊バス乗り放題＋沿線グルメ・お土産引換券つき1日パス",
+        good_point: "河口湖〜下吉田間の電車と富士五湖エリアの周遊バスが1日乗り放題なうえ、提携店舗で使えるお食事・体験・お土産引換券がセットになっています。",
+        caution: "発売日当日のみ有効（前売りなし）。富士山ビュー特急やフジサン特急などの特急列車に乗る場合は別途料金が必要です。",
+        model_course: "10:00 河口湖駅 → 11:00 忍野八海 → 13:30 提携店でランチ引換 → 15:30 下吉田・新倉山浅間公園"
+      },
+      {
+        id: 21,
+        name: "河口湖・西湖・本栖湖エリアPASS",
+        railways: "富士急バス（河口湖周遊バス・西湖周遊バス・鳴沢・精進湖・本栖湖周遊バスほか）",
+        prefectures: ["山梨県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間／2日間有効",
+        fitDurations: [1, 2],
+        style: ["温泉・自然", "乗り物・景色"],
+        level: "超初心者向け",
+        price: "期間・プランで変動\n1日券：大人 1,500円 小児 750円\n2日券：大人 2,000円 小児 1,000円",
+        fareVariants: [
+          {
+            id: "1day",
+            name: "1日券",
+            summary: "河口湖・西湖・精進湖・本栖湖エリアの周遊バスが1日乗り放題",
+            area: "河口湖周遊バス（レッドライン）、西湖周遊バス（グリーンライン）、鳴沢・精進湖・本栖湖周遊バス（ブルーライン）ほか",
+            benefits: ["河口湖・西湖・本栖湖方面の周遊バスが1日乗り降り自由"]
+          },
+          {
+            id: "2day",
+            name: "2日券",
+            summary: "河口湖・西湖・精進湖・本栖湖エリアの周遊バスが2日間乗り放題",
+            area: "河口湖周遊バス（レッドライン）、西湖周遊バス（グリーンライン）、鳴沢・精進湖・本栖湖周遊バス（ブルーライン）ほか",
+            benefits: ["河口湖・西湖・本栖湖方面の周遊バスが連続2日間乗り降り自由"]
+          },
+          {
+            id: "r_coupon",
+            name: "Rクーポン（河口湖周遊パス／2日券）",
+            summary: "2日券＋パノラマロープウェイ往復＋河口湖遊覧船乗船券つき",
+            area: "2日券のバス対象区間＋富士山パノラマロープウェイ＋河口湖遊覧船「天晴」",
+            benefits: ["対象バス2日間乗り放題", "富士山パノラマロープウェイ往復乗車券", "河口湖遊覧船「天晴」乗船券"]
+          }
+        ],
+        fareStations: [
+          { name: "河口湖駅（共通価格）", prices: { "1day": { adult: 1500, child: 750 }, "2day": { adult: 2000, child: 1000 }, r_coupon: { adult: 3300, child: 1650 } } }
+        ],
+        fareSource: "https://www.fujikyubus.co.jp/shuyu",
+        catchcopy: "河口湖美術館・大石公園・富岳風穴・鳴沢氷穴を手軽に巡るバスパス",
+        good_point: "河口湖を中心に西湖・精進湖・本栖湖方面へ伸びる周遊バス（レッド・グリーン・ブルーライン）に特化しており、必要なエリアだけ無駄なく回れます。",
+        caution: "山中湖・忍野八海方面へ行く「ふじっ湖号」や、富士急行線（電車）には乗車できません。",
+        model_course: "09:30 河口湖駅 → 10:15 河口湖美術館・大石公園 → 13:00 富岳風穴・鳴沢氷穴 → 16:00 河口湖駅"
+      },
+      {
+        id: 22,
+        name: "富士吉田・忍野・山中湖エリア共通フリークーポン",
+        railways: "富士急バス（ふじっ湖号・重複区間の富士急路線バス）",
+        prefectures: ["山梨県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間／2日間有効",
+        fitDurations: [1, 2],
+        style: ["温泉・自然", "王道観光"],
+        level: "超初心者向け",
+        price: "期間・プランで変動\n1日券：大人 1,800円 小児 900円\n2日券：大人 2,200円 小児 1,100円",
+        fareVariants: [
+          {
+            id: "1day",
+            name: "1日券",
+            summary: "河口湖駅〜忍野八海〜山中湖エリアのバスが1日乗り放題",
+            area: "ふじっ湖号全区間（河口湖駅・富士山駅・忍野八海・山中湖周辺）および重複区間の路線バス",
+            benefits: ["ふじっ湖号および重複区間の路線バスが1日乗り降り自由", "沿線観光施設の割引特典"]
+          },
+          {
+            id: "2day",
+            name: "2日券",
+            summary: "河口湖駅〜忍野八海〜山中湖エリアのバスが2日間乗り放題",
+            area: "ふじっ湖号全区間（河口湖駅・富士山駅・忍野八海・山中湖周辺）および重複区間の路線バス",
+            benefits: ["ふじっ湖号および重複区間の路線バスが連続2日間乗り降り自由", "沿線観光施設の割引特典"]
+          },
+          {
+            id: "s_coupon",
+            name: "Sクーポン（忍野＆山中湖周遊パス／1日券）",
+            summary: "1日券＋山中湖遊覧船乗船券＋忍野しのびの里入園券つき",
+            area: "1日券の対象バス区間＋山中湖遊覧船「白鳥の湖号」＋忍野しのびの里",
+            benefits: ["対象バス1日乗り放題", "山中湖遊覧船「白鳥の湖号」乗船券", "忍野しのびの里日本庭園入園券"]
+          }
+        ],
+        fareStations: [
+          { name: "河口湖駅・富士山駅・旭日丘（共通価格）", prices: { "1day": { adult: 1800, child: 900 }, "2day": { adult: 2200, child: 1100 }, s_coupon: { adult: 3200, child: 1600 } } }
+        ],
+        fareSource: "https://www.fujikyubus.co.jp/fujikko",
+        catchcopy: "忍野八海と山中湖をメインに楽しむならコスパ抜群の周遊バス券",
+        good_point: "河口湖駅・富士山駅から忍野八海や山中湖へ行く際に便利。遊覧船や忍野しのびの里の入場券がセットになったプランも選べます。",
+        caution: "西湖・本栖湖方面や河口湖北岸（大石公園方面）の周遊バスには乗れません。",
+        model_course: "09:30 富士山駅 → 10:15 忍野八海散策 → 13:00 山中湖・白鳥の湖号乗船 → 15:30 花の都公園"
+      },
+      {
+        id: 23,
+        name: "富士吉田お出かけフリーきっぷ",
+        railways: "富士急行線（発駅〜下吉田・月江寺・富士山間の往復＋3駅間乗り放題）・タウンスニーカー",
+        prefectures: ["山梨県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
+        style: ["街歩き・グルメ", "王道観光"],
+        level: "超初心者向け",
+        price: "発駅により変動\n（大人 510円〜1,850円 小児 360円〜1,020円）",
+        fareVariants: [
+          {
+            id: "standard",
+            name: "富士吉田お出かけフリーきっぷ",
+            summary: "発駅からの往復＋下吉田〜富士山駅間の電車・市内循環バス乗り放題",
+            area: "富士急行線（発駅〜フリー区間の往復＋下吉田・月江寺・富士山駅間）＋富士吉田市内循環バス「タウンスニーカー」",
+            benefits: ["下吉田・月江寺・富士山駅間の電車が1日乗り降り自由", "富士吉田市内循環バス「タウンスニーカー」が1日乗り降り自由"]
+          }
+        ],
+        fareStations: [
+          { name: "大月・上大月", prices: { standard: { adult: 1850, child: 1020 } } },
+          { name: "都留市・谷村町", prices: { standard: { adult: 1230, child: 720 } } },
+          { name: "都留文科大学前・十日市場", prices: { standard: { adult: 1130, child: 670 } } },
+          { name: "富士山・下吉田・富士急ハイランド", prices: { standard: { adult: 510, child: 360 } } },
+          { name: "河口湖", prices: { standard: { adult: 560, child: 390 } } }
+        ],
+        fareSource: "https://www.fujikyu-railway.jp/ticket/ticket07.php",
+        catchcopy: "新倉山浅間公園・本町通り・吉田のうどん巡りに最適な格安きっぷ",
+        good_point: "新倉山浅間公園（忠霊塔）やレトロな本町通り、北口本宮冨士浅間神社など富士吉田市内の街歩き・うどん巡りがワンコイン台から楽しめます。",
+        caution: "利用日当日のみ発売。特急列車に乗る場合は別途特急券が必要です。",
+        model_course: "09:30 下吉田駅・新倉山浅間公園 → 11:30 本町通り散策＆吉田のうどん → 14:00 北口本宮冨士浅間神社"
+      },
+      {
+        id: 24,
+        name: "JR東海 休日乗り放題きっぷ",
+        railways: "JR東海（身延線 富士〜甲府間・東海道線 熱海〜豊橋間・御殿場線 国府津〜沼津間）",
+        prefectures: ["山梨県", "神奈川県"],
+        dayCondition: "jr_central_holiday",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
+        style: ["乗り物・景色", "温泉・自然"],
+        level: "慣れてきた人向け",
+        price: "大人 2,720円 小児 1,360円",
+        catchcopy: "JR身延線で甲府・下部温泉・身延山エリアを1日乗り放題",
+        good_point: "山梨県内のJR身延線（甲府〜十島間）全線に加え、静岡・神奈川方面の東海道線・御殿場線も1日乗り放題。特急券を買い足せば特急「ふじかわ」にも乗れます。",
+        caution: "土休日および年末年始（12/30〜1/3）限定。JR東日本の中央本線（甲府〜大月・新宿方面）には乗車できません。",
+        model_course: "09:00 甲府駅・武田神社 → 11:30 昇仙峡（路線バス別途） → 15:00 下部温泉・身延線車窓旅"
       }
     ];
 
@@ -651,7 +836,7 @@
     // 診断フィルター状態管理
     // ==========================================
     const filterOptions = {
-      area: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県"],
+      area: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県", "山梨県"],
       style: ["すべて", "街歩き・グルメ", "温泉・自然", "乗り物・景色", "王道観光"],
       level: ["すべて", "超初心者向け", "慣れてきた人向け"]
     };
@@ -876,8 +1061,36 @@
         { id: "nakaminato", name: "那珂湊おさかな市場", area: "ひたちなか" },
         { id: "oarai", name: "大洗磯前神社・海岸", area: "大洗" },
         { id: "hitachi", name: "国営ひたち海浜公園", area: "ひたちなか" }
+      ],
+      "山梨県": [
+        { id: "fujiq", name: "富士急ハイランド", area: "富士吉田" },
+        { id: "oshino", name: "忍野八海", area: "忍野" },
+        { id: "kawaguchiko", name: "河口湖・大石公園", area: "富士河口湖" },
+        { id: "yamanakako", name: "山中湖・花の都公園", area: "山中湖" },
+        { id: "arakurayama", name: "新倉山浅間公園（忠霊塔）", area: "富士吉田" },
+        { id: "kitaguchi", name: "北口本宮冨士浅間神社", area: "富士吉田" },
+        { id: "shosenkyo", name: "御岳昇仙峡", area: "甲府" },
+        { id: "isawa", name: "石和温泉郷", area: "笛吹" },
+        { id: "takeda", name: "武田神社", area: "甲府" },
+        { id: "kiyosato", name: "清里高原・萌木の村", area: "北杜" },
+        { id: "fugaku_narusawa", name: "富岳風穴・鳴沢氷穴", area: "鳴沢" }
       ]
     };
+
+    function isJrCentralHolidayPassValid(startDate, duration) {
+      if (!startDate) return true;
+      const [y, m, d] = startDate.split("-").map(Number);
+      for (let i = 0; i < duration; i++) {
+        const date = new Date(y, m - 1, d + i);
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        const weekday = date.getDay();
+        const isHoliday = Boolean(getJapaneseHolidayName(date));
+        const inNewYear = (month === 12 && day >= 30) || (month === 1 && day <= 3);
+        if (!(weekday === 0 || weekday === 6 || isHoliday || inNewYear)) return false;
+      }
+      return true;
+    }
 
     function isHolidayOdekakePassValid(startDate, duration) {
       if (!startDate) return true;
@@ -1149,8 +1362,10 @@
             dateExcludedReason = `利用期間外です。利用可能期間：${periods.map((p) => `${p.start}〜${p.end}`).join("・")}`;
           } else if (ticket.dayCondition === "weekend_only" && schedule.hasWeekday) {
             dateExcludedReason = "選択した日程に「平日」が含まれているため、土日祝・特定日限定のこの切符は利用できません。";
+          } else if (ticket.dayCondition === "jr_central_holiday" && !isJrCentralHolidayPassValid(currentFilters.startDate, currentFilters.duration)) {
+            dateExcludedReason = "JR東海 休日乗り放題きっぷは土休日および年末年始（12/30〜1/3）のみ利用できます（12/29は対象外）。";
           } else if (ticket.dayCondition === "weekend_or_designated" && !isHolidayOdekakePassValid(currentFilters.startDate, currentFilters.duration)) {
-            dateExcludedReason = "休日おでかけパスは土休日、または4/29〜5/5・7/20〜8/31・12/29〜1/3の指定期間に利用できます。";
+            dateExcludedReason = `${ticket.name}は土休日および指定期間（年末年始・長期休み等）に利用できます。`;
           } else if (ticket.dayCondition === "weekday_only" && schedule.hasWeekendOrHoliday) {
             dateExcludedReason = "選択した日程に「土日祝」が含まれているため、平日限定のこの切符は利用できません。";
           }
@@ -1461,7 +1676,7 @@
       if (dayCondition === "weekday_only") {
         return `<span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded-md">平日限定</span>`;
       }
-      if (dayCondition === "weekend_or_designated") {
+      if (dayCondition === "weekend_or_designated" || dayCondition === "jr_central_holiday") {
         return `<span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-0.5 rounded-md">土休日・指定期間</span>`;
       }
       if (dayCondition === "seasonal") {
