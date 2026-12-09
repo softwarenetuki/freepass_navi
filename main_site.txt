@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>関東フリー切符ナビ（プロトタイプ）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f3f7fa;
+      color: #1e293b;
+    }
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .tab-active {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+    .pill-selected {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.2);
+    }
+    .pill-unselected {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .pill-unselected:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="bg-white/20 text-xs font-bold px-2.5 py-0.5 rounded-full tracking-wide">MVPプロトタイプ</span>
+          <span class="text-sky-100 text-xs">関東圏エリア版</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-1 flex items-center gap-2">
+          <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
+          </svg>
+          関東フリー切符ナビ
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100 mt-0.5">旅行初心者〜中級者のための「失敗しないお得切符」診断</p>
+      </div>
+
+      <!-- タブ切り替え -->
+      <nav class="bg-sky-900/30 p-1 rounded-xl flex self-start sm:self-center shrink-0">
+        <button id="tab-btn-diagnosis" onclick="switchTab('diagnosis')" class="tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+          </svg>
+          かんたん診断
+        </button>
+        <button id="tab-btn-database" onclick="switchTab('database')" class="text-white/90 hover:text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          データ一覧（DB）
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+
+    <!-- 通知トースト -->
+    <div id="toast-message" class="hidden fixed bottom-5 right-5 z-50 bg-slate-800 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition-all">
+      <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-text">更新しました</span>
+    </div>
+
+    <!-- ==========================================
+         タブ1: かんたん診断画面
+    ========================================== -->
+    <section id="view-diagnosis" class="space-y-6 animate-fade-in">
+      
+      <!-- 質問パネル -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span class="bg-sky-100 text-sky-700 w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold">Q</span>
+            あなたの旅の希望を教えてください
+          </h2>
+          <button onclick="resetFilters()" class="text-xs text-slate-500 hover:text-sky-600 underline px-2 py-1">
+            条件をリセット
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <!-- 質問1: エリア -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
+              1. どこ方面へ行きたいですか？
+            </label>
+            <div id="filter-area" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- 質問2: 日数 -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
+              2. 旅行の日数は？
+            </label>
+            <div id="filter-days" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- 質問3: テーマ -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
+              3. 今回の旅のテーマは？
+            </label>
+            <div id="filter-style" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- 質問4: 切符の扱い慣れ -->
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
+              4. フリー切符の使い慣れ具合は？
+            </label>
+            <div id="filter-level" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- アクションバー -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-xs text-slate-500">
+            ※選択すると下の「おすすめ切符」がリアルタイムで更新されます
+          </p>
+          <button onclick="scrollToResults()" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+            <span>診断結果を見る（<span id="result-count-btn">8</span>件）</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 診断結果一覧エリア -->
+      <div id="results-section" class="space-y-4 pt-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span>おすすめのフリー切符</span>
+            <span id="result-badge-count" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">8件</span>
+          </h3>
+          <span class="text-xs text-slate-500">マッチ度順に表示中</span>
+        </div>
+
+        <!-- カードコンテナ -->
+        <div id="ticket-cards-container" class="space-y-4">
+          <!-- JSで動的生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         タブ2: データ一覧（スプレッドシート風）画面
+    ========================================== -->
+    <section id="view-database" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+              <span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md text-xs font-bold">DB連携イメージ</span>
+              切符マスターデータ一覧
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              ノーコードツール（Glide等）に読み込むスプレッドシートと同じ構造です。ここからテストデータの追加も試せます。
+            </p>
+          </div>
+          <button onclick="openTicketModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            新しい切符を追加
+          </button>
+        </div>
+
+        <!-- スプレッドシート風テーブル -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 font-semibold">
+                <th class="py-3 px-3 whitespace-nowrap">ID</th>
+                <th class="py-3 px-3 whitespace-nowrap">切符名 (name)</th>
+                <th class="py-3 px-3 whitespace-nowrap">エリア (area)</th>
+                <th class="py-3 px-3 whitespace-nowrap">日数 (days)</th>
+                <th class="py-3 px-3 whitespace-nowrap">テーマ (style)</th>
+                <th class="py-3 px-3 whitespace-nowrap">難易度 (level)</th>
+                <th class="py-3 px-3 whitespace-nowrap">料金目安 (price)</th>
+                <th class="py-3 px-3 whitespace-nowrap text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="database-table-body" class="divide-y divide-slate-200 bg-white">
+              <!-- JSで動的生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+      <p>※記載の料金・条件は2026年時点の目安です。実際の購入前には各鉄道会社の公式サイトをご確認ください。</p>
+      <p class="text-slate-400">関東フリー切符ナビ プロトタイプ</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       切符データ追加・編集モーダル
+  ========================================== -->
+  <div id="ticket-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 my-8 animate-fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="modal-title" class="text-base sm:text-lg font-bold text-slate-800">切符データの編集</h3>
+        <button onclick="closeTicketModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="ticket-form" onsubmit="saveTicketData(event)" class="space-y-4 mt-4 text-xs sm:text-sm">
+        <input type="hidden" id="form-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">切符の名称 *</label>
+            <input type="text" id="form-name" required placeholder="例：東武ワールドスクウェアきっぷ" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">料金目安 *</label>
+            <input type="text" id="form-price" required placeholder="例：浅草発 大人 4,500円" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">エリア分類</label>
+            <select id="form-area" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-sky-500">
+              <option value="都内">都内</option>
+              <option value="都内・関東広域">都内・関東広域</option>
+              <option value="神奈川・湘南">神奈川・湘南</option>
+              <option value="神奈川・箱根">神奈川・箱根</option>
+              <option value="埼玉・秩父">埼玉・秩父</option>
+              <option value="千葉">千葉</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">難易度</label>
+            <select id="form-level" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-sky-500">
+              <option value="超初心者向け">超初心者向け</option>
+              <option value="慣れてきた人向け">慣れてきた人向け</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">対応日数（複数選択可）</label>
+            <div class="flex gap-3 pt-1">
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" name="form-days" value="日帰り" class="rounded text-sky-600" checked />
+                <span>日帰り</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" name="form-days" value="1泊2日" class="rounded text-sky-600" />
+                <span>1泊2日</span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">テーマ（複数選択可）</label>
+            <div class="grid grid-cols-2 gap-1.5 pt-1 text-xs">
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" name="form-style" value="街歩き・グルメ" class="rounded text-sky-600" checked />
+                <span>街歩き・グルメ</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" name="form-style" value="温泉・自然" class="rounded text-sky-600" />
+                <span>温泉・自然</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" name="form-style" value="乗り物・景色" class="rounded text-sky-600" />
+                <span>乗り物・景色</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" name="form-style" value="王道観光" class="rounded text-sky-600" />
+                <span>王道観光</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">一言キャッチコピー *</label>
+          <input type="text" id="form-catchcopy" required placeholder="例：初めてでも迷わず元が取れる王道パス" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">初心者安心ポイント *</label>
+          <textarea id="form-good" rows="2" required placeholder="例：スマホで買えてそのまま改札を通れます。" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-amber-700 mb-1">やりがちな注意点 *</label>
+          <textarea id="form-caution" rows="2" required placeholder="例：特急列車に乗る場合は別途特急券が必要です。" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ざっくりモデルコース *</label>
+          <input type="text" id="form-course" required placeholder="例：10:00 駅到着 → 12:00 ランチ → 15:00 観光" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+          <button type="button" onclick="closeTicketModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 font-medium">
+            キャンセル
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-sm">
+            保存して診断に反映
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 初期マスターデータ（関東圏フリー切符8選）
+    // ==========================================
+    let ticketsData = [
+      {
+        id: 1,
+        name: "東京メトロ24時間券",
+        area: "都内",
+        days: ["日帰り", "1泊2日"],
+        style: ["街歩き・グルメ", "王道観光"],
+        level: "超初心者向け",
+        price: "大人 700円",
+        catchcopy: "4回乗れば元が取れる都内観光の最強パス",
+        good_point: "券売機やQRコードですぐ買えて、使用開始から24時間使えるので1泊2日にも便利。",
+        caution: "都営地下鉄（大江戸線・浅草線など）やJR山手線には乗れません。",
+        model_course: "10:00 浅草散策 → 12:30 銀座ランチ → 15:00 表参道カフェ → 18:00 新宿・渋谷"
+      },
+      {
+        id: 2,
+        name: "東京フリーきっぷ",
+        area: "都内",
+        days: ["日帰り"],
+        style: ["王道観光", "街歩き・グルメ"],
+        level: "超初心者向け",
+        price: "大人 1,720円",
+        catchcopy: "路線図が読めなくても安心！23区内の電車・地下鉄が全部乗れる",
+        good_point: "JR・東京メトロ・都営地下鉄・都バスまで網羅。乗り換え検索で出てきた路線にそのまま乗れるので改札で迷いません。",
+        caution: "1日あたり5〜6回以上乗り降りしないと元が取りにくい少し高めな価格設定。",
+        model_course: "09:30 上野美術館 → 12:00 秋葉原 → 14:30 東京駅・皇居 → 17:00 六本木 → 20:00 お台場方面（新橋経由）"
+      },
+      {
+        id: 3,
+        name: "のんびりホリデーSuicaパス",
+        area: "都内・関東広域",
+        days: ["日帰り"],
+        style: ["乗り物・景色", "王道観光"],
+        level: "慣れてきた人向け",
+        price: "大人 2,850円",
+        catchcopy: "手持ちのSuicaがそのまま関東広域パスに変身",
+        good_point: "モバイルSuicaや券売機で手持ちのSuicaに搭載可能。鎌倉・高尾山・川越・成田など少し遠くへ行くならこれ。",
+        caution: "土日祝・長期休み限定。平日には使えず、新幹線も乗れません。",
+        model_course: "09:00 新宿発 → 10:30 高尾山ハイキング → 15:00 立川・吉祥寺散策 → 19:00 帰路"
+      },
+      {
+        id: 4,
+        name: "江の島・鎌倉フリーパス",
+        area: "神奈川・湘南",
+        days: ["日帰り"],
+        style: ["王道観光", "街歩き・グルメ"],
+        level: "超初心者向け",
+        price: "新宿発 大人 1,640円（発駅により異なる）",
+        catchcopy: "初めての鎌倉・江ノ島ならこれ1枚で完結",
+        good_point: "小田急線の往復＋江ノ電全線乗り放題がセット。スマホ（EMot）でも買えて、沿線施設の割引特典も豊富。",
+        caution: "特急ロマンスカーに乗る場合は、別途特急券の購入が必要です。",
+        model_course: "09:30 鎌倉駅 → 11:00 長谷寺・大仏 → 13:30 鎌倉高校前 → 15:00 江の島散策・夕日"
+      },
+      {
+        id: 5,
+        name: "みさきまぐろきっぷ",
+        area: "神奈川・湘南",
+        days: ["日帰り"],
+        style: ["街歩き・グルメ", "王道観光"],
+        level: "超初心者向け",
+        price: "品川発 デジタル 3,850円〜5,000円（時期により変動）",
+        catchcopy: "電車＋バス＋まぐろ食事券＋お土産券が全部セット",
+        good_point: "手ぶら感覚で三浦半島のグルメ旅が楽しめます。デジタルきっぷなら利用日に応じてお得に購入可能。",
+        caution: "人気店はランチ時に混雑し、店舗によって定休日も異なるため候補を2〜3個決めておくのが安心。",
+        model_course: "10:00 三崎口駅 → 11:00 三崎港でまぐろ丼 → 13:30 城ヶ島ハイキング → 16:00 お土産引き換え"
+      },
+      {
+        id: 6,
+        name: "箱根フリーパス",
+        area: "神奈川・箱根",
+        days: ["1泊2日", "日帰り"],
+        style: ["温泉・自然", "乗り物・景色"],
+        level: "超初心者向け",
+        price: "新宿発 2日間 大人 7,100円",
+        catchcopy: "登山電車・ロープウェイ・海賊船など8種類の乗り物が乗り放題",
+        good_point: "箱根ゴールデンコースを回るなら圧倒的にお得。移動そのものがアトラクションになり、約70施設の優待もつきます。",
+        caution: "基本は2日間有効（1日券なし）。ロマンスカーは別途特急券が必要で、伊豆箱根バスには乗れません。",
+        model_course: "1日目：箱根湯本 → 登山電車 → 強羅 → ロープウェイ（大涌谷） → 海賊船 → 芦ノ湖泊 / 2日目：箱根神社 → 湯本温泉"
+      },
+      {
+        id: 7,
+        name: "秩父フリーきっぷ",
+        area: "埼玉・秩父",
+        days: ["日帰り", "1泊2日"],
+        style: ["温泉・自然", "街歩き・グルメ"],
+        level: "超初心者向け",
+        price: "池袋発 大人 2,540円（発駅により異なる）",
+        catchcopy: "都心から約1時間半で行ける自然＆パワースポット旅",
+        good_point: "西武線の往復と秩父エリア（長瀞〜三峰口）の乗り放題が2日間有効。日帰りでも1泊でも使いやすいです。",
+        caution: "特急ラビューに乗る場合は別途特急券が必要。券売機での当日購入は16:00まで。",
+        model_course: "09:30 西武秩父駅 → 10:30 秩父神社・番場通り食べ歩き → 13:30 長瀞ラインくだり → 16:30 駅前温泉"
+      },
+      {
+        id: 8,
+        name: "サンキューちばフリーパス",
+        area: "千葉",
+        days: ["1泊2日"],
+        style: ["乗り物・景色", "温泉・自然"],
+        level: "慣れてきた人向け",
+        price: "大人 4,170円",
+        catchcopy: "千葉県内のJR・ローカル線・フェリーまで2日間乗り放題",
+        good_point: "房総半島をぐるっと一周したい中級者にも人気。小湊鉄道やいすみ鉄道などのローカル線や東京湾フェリーも対象。",
+        caution: "通年販売ではなく期間限定発売（秋や早春など）のため、旅行時期に発売されているか事前確認が必須。",
+        model_course: "1日目：千葉駅 → 内房線で館山・南房総泊 / 2日目：鴨川 → いすみ鉄道・小湊鉄道横断 → 千葉駅"
+      }
+    ];
+
+    // ==========================================
+    // 診断フィルター状態管理
+    // ==========================================
+    const filterOptions = {
+      area: ["すべて", "都内", "神奈川・湘南", "千葉・埼玉・箱根"],
+      days: ["指定なし", "日帰り", "1泊2日以上"],
+      style: ["指定なし", "街歩き・グルメ", "温泉・自然", "乗り物・景色", "王道観光"],
+      level: ["指定なし", "超初心者向け", "慣れてきた人向け"]
+    };
+
+    let currentFilters = {
+      area: "すべて",
+      days: "指定なし",
+      style: "指定なし",
+      level: "指定なし"
+    };
+
+    // ==========================================
+    // 初期化処理
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFilterButtons();
+      runDiagnosis();
+      renderDatabaseTable();
+    });
+
+    // ==========================================
+    // タブ切り替え
+    // ==========================================
+    function switchTab(tabName) {
+      const diagView = document.getElementById("view-diagnosis");
+      const dbView = document.getElementById("view-database");
+      const diagBtn = document.getElementById("tab-btn-diagnosis");
+      const dbBtn = document.getElementById("tab-btn-database");
+
+      if (tabName === "diagnosis") {
+        diagView.classList.remove("hidden");
+        dbView.classList.add("hidden");
+        diagBtn.classList.add("tab-active");
+        diagBtn.classList.remove("text-white/90");
+        dbBtn.classList.remove("tab-active");
+        dbBtn.classList.add("text-white/90");
+      } else {
+        diagView.classList.add("hidden");
+        dbView.classList.remove("hidden");
+        dbBtn.classList.add("tab-active");
+        dbBtn.classList.remove("text-white/90");
+        diagBtn.classList.remove("tab-active");
+        diagBtn.classList.add("text-white/90");
+        renderDatabaseTable();
+      }
+    }
+
+    // ==========================================
+    // フィルターUIの描画と操作
+    // ==========================================
+    function renderFilterButtons() {
+      Object.keys(filterOptions).forEach((key) => {
+        const container = document.getElementById(`filter-${key}`);
+        container.innerHTML = "";
+
+        filterOptions[key].forEach((option) => {
+          const isSelected = currentFilters[key] === option;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = option;
+          btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ${
+            isSelected ? "pill-selected" : "pill-unselected"
+          }`;
+          btn.onclick = () => {
+            currentFilters[key] = option;
+            renderFilterButtons();
+            runDiagnosis();
+          };
+          container.appendChild(btn);
+        });
+      });
+    }
+
+    function resetFilters() {
+      currentFilters = {
+        area: "すべて",
+        days: "指定なし",
+        style: "指定なし",
+        level: "指定なし"
+      };
+      renderFilterButtons();
+      runDiagnosis();
+      showToast("条件をリセットしました");
+    }
+
+    function scrollToResults() {
+      document.getElementById("results-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ==========================================
+    // 診断ロジック＆マッチングスコア計算
+    // ==========================================
+    function runDiagnosis() {
+      const container = document.getElementById("ticket-cards-container");
+      const countBtn = document.getElementById("result-count-btn");
+      const badgeCount = document.getElementById("result-badge-count");
+
+      // アクティブな条件数をカウント
+      let activeCriteriaCount = 0;
+      if (currentFilters.area !== "すべて") activeCriteriaCount++;
+      if (currentFilters.days !== "指定なし") activeCriteriaCount++;
+      if (currentFilters.style !== "指定なし") activeCriteriaCount++;
+      if (currentFilters.level !== "指定なし") activeCriteriaCount++;
+
+      // 各切符のスコアを計算
+      const scoredTickets = ticketsData.map((ticket) => {
+        let matchedCount = 0;
+        let areaMismatch = false;
+
+        // 1. エリア判定
+        if (currentFilters.area !== "すべて") {
+          if (currentFilters.area === "都内") {
+            if (ticket.area.includes("都内")) matchedCount++;
+            else areaMismatch = true;
+          } else if (currentFilters.area === "神奈川・湘南") {
+            if (ticket.area === "神奈川・湘南" || ticket.area.includes("広域")) matchedCount++;
+            else areaMismatch = true;
+          } else if (currentFilters.area === "千葉・埼玉・箱根") {
+            if (["千葉", "埼玉・秩父", "神奈川・箱根"].includes(ticket.area) || ticket.area.includes("広域")) {
+              matchedCount++;
+            } else {
+              areaMismatch = true;
+            }
+          }
+        }
+
+        // 2. 日数判定
+        if (currentFilters.days !== "指定なし") {
+          const targetDay = currentFilters.days === "1泊2日以上" ? "1泊2日" : "日帰り";
+          if (ticket.days.includes(targetDay)) matchedCount++;
+        }
+
+        // 3. テーマ判定
+        if (currentFilters.style !== "指定なし") {
+          if (ticket.style.includes(currentFilters.style)) matchedCount++;
+        }
+
+        // 4. 難易度判定
+        if (currentFilters.level !== "指定なし") {
+          if (ticket.level === currentFilters.level) matchedCount++;
+        }
+
+        // マッチ度（%）の算出
+        let matchPercent = 100;
+        if (activeCriteriaCount > 0) {
+          matchPercent = Math.round((matchedCount / activeCriteriaCount) * 100);
+        }
+
+        return {
+          ...ticket,
+          matchedCount,
+          matchPercent,
+          areaMismatch
+        };
+      });
+
+      // フィルタリングとソート：
+      // 条件指定がある場合、マッチ度0%やエリア明確不一致は除外しつつ、関連度の高い順に並べる
+      let filtered = scoredTickets;
+      if (activeCriteriaCount > 0) {
+        filtered = scoredTickets.filter((t) => t.matchedCount > 0 && !t.areaMismatch);
+      }
+
+      filtered.sort((a, b) => {
+        if (b.matchPercent !== a.matchPercent) return b.matchPercent - a.matchPercent;
+        return a.id - b.id;
+      });
+
+      // 件数表示更新
+      countBtn.textContent = filtered.length;
+      badgeCount.textContent = `${filtered.length}件`;
+
+      // 結果が0件の場合
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
+            <div class="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h4 class="font-bold text-slate-700">条件にぴったりの切符が見つかりませんでした</h4>
+            <p class="text-xs sm:text-sm text-slate-500">「テーマ」や「切符の扱い慣れ」を「指定なし」にすると候補が広がります。</p>
+            <button onclick="resetFilters()" class="mt-2 bg-sky-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-sky-700">
+              すべての条件をリセット
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // カード描画
+      container.innerHTML = filtered
+        .map((ticket, index) => {
+          // マッチ度バッジの色と文言
+          let matchBadgeHtml = "";
+          if (activeCriteriaCount === 0) {
+            matchBadgeHtml = `<span class="bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold px-2.5 py-1 rounded-full">定番おすすめ</span>`;
+          } else if (ticket.matchPercent === 100) {
+            matchBadgeHtml = `<span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-xs flex items-center gap-1">★ マッチ度 100%</span>`;
+          } else {
+            matchBadgeHtml = `<span class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">マッチ度 ${ticket.matchPercent}%</span>`;
+          }
+
+          // 難易度バッジ
+          const levelBadgeClass =
+            ticket.level === "超初心者向け"
+              ? "bg-teal-50 text-teal-700 border-teal-200"
+              : "bg-indigo-50 text-indigo-700 border-indigo-200";
+
+          return `
+            <article class="bg-white rounded-2xl shadow-sm border ${
+              ticket.matchPercent === 100 && activeCriteriaCount > 0
+                ? "border-emerald-300 ring-2 ring-emerald-500/10"
+                : "border-slate-200/90"
+            } overflow-hidden transition-all hover:shadow-md animate-fade-in">
+              
+              <!-- カード上部ヘッダー -->
+              <div class="p-5 sm:p-6 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${matchBadgeHtml}
+                    <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.area)}</span>
+                    <span class="border ${levelBadgeClass} text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.level)}</span>
+                  </div>
+                  <div class="text-xs text-slate-500 font-medium">
+                    対象：${ticket.days.map(escapeHtml).join(" / ")}
+                  </div>
+                </div>
+
+                <!-- 切符名と価格 -->
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 mt-2">
+                  <h4 class="text-lg sm:text-xl font-bold text-slate-900">
+                    ${escapeHtml(ticket.name)}
+                  </h4>
+                  <div class="text-sm sm:text-base font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-lg self-start sm:self-auto shrink-0">
+                    ${escapeHtml(ticket.price)}
+                  </div>
+                </div>
+
+                <!-- 一言キャッチコピー -->
+                <p class="mt-3 text-sm sm:text-base font-bold text-slate-800 bg-gradient-to-r from-sky-50 to-transparent border-l-4 border-sky-500 pl-3 py-1.5 rounded-r-lg">
+                  「${escapeHtml(ticket.catchcopy)}」
+                </p>
+
+                <!-- テーマタグ -->
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  ${ticket.style
+                    .map(
+                      (s) =>
+                        `<span class="text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md"># ${escapeHtml(s)}</span>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <!-- 詳細情報グリッド -->
+              <div class="px-5 sm:px-6 pb-5 sm:pb-6 space-y-3">
+                
+                <!-- 初心者安心ポイント -->
+                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5">
+                  <div class="flex items-center gap-1.5 text-emerald-800 font-bold text-xs sm:text-sm mb-1">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    初心者安心ポイント
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    ${escapeHtml(ticket.good_point)}
+                  </p>
+                </div>
+
+                <!-- やりがちな注意点（警告ボックス） -->
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-3.5">
+                  <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs sm:text-sm mb-1">
+                    <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    ここだけ注意！（罠の回避）
+                  </div>
+                  <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                    ${escapeHtml(ticket.caution)}
+                  </p>
+                </div>
+
+                <!-- ざっくりモデルコース -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                  <div class="flex items-center gap-1.5 text-slate-700 font-bold text-xs sm:text-sm mb-1">
+                    <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    元が取れるざっくりモデルコース
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    ${escapeHtml(ticket.model_course)}
+                  </p>
+                </div>
+
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // ==========================================
+    // データ一覧（スプレッドシート風）描画・編集
+    // ==========================================
+    function renderDatabaseTable() {
+      const tbody = document.getElementById("database-table-body");
+      tbody.innerHTML = ticketsData
+        .map(
+          (t) => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-3 font-mono text-slate-400">${t.id}</td>
+            <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(t.name)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs">${escapeHtml(t.area)}</span>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap text-slate-600">${t.days.map(escapeHtml).join(", ")}</td>
+            <td class="py-3 px-3 text-slate-600 max-w-[160px] truncate">${t.style.map(escapeHtml).join(", ")}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="text-xs px-2 py-0.5 rounded ${
+                t.level === "超初心者向け" ? "bg-teal-50 text-teal-700" : "bg-indigo-50 text-indigo-700"
+              }">${escapeHtml(t.level)}</span>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap text-slate-700">${escapeHtml(t.price)}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-center">
+              <button onclick="openTicketModal(${t.id})" class="text-sky-600 hover:text-sky-800 font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-sky-50 transition-colors">
+                編集
+              </button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    // ==========================================
+    // モーダル操作（新規追加・編集）
+    // ==========================================
+    function openTicketModal(id = null) {
+      const modal = document.getElementById("ticket-modal");
+      const title = document.getElementById("modal-title");
+      const form = document.getElementById("ticket-form");
+      form.reset();
+
+      if (id) {
+        const ticket = ticketsData.find((t) => t.id === id);
+        if (!ticket) return;
+        title.textContent = `切符データの編集（ID: ${ticket.id}）`;
+        document.getElementById("form-id").value = ticket.id;
+        document.getElementById("form-name").value = ticket.name;
+        document.getElementById("form-price").value = ticket.price;
+        document.getElementById("form-area").value = ticket.area;
+        document.getElementById("form-level").value = ticket.level;
+        document.getElementById("form-catchcopy").value = ticket.catchcopy;
+        document.getElementById("form-good").value = ticket.good_point;
+        document.getElementById("form-caution").value = ticket.caution;
+        document.getElementById("form-course").value = ticket.model_course;
+
+        document.querySelectorAll('input[name="form-days"]').forEach((cb) => {
+          cb.checked = ticket.days.includes(cb.value);
+        });
+        document.querySelectorAll('input[name="form-style"]').forEach((cb) => {
+          cb.checked = ticket.style.includes(cb.value);
+        });
+      } else {
+        title.textContent = "新しい切符データを追加";
+        document.getElementById("form-id").value = "";
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeTicketModal() {
+      document.getElementById("ticket-modal").classList.add("hidden");
+    }
+
+    function saveTicketData(event) {
+      event.preventDefault();
+      const idVal = document.getElementById("form-id").value;
+
+      const selectedDays = Array.from(document.querySelectorAll('input[name="form-days"]:checked')).map(
+        (cb) => cb.value
+      );
+      const selectedStyles = Array.from(document.querySelectorAll('input[name="form-style"]:checked')).map(
+        (cb) => cb.value
+      );
+
+      const newObj = {
+        id: idVal ? Number(idVal) : ticketsData.length + 1,
+        name: document.getElementById("form-name").value.trim(),
+        price: document.getElementById("form-price").value.trim(),
+        area: document.getElementById("form-area").value,
+        level: document.getElementById("form-level").value,
+        days: selectedDays.length > 0 ? selectedDays : ["日帰り"],
+        style: selectedStyles.length > 0 ? selectedStyles : ["王道観光"],
+        catchcopy: document.getElementById("form-catchcopy").value.trim(),
+        good_point: document.getElementById("form-good").value.trim(),
+        caution: document.getElementById("form-caution").value.trim(),
+        model_course: document.getElementById("form-course").value.trim()
+      };
+
+      if (idVal) {
+        const idx = ticketsData.findIndex((t) => t.id === Number(idVal));
+        if (idx !== -1) ticketsData[idx] = newObj;
+        showToast("切符データを更新しました");
+      } else {
+        ticketsData.push(newObj);
+        showToast("新しい切符を診断リストに追加しました");
+      }
+
+      closeTicketModal();
+      renderDatabaseTable();
+      runDiagnosis();
+    }
+
+    // ==========================================
+    // ユーティリティ
+    // ==========================================
+    function showToast(message) {
+      const toast = document.getElementById("toast-message");
+      const text = document.getElementById("toast-text");
+      text.textContent = message;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== "string") return str;
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
