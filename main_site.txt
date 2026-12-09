@@ -462,6 +462,36 @@
 
   <script>
     // ==========================================
+    // 季節限定切符の年度自動計算ヘルパー
+    // ==========================================
+    function getChibaFreePassSeasonInfo(baseDate = new Date()) {
+      const currentYear = baseDate.getFullYear();
+      const month = baseDate.getMonth() + 1; // 1-12
+      const day = baseDate.getDate();
+
+      // 2月28日（うるう年は2月29日）以前か、3月1日以降かで年度を判定
+      const isBeforeMarch = month < 3;
+      const autumnYear = isBeforeMarch ? currentYear - 1 : currentYear;
+      const springYear = isBeforeMarch ? currentYear : currentYear + 1;
+
+      const isLeapYear = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+      const febEndDay = isLeapYear(springYear) ? 29 : 28;
+      const febEndDayStr = String(febEndDay).padStart(2, "0");
+
+      return {
+        autumnYear,
+        springYear,
+        badgeLabel: `${autumnYear}年秋：9/1〜10/31・${springYear}年早春：1/4〜2/${febEndDay}`,
+        availablePeriods: [
+          { start: `${autumnYear}-09-01`, end: `${autumnYear}-10-31`, label: `${autumnYear}年秋` },
+          { start: `${springYear}-01-04`, end: `${springYear}-02-${febEndDayStr}`, label: `${springYear}年早春` }
+        ]
+      };
+    }
+
+    const chibaSeasonInfo = getChibaFreePassSeasonInfo();
+
+    // ==========================================
     // 初期マスターデータ（関東1都6県のフリー切符18選）
     // ==========================================
     let ticketsData = [
@@ -633,10 +663,8 @@
         prefectures: ["千葉県"],
         dayCondition: "seasonal",
         validDurationLabel: "2日間有効・期間限定",
-        availablePeriods: [
-          { start: "2026-09-01", end: "2026-10-31", label: "2026年秋" },
-          { start: "2027-01-04", end: "2027-02-28", label: "2027年早春" }
-        ],
+        seasonalBadgeLabel: chibaSeasonInfo.badgeLabel,
+        availablePeriods: chibaSeasonInfo.availablePeriods,
         fitDurations: [2],
         style: ["乗り物・景色", "温泉・自然"],
         level: "慣れてきた人向け",
@@ -1519,7 +1547,7 @@
                     ${prefBadgesHtml}
                     ${dayCondBadge}
                     <span class="bg-sky-50 text-sky-700 border border-sky-200 text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.validDurationLabel)}</span>
-                    ${ticket.availablePeriods ? '<span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">2026年秋：9/1〜10/31・2027年早春：1/4〜2/28</span>' : ''}
+                    ${ticket.availablePeriods ? `<span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.seasonalBadgeLabel || ticket.availablePeriods.map(p => `${p.label}：${Number(p.start.slice(5, 7))}/${Number(p.start.slice(8, 10))}〜${Number(p.end.slice(5, 7))}/${Number(p.end.slice(8, 10))}`).join("・"))}</span>` : ''}
                     <span class="border ${levelBadgeClass} text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.level)}</span>
                   </div>
                 </div>
@@ -1859,12 +1887,14 @@
       );
 
       const existingTicket = idVal ? ticketsData.find((t) => t.id === Number(idVal)) : null;
+      const dayConditionVal = document.getElementById("form-day-condition").value;
+      const defaultSeason = getChibaFreePassSeasonInfo();
       const newObj = {
         id: idVal ? Number(idVal) : ticketsData.length + 1,
         name: document.getElementById("form-name").value.trim(),
         price: document.getElementById("form-price").value.trim(),
         railways: document.getElementById("form-railways").value.trim(),
-        dayCondition: document.getElementById("form-day-condition").value,
+        dayCondition: dayConditionVal,
         validDurationLabel: document.getElementById("form-valid-duration-label").value.trim(),
         prefectures: selectedPrefectures.length > 0 ? selectedPrefectures : ["東京都"],
         level: document.getElementById("form-level").value,
@@ -1874,8 +1904,15 @@
         good_point: document.getElementById("form-good").value.trim(),
         caution: document.getElementById("form-caution").value.trim(),
         model_course: existingTicket?.model_course || "",
+        ...(dayConditionVal === "seasonal"
+          ? {
+              seasonalBadgeLabel: existingTicket?.seasonalBadgeLabel || defaultSeason.badgeLabel,
+              availablePeriods: existingTicket?.availablePeriods || defaultSeason.availablePeriods
+            }
+          : {}),
         ...(existingTicket?.fareVariants ? { fareVariants: existingTicket.fareVariants } : {}),
-        ...(existingTicket?.fareStations ? { fareStations: existingTicket.fareStations } : {})
+        ...(existingTicket?.fareStations ? { fareStations: existingTicket.fareStations } : {}),
+        ...(existingTicket?.fareSource ? { fareSource: existingTicket.fareSource } : {})
       };
 
       if (idVal) {
