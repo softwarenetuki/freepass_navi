@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>関東フリー切符ナビ（プロトタイプ）</title>
-  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796001864152&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000f9988211a47516ffbf13f282%26fn%3Dkanto_freepass_fare_ui.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3D1be5475c15d069e0effe6adc90660949bae91d8e08d5f196e2f0cedf2a6ae92c%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796001864152&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795964595823&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000897c820bb1908ad9c14d591f%26fn%3Dkanto_freepass_adult_child_prices.html%26cd%3Dattachment%26ts%3D498879%26p%3Dfs%26cid%3D1%26sig%3D2dbac0d4216d24893b5bd2960f29535edcfb052079161c3f1719aa06b19f1a7b%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795964595823&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_0000000030588211826a382a6633fd41%26fn%3Dkanto_freepass_fare_ui.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3Df758bbe6bf41d86422385458f74b5c48918f361082e205c5c6bef669b0e7009a%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795964595823&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000897c820bb1908ad9c14d591f%26fn%3Dkanto_freepass_adult_child_prices.html%26cd%3Dattachment%26ts%3D498879%26p%3Dfs%26cid%3D1%26sig%3D2dbac0d4216d24893b5bd2960f29535edcfb052079161c3f1719aa06b19f1a7b%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795964595823&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -889,6 +889,32 @@
       if (m === 9 && d === nthWeekday(y, 9, 1, 3)) return true;
       if (m === 10 && d === nthWeekday(y, 10, 1, 2)) return true;
       return false;
+    }
+
+    // 休日おでかけパスの利用可能日判定
+    function isHolidayOdekakePassValid(startDate, duration) {
+      if (!startDate) return true;
+      const [y, m, d] = startDate.split("-").map(Number);
+      for (let i = 0; i < duration; i++) {
+        const date = new Date(y, m - 1, d + i);
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        const weekday = date.getDay();
+        const inSpring = (month === 4 && day >= 29) || (month === 5 && day <= 5);
+        const inSummer = (month === 7 && day >= 20) || month === 8;
+        const inWinter = (month === 12 && day >= 29) || (month === 1 && day <= 3);
+        if (!(weekday === 0 || weekday === 6 || inSpring || inSummer || inWinter)) return false;
+      }
+      return true;
+    }
+
+    // 期間限定きっぷは、旅行日程全体が利用可能期間内に収まるか確認
+    function isWithinTicketPeriod(ticket, startDate, duration) {
+      if (!ticket.availablePeriods || !startDate) return true;
+      const [y, m, d] = startDate.split("-").map(Number);
+      const last = new Date(y, m - 1, d + duration - 1);
+      const lastISO = `${last.getFullYear()}-${String(last.getMonth() + 1).padStart(2, "0")}-${String(last.getDate()).padStart(2, "0")}`;
+      return ticket.availablePeriods.some(period => startDate >= period.start && lastISO <= period.end);
     }
 
     // 次の土曜日をYYYY-MM-DD形式で取得
