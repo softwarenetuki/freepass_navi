@@ -122,10 +122,10 @@
         </div>
 
         <div class="space-y-5">
-          <!-- 質問1: エリア -->
+          <!-- 質問1: 都道府県 -->
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
-              1. どこ方面へ行きたいですか？
+              Q1. 何県へ行きたいですか？（都道府県を選択）
             </label>
             <div id="filter-area" class="flex flex-wrap gap-2"></div>
           </div>
@@ -216,7 +216,7 @@
               <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 font-semibold">
                 <th class="py-3 px-3 whitespace-nowrap">ID</th>
                 <th class="py-3 px-3 whitespace-nowrap">切符名 (name)</th>
-                <th class="py-3 px-3 whitespace-nowrap">エリア (area)</th>
+                <th class="py-3 px-3 whitespace-nowrap">対象都県 (prefectures)</th>
                 <th class="py-3 px-3 whitespace-nowrap">日数 (days)</th>
                 <th class="py-3 px-3 whitespace-nowrap">テーマ (style)</th>
                 <th class="py-3 px-3 whitespace-nowrap">難易度 (level)</th>
@@ -291,6 +291,40 @@
           </div>
         </div>
 
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">対象都県（複数選択可） *</label>
+          <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 pt-1 text-xs">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" name="form-prefectures" value="東京都" class="rounded text-sky-600" />
+              <span>東京都</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" name="form-prefectures" value="神奈川県" class="rounded text-sky-600" />
+              <span>神奈川県</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" name="form-prefectures" value="千葉県" class="rounded text-sky-600" />
+              <span>千葉県</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" name="form-prefectures" value="埼玉県" class="rounded text-sky-600" />
+              <span>埼玉県</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" name="form-prefectures" value="群馬県" class="rounded text-sky-600" />
+              <span>群馬県</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" name="form-prefectures" value="栃木県" class="rounded text-sky-600" />
+              <span>栃木県</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" name="form-prefectures" value="茨城県" class="rounded text-sky-600" />
+              <span>茨城県</span>
+            </label>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">対応日数（複数選択可）</label>
@@ -362,13 +396,13 @@
 
   <script>
     // ==========================================
-    // 初期マスターデータ（関東圏フリー切符8選）
+    // 初期マスターデータ（関東1都6県のフリー切符13選）
     // ==========================================
     let ticketsData = [
       {
         id: 1,
         name: "東京メトロ24時間券",
-        area: "都内",
+        prefectures: ["東京都"],
         days: ["日帰り", "1泊2日"],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
@@ -381,7 +415,7 @@
       {
         id: 2,
         name: "東京フリーきっぷ",
-        area: "都内",
+        prefectures: ["東京都"],
         days: ["日帰り"],
         style: ["王道観光", "街歩き・グルメ"],
         level: "超初心者向け",
@@ -394,7 +428,7 @@
       {
         id: 3,
         name: "のんびりホリデーSuicaパス",
-        area: "都内・関東広域",
+        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "栃木県", "茨城県"],
         days: ["日帰り"],
         style: ["乗り物・景色", "王道観光"],
         level: "慣れてきた人向け",
@@ -407,7 +441,7 @@
       {
         id: 4,
         name: "江の島・鎌倉フリーパス",
-        area: "神奈川・湘南",
+        prefectures: ["神奈川県"],
         days: ["日帰り"],
         style: ["王道観光", "街歩き・グルメ"],
         level: "超初心者向け",
@@ -420,7 +454,7 @@
       {
         id: 5,
         name: "みさきまぐろきっぷ",
-        area: "神奈川・湘南",
+        prefectures: ["神奈川県"],
         days: ["日帰り"],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
@@ -433,7 +467,7 @@
       {
         id: 6,
         name: "箱根フリーパス",
-        area: "神奈川・箱根",
+        prefectures: ["神奈川県"],
         days: ["1泊2日", "日帰り"],
         style: ["温泉・自然", "乗り物・景色"],
         level: "超初心者向け",
@@ -446,7 +480,7 @@
       {
         id: 7,
         name: "秩父フリーきっぷ",
-        area: "埼玉・秩父",
+        prefectures: ["埼玉県"],
         days: ["日帰り", "1泊2日"],
         style: ["温泉・自然", "街歩き・グルメ"],
         level: "超初心者向け",
@@ -459,7 +493,7 @@
       {
         id: 8,
         name: "サンキューちばフリーパス",
-        area: "千葉",
+        prefectures: ["千葉県"],
         days: ["1泊2日"],
         style: ["乗り物・景色", "温泉・自然"],
         level: "慣れてきた人向け",
@@ -468,6 +502,71 @@
         good_point: "房総半島をぐるっと一周したい中級者にも人気。小湊鉄道やいすみ鉄道などのローカル線や東京湾フェリーも対象。",
         caution: "通年販売ではなく期間限定発売（秋や早春など）のため、旅行時期に発売されているか事前確認が必須。",
         model_course: "1日目：千葉駅 → 内房線で館山・南房総泊 / 2日目：鴨川 → いすみ鉄道・小湊鉄道横断 → 千葉駅"
+      },
+      {
+        id: 9,
+        name: "ぐんまワンデーローカルパス",
+        prefectures: ["群馬県"],
+        days: ["日帰り"],
+        style: ["乗り物・景色", "温泉・自然"],
+        level: "慣れてきた人向け",
+        price: "大人 2,600円（デジタル版）",
+        catchcopy: "群馬県内のJRもローカル私鉄も1日乗り放題の鉄旅パス",
+        good_point: "JR線に加え、わたらせ渓谷鐵道・上信電鉄・上毛電鉄などの私鉄や一部バスも対象。スマホ（GunMaaS等）で購入できます。",
+        caution: "土日祝およびGW・夏休み等の特定期間のみ利用可能。新幹線や特急の特急券は別途必要です。",
+        model_course: "09:00 高崎駅 → 10:30 富岡製糸場（上信電鉄） → 14:00 桐生・わたらせ渓谷鐵道で絶景トロッコ"
+      },
+      {
+        id: 10,
+        name: "デジタル日光世界遺産フリーパス",
+        prefectures: ["栃木県"],
+        days: ["1泊2日", "日帰り"],
+        style: ["王道観光", "温泉・自然"],
+        level: "超初心者向け",
+        price: "浅草発 大人 3,000円",
+        catchcopy: "浅草からの往復＋日光の世界遺産めぐりバスが2日間乗り放題",
+        good_point: "スマホ画面を見せるだけで東武線の往復と日光エリアの電車・バスに乗車可能。東照宮周辺の観光に最適です。",
+        caution: "中禅寺湖や湯元温泉まで行く場合は対象エリア外のため、上位版の「まるごと日光・鬼怒川フリーパス」が必要です。",
+        model_course: "1日目：浅草発 → 東武日光駅 → 日光東照宮・二荒山神社 / 2日目：日光田母沢御用邸 → 門前町食べ歩き"
+      },
+      {
+        id: 11,
+        name: "デジタル鬼怒川温泉フリーパス",
+        prefectures: ["栃木県"],
+        days: ["1泊2日"],
+        style: ["温泉・自然", "王道観光"],
+        level: "超初心者向け",
+        price: "浅草発 大人 3,000円",
+        catchcopy: "浅草から鬼怒川温泉へお得に往復！テーマパーク優待も充実",
+        good_point: "浅草〜鬼怒川温泉間の往復と下今市〜新藤原間の乗り放題が2日間有効。日光江戸村や東武ワールドスクウェアの割引特典付き。",
+        caution: "特急スペーシアXやリバティに乗る場合は別途特急券が必要。路線バスはフリー区間に含まれません。",
+        model_course: "1日目：浅草発 → 鬼怒川温泉駅 → 鬼怒楯岩大吊橋・温泉宿泊 / 2日目：東武ワールドスクウェア → 帰路"
+      },
+      {
+        id: 12,
+        name: "ときわ路パス",
+        prefectures: ["茨城県"],
+        days: ["日帰り"],
+        style: ["乗り物・景色", "王道観光"],
+        level: "慣れてきた人向け",
+        price: "大人 2,430円",
+        catchcopy: "茨城県内のJR線＋ローカル私鉄4社が1日乗り放題",
+        good_point: "常磐線・水戸線・水郡線に加え、ひたちなか海浜鉄道・鹿島臨海鉄道・関東鉄道・真岡鐵道まで乗れる太っ腹な1日券。",
+        caution: "春・秋などの期間限定の土日祝のみ発売・利用可能。都内からの往復分は含まれないためフリーエリア入口までの切符が別途必要。",
+        model_course: "09:30 水戸駅・偕楽園 → 12:00 那珂湊おさかな市場（ひたちなか海浜鉄道） → 15:00 大洗海岸"
+      },
+      {
+        id: 13,
+        name: "TX！1日乗り放題きっぷ",
+        prefectures: ["茨城県", "東京都", "千葉県", "埼玉県"],
+        days: ["日帰り"],
+        style: ["街歩き・グルメ", "王道観光"],
+        level: "超初心者向け",
+        price: "大人 2,560円",
+        catchcopy: "秋葉原〜つくばの単純往復と同額！途中下車するほどお得",
+        good_point: "つくばエクスプレス全線が1日乗り放題。秋葉原からつくばまで往復するだけで元が取れるため、初心者でも計算いらずです。",
+        caution: "発売期間が限定（GW・夏休み・年末年始・土日祝の特定キャンペーン時など）されている場合があるため事前に発売状況を確認。",
+        model_course: "09:30 秋葉原発 → 10:30 つくば駅・JAXA筑波宇宙センター → 14:30 流山おおたかの森散策 → 18:00 浅草"
       }
     ];
 
@@ -475,14 +574,14 @@
     // 診断フィルター状態管理
     // ==========================================
     const filterOptions = {
-      area: ["すべて", "都内", "神奈川・湘南", "千葉・埼玉・箱根"],
+      area: ["すべて（指定なし）", "東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県"],
       days: ["指定なし", "日帰り", "1泊2日以上"],
       style: ["指定なし", "街歩き・グルメ", "温泉・自然", "乗り物・景色", "王道観光"],
       level: ["指定なし", "超初心者向け", "慣れてきた人向け"]
     };
 
     let currentFilters = {
-      area: "すべて",
+      area: "すべて（指定なし）",
       days: "指定なし",
       style: "指定なし",
       level: "指定なし"
@@ -552,7 +651,7 @@
 
     function resetFilters() {
       currentFilters = {
-        area: "すべて",
+        area: "すべて（指定なし）",
         days: "指定なし",
         style: "指定なし",
         level: "指定なし"
@@ -576,7 +675,7 @@
 
       // アクティブな条件数をカウント
       let activeCriteriaCount = 0;
-      if (currentFilters.area !== "すべて") activeCriteriaCount++;
+      if (currentFilters.area !== "すべて（指定なし）") activeCriteriaCount++;
       if (currentFilters.days !== "指定なし") activeCriteriaCount++;
       if (currentFilters.style !== "指定なし") activeCriteriaCount++;
       if (currentFilters.level !== "指定なし") activeCriteriaCount++;
@@ -586,20 +685,12 @@
         let matchedCount = 0;
         let areaMismatch = false;
 
-        // 1. エリア判定
-        if (currentFilters.area !== "すべて") {
-          if (currentFilters.area === "都内") {
-            if (ticket.area.includes("都内")) matchedCount++;
-            else areaMismatch = true;
-          } else if (currentFilters.area === "神奈川・湘南") {
-            if (ticket.area === "神奈川・湘南" || ticket.area.includes("広域")) matchedCount++;
-            else areaMismatch = true;
-          } else if (currentFilters.area === "千葉・埼玉・箱根") {
-            if (["千葉", "埼玉・秩父", "神奈川・箱根"].includes(ticket.area) || ticket.area.includes("広域")) {
-              matchedCount++;
-            } else {
-              areaMismatch = true;
-            }
+        // 1. 都道府県判定
+        if (currentFilters.area !== "すべて（指定なし）") {
+          if (ticket.prefectures.includes(currentFilters.area)) {
+            matchedCount++;
+          } else {
+            areaMismatch = true;
           }
         }
 
@@ -634,7 +725,7 @@
       });
 
       // フィルタリングとソート：
-      // 条件指定がある場合、マッチ度0%やエリア明確不一致は除外しつつ、関連度の高い順に並べる
+      // 条件指定がある場合、マッチ度0%や都道府県不一致は除外しつつ、関連度の高い順に並べる
       let filtered = scoredTickets;
       if (activeCriteriaCount > 0) {
         filtered = scoredTickets.filter((t) => t.matchedCount > 0 && !t.areaMismatch);
@@ -642,6 +733,10 @@
 
       filtered.sort((a, b) => {
         if (b.matchPercent !== a.matchPercent) return b.matchPercent - a.matchPercent;
+        // 同じマッチ度の場合、単一都県特化の切符を広域パスより少し優先して表示
+        if (a.prefectures.length !== b.prefectures.length) {
+          return a.prefectures.length - b.prefectures.length;
+        }
         return a.id - b.id;
       });
 
@@ -670,7 +765,7 @@
 
       // カード描画
       container.innerHTML = filtered
-        .map((ticket, index) => {
+        .map((ticket) => {
           // マッチ度バッジの色と文言
           let matchBadgeHtml = "";
           if (activeCriteriaCount === 0) {
@@ -680,6 +775,14 @@
           } else {
             matchBadgeHtml = `<span class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">マッチ度 ${ticket.matchPercent}%</span>`;
           }
+
+          // 都道府県バッジ（複数都県またぎの場合はコンパクトに表示）
+          const prefBadgesHtml = ticket.prefectures
+            .map(
+              (p) =>
+                `<span class="bg-slate-100 text-slate-700 text-xs font-medium px-2 py-0.5 rounded-md">${escapeHtml(p)}</span>`
+            )
+            .join("");
 
           // 難易度バッジ
           const levelBadgeClass =
@@ -699,7 +802,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${matchBadgeHtml}
-                    <span class="bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.area)}</span>
+                    ${prefBadgesHtml}
                     <span class="border ${levelBadgeClass} text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.level)}</span>
                   </div>
                   <div class="text-xs text-slate-500 font-medium">
@@ -794,8 +897,15 @@
           <tr class="hover:bg-slate-50 transition-colors">
             <td class="py-3 px-3 font-mono text-slate-400">${t.id}</td>
             <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(t.name)}</td>
-            <td class="py-3 px-3 whitespace-nowrap">
-              <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs">${escapeHtml(t.area)}</span>
+            <td class="py-3 px-3">
+              <div class="flex flex-wrap gap-1 max-w-[180px]">
+                ${t.prefectures
+                  .map(
+                    (p) =>
+                      `<span class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded text-xs whitespace-nowrap">${escapeHtml(p)}</span>`
+                  )
+                  .join("")}
+              </div>
             </td>
             <td class="py-3 px-3 whitespace-nowrap text-slate-600">${t.days.map(escapeHtml).join(", ")}</td>
             <td class="py-3 px-3 text-slate-600 max-w-[160px] truncate">${t.style.map(escapeHtml).join(", ")}</td>
@@ -832,13 +942,15 @@
         document.getElementById("form-id").value = ticket.id;
         document.getElementById("form-name").value = ticket.name;
         document.getElementById("form-price").value = ticket.price;
-        document.getElementById("form-area").value = ticket.area;
         document.getElementById("form-level").value = ticket.level;
         document.getElementById("form-catchcopy").value = ticket.catchcopy;
         document.getElementById("form-good").value = ticket.good_point;
         document.getElementById("form-caution").value = ticket.caution;
         document.getElementById("form-course").value = ticket.model_course;
 
+        document.querySelectorAll('input[name="form-prefectures"]').forEach((cb) => {
+          cb.checked = ticket.prefectures.includes(cb.value);
+        });
         document.querySelectorAll('input[name="form-days"]').forEach((cb) => {
           cb.checked = ticket.days.includes(cb.value);
         });
@@ -848,6 +960,9 @@
       } else {
         title.textContent = "新しい切符データを追加";
         document.getElementById("form-id").value = "";
+        // 新規追加時はデフォルトで東京都にチェック
+        const defaultPref = document.querySelector('input[name="form-prefectures"][value="東京都"]');
+        if (defaultPref) defaultPref.checked = true;
       }
 
       modal.classList.remove("hidden");
@@ -861,6 +976,9 @@
       event.preventDefault();
       const idVal = document.getElementById("form-id").value;
 
+      const selectedPrefectures = Array.from(document.querySelectorAll('input[name="form-prefectures"]:checked')).map(
+        (cb) => cb.value
+      );
       const selectedDays = Array.from(document.querySelectorAll('input[name="form-days"]:checked')).map(
         (cb) => cb.value
       );
@@ -872,7 +990,7 @@
         id: idVal ? Number(idVal) : ticketsData.length + 1,
         name: document.getElementById("form-name").value.trim(),
         price: document.getElementById("form-price").value.trim(),
-        area: document.getElementById("form-area").value,
+        prefectures: selectedPrefectures.length > 0 ? selectedPrefectures : ["東京都"],
         level: document.getElementById("form-level").value,
         days: selectedDays.length > 0 ? selectedDays : ["日帰り"],
         style: selectedStyles.length > 0 ? selectedStyles : ["王道観光"],
