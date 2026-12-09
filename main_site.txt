@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>関東フリー切符ナビ（プロトタイプ）</title>
-  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000a96481f8a09af73ce0443280%26fn%3Dkanto_freepass_adult_child_prices.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3D78cf362aa6042f6cb545cb9533f4e15e6b75bf85ac3e7d6f7793f481f80436c3%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000897c820bb1908ad9c14d591f%26fn%3Dkanto_freepass_adult_child_prices.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3D5c24a4410975e739518efde9bbd6f4fc5888f861d27d8820e2bbb8fe5bffeb65%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -1416,7 +1416,7 @@
                     ${escapeHtml(ticket.name)}
                   </h4>
                   <div class="text-sm sm:text-base font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-lg self-start sm:self-auto shrink-0">
-                    ${escapeHtml(ticket.price).replace(/／/g, "<br>")}
+                    ${escapeHtml(ticket.price).replace(/（/g, "<br>（").replace(/／/g, "<br>")}
                   </div>
                 </div>
 
