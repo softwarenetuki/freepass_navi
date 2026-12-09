@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>関東フリー切符ナビ（プロトタイプ）</title>
-  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000897c820bb1908ad9c14d591f%26fn%3Dkanto_freepass_adult_child_prices.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3D5c24a4410975e739518efde9bbd6f4fc5888f861d27d8820e2bbb8fe5bffeb65%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000008df0821185230d28d77b8b3e%26fn%3Dkanto_freepass_fare_ui.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3D03f668b5e8f1ec07830e61ee1431195d89643651f0d181877ab4b90ea40b58a8%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795964595823&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000897c820bb1908ad9c14d591f%26fn%3Dkanto_freepass_adult_child_prices.html%26cd%3Dattachment%26ts%3D498879%26p%3Dfs%26cid%3D1%26sig%3D2dbac0d4216d24893b5bd2960f29535edcfb052079161c3f1719aa06b19f1a7b%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795964595823&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -708,7 +708,25 @@
         fitDurations: [1, 2],
         style: ["温泉・自然", "乗り物・景色"],
         level: "慣れてきた人向け",
-        price: "大人 790〜2,520円／小児 400〜1,220円（発駅・A/B券種で変動）",
+        price: "大人 790〜2,520円／小児 400〜1,220円（発駅・券種で変動）",
+        // 券種は料金だけでなく、利用エリア・特典も異なるため独立した商品情報として管理
+        fareVariants: [
+          {
+            id: "A",
+            name: "Aキップ",
+            summary: "大山ケーブルカーも利用したい人向け",
+            area: "小田急線（選択した発駅〜本厚木・渋沢間の往復）＋指定区間のバス・鉄道＋大山ケーブルカー",
+            benefits: ["大山ケーブルカーを利用可能", "指定区間のバス・鉄道が利用可能"]
+          },
+          {
+            id: "B",
+            name: "Bキップ",
+            summary: "ケーブルカーを利用しない人向け",
+            area: "小田急線（選択した発駅〜本厚木・渋沢間の往復）＋指定区間のバス・鉄道（大山ケーブルカーを除く）",
+            benefits: ["指定区間のバス・鉄道が利用可能", "大山ケーブルカーは含まれない（利用時は別料金）"]
+          }
+        ],
+        fareStations: [], // 正式な駅別料金データを登録すると選択・一覧表示に反映
         catchcopy: "大山ハイキング・阿夫利神社・丹沢エリアの周遊に",
         good_point: "Aキップは大山ケーブルカー付き、Bキップはケーブルカーなし。小田急線の発駅に応じた往復割引と、指定区間のバス・鉄道の周遊を組み合わせられます。",
         caution: "発駅によって料金が変わります。Bキップに大山ケーブルカーは含まれず、ケーブルカーを利用する場合は別料金（割引あり）です。",
@@ -1419,6 +1437,14 @@
                     ${escapeHtml(ticket.price).replace(/（/g, "<br>（").replace(/／/g, "<br>")}
                   </div>
                 </div>
+                ${ticket.fareVariants ? `
+                  <p class="mt-2 text-xs text-slate-500">表示料金は発駅・券種による幅です。券種によって利用エリアや特典も異なります。</p>
+                  <button type="button" onclick="toggleFareDetails(${ticket.id})" aria-expanded="${activeFareDetailsTicketId === ticket.id}" class="mt-3 w-full rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 p-3 text-left flex items-center justify-between gap-3">
+                    <span><strong class="block text-sm">券種・料金を詳しく確認</strong><span class="block text-xs text-sky-700 mt-1">Aキップ・Bキップのエリアや特典を比較できます</span></span>
+                    <span class="text-lg">${activeFareDetailsTicketId === ticket.id ? '−' : '＋'}</span>
+                  </button>
+                  ${renderFareDetails(ticket)}
+                ` : ""}
 
                 <!-- 利用可能な鉄道会社（パス名の直下） -->
                 <div class="mt-2 flex items-start sm:items-center gap-1.5 text-xs sm:text-sm text-slate-600 bg-slate-100/90 px-3 py-1.5 rounded-lg border border-slate-200/70">
@@ -1483,6 +1509,86 @@
           `;
         })
         .join("");
+    }
+
+    // 券種・発駅別料金の詳細表示状態
+    let activeFareDetailsTicketId = null;
+    const selectedFareVariantByTicket = {};
+    const selectedFareStationByTicket = {};
+    const fareListVisibleByTicket = {};
+
+    function toggleFareDetails(ticketId) {
+      activeFareDetailsTicketId = activeFareDetailsTicketId === ticketId ? null : ticketId;
+      runDiagnosis();
+    }
+
+    function selectFareVariant(ticketId, variantId) {
+      selectedFareVariantByTicket[ticketId] = variantId;
+      runDiagnosis();
+    }
+
+    function selectFareStation(ticketId, station) {
+      selectedFareStationByTicket[ticketId] = station;
+      runDiagnosis();
+    }
+
+    function toggleFareList(ticketId) {
+      fareListVisibleByTicket[ticketId] = !fareListVisibleByTicket[ticketId];
+      runDiagnosis();
+    }
+
+    function renderFareDetails(ticket) {
+      if (activeFareDetailsTicketId !== ticket.id || !ticket.fareVariants) return "";
+      const variants = ticket.fareVariants;
+      const selectedId = selectedFareVariantByTicket[ticket.id] || variants[0].id;
+      const selected = variants.find(v => v.id === selectedId) || variants[0];
+      const stations = ticket.fareStations || [];
+      const selectedStation = selectedFareStationByTicket[ticket.id] || "";
+      const showList = Boolean(fareListVisibleByTicket[ticket.id]);
+      const variantButtons = variants.map(v => `
+        <button type="button" onclick="selectFareVariant(${ticket.id}, '${escapeHtml(v.id)}')" class="rounded-xl border px-3 py-3 text-left transition-colors ${v.id === selected.id ? 'border-sky-500 bg-sky-50 ring-1 ring-sky-200' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+          <span class="block text-sm font-bold ${v.id === selected.id ? 'text-sky-800' : 'text-slate-800'}">${escapeHtml(v.name)}</span>
+          <span class="block text-xs text-slate-600 mt-1">${escapeHtml(v.summary)}</span>
+        </button>
+      `).join("");
+      const stationControl = stations.length ? `
+        <label class="block text-xs font-bold text-slate-700 mb-1" for="fare-station-${ticket.id}">料金計算上の発駅</label>
+        <select id="fare-station-${ticket.id}" onchange="selectFareStation(${ticket.id}, this.value)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm">
+          <option value="">発駅を選択してください</option>
+          ${stations.map(st => `<option value="${escapeHtml(st.name)}" ${selectedStation === st.name ? 'selected' : ''}>${escapeHtml(st.name)}</option>`).join("")}
+        </select>
+      ` : `
+        <label class="block text-xs font-bold text-slate-700 mb-1" for="fare-station-${ticket.id}">料金計算上の発駅</label>
+        <input id="fare-station-${ticket.id}" type="text" value="${escapeHtml(selectedStation)}" onchange="selectFareStation(${ticket.id}, this.value)" placeholder="発駅を入力（例：新宿）" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm" />
+        <p class="mt-1 text-[11px] text-slate-500">発駅は料金を決める項目です。旅行の出発駅と同じである必要はありません。</p>
+      `;
+      const stationPrice = stations.find(st => st.name === selectedStation)?.prices?.[selected.id];
+      const pricePanel = stationPrice ? `
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div class="bg-white rounded-lg border border-slate-200 p-3"><p class="text-xs text-slate-500">大人</p><p class="text-lg font-bold text-slate-900">${escapeHtml(String(stationPrice.adult))}円</p></div>
+          <div class="bg-white rounded-lg border border-slate-200 p-3"><p class="text-xs text-slate-500">小児</p><p class="text-lg font-bold text-slate-900">${escapeHtml(String(stationPrice.child))}円</p></div>
+        </div>
+      ` : `
+        <div class="mt-3 rounded-lg border border-dashed border-slate-300 bg-white p-3 text-xs text-slate-600">この発駅・券種の料金データはまだ登録されていません。正式な料金を登録するとここに大人・小児料金が表示されます。</div>
+      `;
+      const listHtml = showList ? (stations.length ? `
+        <div class="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white"><table class="w-full text-xs text-left"><thead class="bg-slate-100"><tr><th class="p-2">発駅</th><th class="p-2">大人</th><th class="p-2">小児</th></tr></thead><tbody>${stations.map(st => { const p = st.prices?.[selected.id]; return `<tr class="border-t border-slate-100"><td class="p-2">${escapeHtml(st.name)}</td><td class="p-2">${p ? escapeHtml(String(p.adult)) + '円' : '未登録'}</td><td class="p-2">${p ? escapeHtml(String(p.child)) + '円' : '未登録'}</td></tr>`; }).join("")}</tbody></table></div>
+      ` : `<p class="mt-3 text-xs text-slate-500">発駅別の料金一覧は、料金マスタに駅名とA・B券種ごとの大人・小児料金を登録すると表示されます。</p>`) : "";
+      return `
+        <section class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3 animate-fade-in">
+          <div><h5 class="text-sm font-bold text-slate-800">券種を選択</h5><p class="text-xs text-slate-500 mt-1">料金だけでなく、利用できる範囲・特典も確認して選びましょう。</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${variantButtons}</div>
+          <div class="rounded-lg bg-white border border-slate-200 p-3 space-y-2">
+            <h6 class="text-sm font-bold text-slate-800">${escapeHtml(selected.name)}の内容</h6>
+            <div><p class="text-xs font-bold text-slate-500">利用できるエリア・区間</p><p class="text-xs sm:text-sm text-slate-700 mt-1">${escapeHtml(selected.area)}</p></div>
+            <div><p class="text-xs font-bold text-slate-500">特典・含まれるサービス</p><ul class="list-disc pl-5 mt-1 text-xs sm:text-sm text-slate-700">${selected.benefits.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul></div>
+          </div>
+          <div><h6 class="text-sm font-bold text-slate-800 mb-2">発駅別の料金</h6>${stationControl}${pricePanel}</div>
+          <button type="button" onclick="toggleFareList(${ticket.id})" class="text-xs font-bold text-sky-700 underline underline-offset-2">${showList ? '発駅別一覧を閉じる' : '発駅別料金を一覧で見る'}</button>
+          ${listHtml}
+          <p class="text-[11px] leading-relaxed text-slate-500">※発駅は販売価格を決めるための条件です。旅行者が実際に乗車を始める駅を指定するものではありません。旅行の出発駅が発駅と異なる場合でも、利用条件を満たせば候補になります。購入前に公式の発売条件をご確認ください。</p>
+        </section>
+      `;
     }
 
     function getDayConditionBadgeHtml(dayCondition) {
@@ -1669,6 +1775,7 @@
         (cb) => cb.value
       );
 
+      const existingTicket = idVal ? ticketsData.find((t) => t.id === Number(idVal)) : null;
       const newObj = {
         id: idVal ? Number(idVal) : ticketsData.length + 1,
         name: document.getElementById("form-name").value.trim(),
@@ -1683,7 +1790,10 @@
         catchcopy: document.getElementById("form-catchcopy").value.trim(),
         good_point: document.getElementById("form-good").value.trim(),
         caution: document.getElementById("form-caution").value.trim(),
-        model_course: document.getElementById("form-course") ? document.getElementById("form-course").value.trim() : ""
+        model_course: document.getElementById("form-course") ? document.getElementById("form-course").value.trim() : "",
+        // 既存の券種別エリア・特典・駅別料金データは編集時にも保持する
+        ...(existingTicket?.fareVariants ? { fareVariants: existingTicket.fareVariants } : {}),
+        ...(existingTicket?.fareStations ? { fareStations: existingTicket.fareStations } : {})
       };
 
       if (idVal) {
