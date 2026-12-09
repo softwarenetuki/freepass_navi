@@ -14,7 +14,6 @@
       background-color: #f3f7fa;
       color: #1e293b;
     }
-    /* カスタムスクロールバー */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -64,7 +63,7 @@
       <div>
         <div class="flex items-center gap-2">
           <span class="bg-white/20 text-xs font-bold px-2.5 py-0.5 rounded-full tracking-wide">MVPプロトタイプ</span>
-          <span class="text-sky-100 text-xs">関東圏エリア版</span>
+          <span class="text-sky-100 text-xs">関東1都6県対応版</span>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold mt-1 flex items-center gap-2">
           <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -87,7 +86,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
           </svg>
-          データ一覧（DB）
+          データ一覧 (DB)
         </button>
       </nav>
     </div>
@@ -122,7 +121,7 @@
         </div>
 
         <div class="space-y-5">
-          <!-- 質問1: 都道府県 -->
+          <!-- Q1: 都道府県 -->
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
               Q1. 何県へ行きたいですか？（都道府県を選択）
@@ -130,26 +129,44 @@
             <div id="filter-area" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- 質問2: 日数 -->
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
-              2. 旅行の日数は？
+          <!-- Q2: 使用開始日と期間 -->
+          <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-4">
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2.5">
+              Q2. いつ・どれくらい行きますか？（使用開始日と期間）
             </label>
-            <div id="filter-days" class="flex flex-wrap gap-2"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <span class="block text-xs text-slate-500 mb-1">使用開始日（出発日）</span>
+                <input type="date" id="start-date-input" onchange="handleDateOrDurationChange()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <span class="block text-xs text-slate-500 mb-1">旅行期間（日数）</span>
+                <select id="duration-select" onchange="handleDateOrDurationChange()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:border-sky-500">
+                  <option value="1">日帰り（1日間）</option>
+                  <option value="2">1泊2日（2日間）</option>
+                  <option value="3">2泊3日以上（3日間〜）</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 自動判定サマリー表示 -->
+            <div id="schedule-summary-box" class="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <!-- JSで動的生成 -->
+            </div>
           </div>
 
-          <!-- 質問3: テーマ -->
+          <!-- Q3: テーマ -->
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
-              3. 今回の旅のテーマは？
+              Q3. 旅のテーマ・気分は？
             </label>
             <div id="filter-style" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- 質問4: 切符の扱い慣れ -->
+          <!-- Q4: 切符の扱い慣れ -->
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
-              4. フリー切符の使い慣れ具合は？
+              Q4. 鉄道・フリー切符の使い慣れ度は？
             </label>
             <div id="filter-level" class="flex flex-wrap gap-2"></div>
           </div>
@@ -157,11 +174,12 @@
 
         <!-- アクションバー -->
         <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p class="text-xs text-slate-500">
-            ※選択すると下の「おすすめ切符」がリアルタイムで更新されます
-          </p>
+          <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+            <input type="checkbox" id="show-excluded-toggle" onchange="runDiagnosis()" class="rounded text-sky-600 focus:ring-sky-500 w-4 h-4" />
+            <span>日程条件に合わない切符も参考として表示する</span>
+          </label>
           <button onclick="scrollToResults()" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
-            <span>診断結果を見る（<span id="result-count-btn">8</span>件）</span>
+            <span>診断結果を見る（<span id="result-count-btn">13</span>件）</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
@@ -171,12 +189,12 @@
 
       <!-- 診断結果一覧エリア -->
       <div id="results-section" class="space-y-4 pt-2">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
             <span>おすすめのフリー切符</span>
-            <span id="result-badge-count" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">8件</span>
+            <span id="result-badge-count" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">13件</span>
           </h3>
-          <span class="text-xs text-slate-500">マッチ度順に表示中</span>
+          <span class="text-xs text-slate-500">日程条件＆マッチ度順に表示中</span>
         </div>
 
         <!-- カードコンテナ -->
@@ -187,7 +205,7 @@
     </section>
 
     <!-- ==========================================
-         タブ2: データ一覧（スプレッドシート風）画面
+         タブ2: データ一覧（DB）画面
     ========================================== -->
     <section id="view-database" class="hidden space-y-6 animate-fade-in">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
@@ -198,15 +216,23 @@
               切符マスターデータ一覧
             </h2>
             <p class="text-xs text-slate-500 mt-1">
-              ノーコードツール（Glide等）に読み込むスプレッドシートと同じ構造です。ここからテストデータの追加も試せます。
+              ノーコードツール（Glide等）に読み込むスプレッドシートと同じ構造です。CSVダウンロードやテストデータの追加・編集が可能です。
             </p>
           </div>
-          <button onclick="openTicketModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-            </svg>
-            新しい切符を追加
-          </button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="downloadCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              CSV出力
+            </button>
+            <button onclick="openTicketModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              </svg>
+              新しい切符を追加
+            </button>
+          </div>
         </div>
 
         <!-- スプレッドシート風テーブル -->
@@ -215,12 +241,12 @@
             <thead>
               <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 font-semibold">
                 <th class="py-3 px-3 whitespace-nowrap">ID</th>
-                <th class="py-3 px-3 whitespace-nowrap">切符名 (name)</th>
-                <th class="py-3 px-3 whitespace-nowrap">対象都県 (prefectures)</th>
-                <th class="py-3 px-3 whitespace-nowrap">日数 (days)</th>
-                <th class="py-3 px-3 whitespace-nowrap">テーマ (style)</th>
-                <th class="py-3 px-3 whitespace-nowrap">難易度 (level)</th>
-                <th class="py-3 px-3 whitespace-nowrap">料金目安 (price)</th>
+                <th class="py-3 px-3 whitespace-nowrap">切符名 / 利用可能鉄道会社</th>
+                <th class="py-3 px-3 whitespace-nowrap">対象都県</th>
+                <th class="py-3 px-3 whitespace-nowrap">利用可能日</th>
+                <th class="py-3 px-3 whitespace-nowrap">有効期間</th>
+                <th class="py-3 px-3 whitespace-nowrap">料金目安</th>
+                <th class="py-3 px-3 whitespace-nowrap">テーマ / 難易度</th>
                 <th class="py-3 px-3 whitespace-nowrap text-center">操作</th>
               </tr>
             </thead>
@@ -237,7 +263,7 @@
   <!-- フッター -->
   <footer class="bg-white border-t border-slate-200 py-5 mt-8">
     <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
-      <p>※記載の料金・条件は2026年時点の目安です。実際の購入前には各鉄道会社の公式サイトをご確認ください。</p>
+      <p>※記載の料金・条件は目安です。期間限定発売や発駅による料金変動があるため、購入前には各鉄道会社の公式サイトをご確認ください。</p>
       <p class="text-slate-400">関東フリー切符ナビ プロトタイプ</p>
     </div>
   </footer>
@@ -246,7 +272,7 @@
        切符データ追加・編集モーダル
   ========================================== -->
   <div id="ticket-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 my-8 animate-fade-in">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 sm:p-6 my-8 animate-fade-in max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 id="modal-title" class="text-base sm:text-lg font-bold text-slate-800">切符データの編集</h3>
         <button onclick="closeTicketModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
@@ -270,17 +296,23 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">利用可能な鉄道会社・交通機関 *</label>
+          <input type="text" id="form-railways" required placeholder="例：東武鉄道・東武バス日光" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">エリア分類</label>
-            <select id="form-area" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-sky-500">
-              <option value="都内">都内</option>
-              <option value="都内・関東広域">都内・関東広域</option>
-              <option value="神奈川・湘南">神奈川・湘南</option>
-              <option value="神奈川・箱根">神奈川・箱根</option>
-              <option value="埼玉・秩父">埼玉・秩父</option>
-              <option value="千葉">千葉</option>
+            <label class="block font-bold text-slate-700 mb-1">利用可能日条件</label>
+            <select id="form-day-condition" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-sky-500">
+              <option value="daily">毎日利用可</option>
+              <option value="weekend_only">土日祝・特定日限定</option>
+              <option value="weekday_only">平日限定</option>
             </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">有効期間バッジ</label>
+            <input type="text" id="form-valid-duration-label" required placeholder="例：1日間有効" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">難易度</label>
@@ -327,15 +359,19 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">対応日数（複数選択可）</label>
-            <div class="flex gap-3 pt-1">
-              <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" name="form-days" value="日帰り" class="rounded text-sky-600" checked />
-                <span>日帰り</span>
+            <label class="block font-bold text-slate-700 mb-1">適合する旅行日数</label>
+            <div class="flex flex-wrap gap-2.5 pt-1 text-xs">
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" name="form-days" value="1" class="rounded text-sky-600" checked />
+                <span>日帰り(1日)</span>
               </label>
-              <label class="flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" name="form-days" value="1泊2日" class="rounded text-sky-600" />
-                <span>1泊2日</span>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" name="form-days" value="2" class="rounded text-sky-600" />
+                <span>1泊2日(2日)</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" name="form-days" value="3" class="rounded text-sky-600" />
+                <span>2泊3日以上</span>
               </label>
             </div>
           </div>
@@ -402,11 +438,14 @@
       {
         id: 1,
         name: "東京メトロ24時間券",
+        railways: "東京メトロ全線",
         prefectures: ["東京都"],
-        days: ["日帰り", "1泊2日"],
+        dayCondition: "daily",
+        validDurationLabel: "24時間有効",
+        fitDurations: [1, 2],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
-        price: "大人 700円",
+        price: "700円",
         catchcopy: "4回乗れば元が取れる都内観光の最強パス",
         good_point: "券売機やQRコードですぐ買えて、使用開始から24時間使えるので1泊2日にも便利。",
         caution: "都営地下鉄（大江戸線・浅草線など）やJR山手線には乗れません。",
@@ -415,24 +454,30 @@
       {
         id: 2,
         name: "東京フリーきっぷ",
+        railways: "JR線(23区内)・東京メトロ・都営地下鉄・日暮里-舎人ライナー・東京さくらトラム・都営バス",
         prefectures: ["東京都"],
-        days: ["日帰り"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
         style: ["王道観光", "街歩き・グルメ"],
         level: "超初心者向け",
-        price: "大人 1,720円",
-        catchcopy: "路線図が読めなくても安心！23区内の電車・地下鉄が全部乗れる",
-        good_point: "JR・東京メトロ・都営地下鉄・都バスまで網羅。乗り換え検索で出てきた路線にそのまま乗れるので改札で迷いません。",
+        price: "1,720円",
+        catchcopy: "路線図が読めなくても安心！23区内の電車・地下鉄・バスが全部乗れる",
+        good_point: "JRも地下鉄も都バスも網羅。乗り換え検索で出てきた路線にそのまま乗れるので改札で迷いません。",
         caution: "1日あたり5〜6回以上乗り降りしないと元が取りにくい少し高めな価格設定。",
-        model_course: "09:30 上野美術館 → 12:00 秋葉原 → 14:30 東京駅・皇居 → 17:00 六本木 → 20:00 お台場方面（新橋経由）"
+        model_course: "09:30 上野美術館 → 12:00 秋葉原 → 14:30 東京駅・皇居 → 17:00 六本木 → 20:00 新橋"
       },
       {
         id: 3,
         name: "のんびりホリデーSuicaパス",
-        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "栃木県", "茨城県"],
-        days: ["日帰り"],
+        railways: "JR東日本（東京近郊エリアの普通・快速列車）",
+        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県"],
+        dayCondition: "weekend_only",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
         style: ["乗り物・景色", "王道観光"],
         level: "慣れてきた人向け",
-        price: "大人 2,850円",
+        price: "2,670円",
         catchcopy: "手持ちのSuicaがそのまま関東広域パスに変身",
         good_point: "モバイルSuicaや券売機で手持ちのSuicaに搭載可能。鎌倉・高尾山・川越・成田など少し遠くへ行くならこれ。",
         caution: "土日祝・長期休み限定。平日には使えず、新幹線も乗れません。",
@@ -441,11 +486,14 @@
       {
         id: 4,
         name: "江の島・鎌倉フリーパス",
+        railways: "小田急電鉄・江ノ島電鉄",
         prefectures: ["神奈川県"],
-        days: ["日帰り"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
         style: ["王道観光", "街歩き・グルメ"],
         level: "超初心者向け",
-        price: "新宿発 大人 1,640円（発駅により異なる）",
+        price: "新宿発 1,640円前後",
         catchcopy: "初めての鎌倉・江ノ島ならこれ1枚で完結",
         good_point: "小田急線の往復＋江ノ電全線乗り放題がセット。スマホ（EMot）でも買えて、沿線施設の割引特典も豊富。",
         caution: "特急ロマンスカーに乗る場合は、別途特急券の購入が必要です。",
@@ -454,11 +502,14 @@
       {
         id: 5,
         name: "みさきまぐろきっぷ",
+        railways: "京浜急行電鉄・京急バス",
         prefectures: ["神奈川県"],
-        days: ["日帰り"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
-        price: "品川発 デジタル 3,850円〜5,000円（時期により変動）",
+        price: "品川発 3,750円前後",
         catchcopy: "電車＋バス＋まぐろ食事券＋お土産券が全部セット",
         good_point: "手ぶら感覚で三浦半島のグルメ旅が楽しめます。デジタルきっぷなら利用日に応じてお得に購入可能。",
         caution: "人気店はランチ時に混雑し、店舗によって定休日も異なるため候補を2〜3個決めておくのが安心。",
@@ -467,11 +518,14 @@
       {
         id: 6,
         name: "箱根フリーパス",
+        railways: "小田急電鉄・箱根登山鉄道・箱根登山バス・箱根ロープウェイ・箱根海賊船ほか",
         prefectures: ["神奈川県"],
-        days: ["1泊2日", "日帰り"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        fitDurations: [2, 3],
         style: ["温泉・自然", "乗り物・景色"],
         level: "超初心者向け",
-        price: "新宿発 2日間 大人 7,100円",
+        price: "新宿発 7,100円（2日間）",
         catchcopy: "登山電車・ロープウェイ・海賊船など8種類の乗り物が乗り放題",
         good_point: "箱根ゴールデンコースを回るなら圧倒的にお得。移動そのものがアトラクションになり、約70施設の優待もつきます。",
         caution: "基本は2日間有効（1日券なし）。ロマンスカーは別途特急券が必要で、伊豆箱根バスには乗れません。",
@@ -480,24 +534,30 @@
       {
         id: 7,
         name: "秩父フリーきっぷ",
+        railways: "西武鉄道",
         prefectures: ["埼玉県"],
-        days: ["日帰り", "1泊2日"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        fitDurations: [1, 2],
         style: ["温泉・自然", "街歩き・グルメ"],
         level: "超初心者向け",
-        price: "池袋発 大人 2,540円（発駅により異なる）",
+        price: "池袋発 2,350円前後",
         catchcopy: "都心から約1時間半で行ける自然＆パワースポット旅",
-        good_point: "西武線の往復と秩父エリア（長瀞〜三峰口）の乗り放題が2日間有効。日帰りでも1泊でも使いやすいです。",
-        caution: "特急ラビューに乗る場合は別途特急券が必要。券売機での当日購入は16:00まで。",
-        model_course: "09:30 西武秩父駅 → 10:30 秩父神社・番場通り食べ歩き → 13:30 長瀞ラインくだり → 16:30 駅前温泉"
+        good_point: "西武線の往復と秩父エリア（芦ヶ久保〜西武秩父）の乗り放題が2日間有効。日帰りでも1泊でも使いやすいです。",
+        caution: "特急ラビューに乗る場合は別途特急券が必要。長瀞方面（秩父鉄道）へ行く場合は区間を確認。",
+        model_course: "09:30 西武秩父駅 → 10:30 秩父神社・番場通り食べ歩き → 13:30 羊山公園・温泉 → 17:00 帰路"
       },
       {
         id: 8,
-        name: "サンキューちばフリーパス",
+        name: "サンキュー♥ちばフリーパス",
+        railways: "JR東日本（千葉県内）・小湊鐵道・いすみ鉄道・銚子電鉄・流鉄・東京湾フェリーほか",
         prefectures: ["千葉県"],
-        days: ["1泊2日"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        fitDurations: [2],
         style: ["乗り物・景色", "温泉・自然"],
         level: "慣れてきた人向け",
-        price: "大人 4,170円",
+        price: "4,170円",
         catchcopy: "千葉県内のJR・ローカル線・フェリーまで2日間乗り放題",
         good_point: "房総半島をぐるっと一周したい中級者にも人気。小湊鉄道やいすみ鉄道などのローカル線や東京湾フェリーも対象。",
         caution: "通年販売ではなく期間限定発売（秋や早春など）のため、旅行時期に発売されているか事前確認が必須。",
@@ -506,24 +566,30 @@
       {
         id: 9,
         name: "ぐんまワンデーローカルパス",
+        railways: "JR東日本（群馬県内）・上毛電気鉄道・上信電鉄・わたらせ渓谷鐵道・東武鉄道一部ほか",
         prefectures: ["群馬県"],
-        days: ["日帰り"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
         style: ["乗り物・景色", "温泉・自然"],
         level: "慣れてきた人向け",
-        price: "大人 2,600円（デジタル版）",
+        price: "2,600円",
         catchcopy: "群馬県内のJRもローカル私鉄も1日乗り放題の鉄旅パス",
         good_point: "JR線に加え、わたらせ渓谷鐵道・上信電鉄・上毛電鉄などの私鉄や一部バスも対象。スマホ（GunMaaS等）で購入できます。",
-        caution: "土日祝およびGW・夏休み等の特定期間のみ利用可能。新幹線や特急の特急券は別途必要です。",
+        caution: "設定期間内の利用が可能（時期により土日祝限定になる場合あり）。新幹線や特急の特急券は別途必要です。",
         model_course: "09:00 高崎駅 → 10:30 富岡製糸場（上信電鉄） → 14:00 桐生・わたらせ渓谷鐵道で絶景トロッコ"
       },
       {
         id: 10,
         name: "デジタル日光世界遺産フリーパス",
+        railways: "東武鉄道・東武バス日光",
         prefectures: ["栃木県"],
-        days: ["1泊2日", "日帰り"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        fitDurations: [1, 2],
         style: ["王道観光", "温泉・自然"],
         level: "超初心者向け",
-        price: "浅草発 大人 3,000円",
+        price: "浅草発 3,000円",
         catchcopy: "浅草からの往復＋日光の世界遺産めぐりバスが2日間乗り放題",
         good_point: "スマホ画面を見せるだけで東武線の往復と日光エリアの電車・バスに乗車可能。東照宮周辺の観光に最適です。",
         caution: "中禅寺湖や湯元温泉まで行く場合は対象エリア外のため、上位版の「まるごと日光・鬼怒川フリーパス」が必要です。",
@@ -532,11 +598,14 @@
       {
         id: 11,
         name: "デジタル鬼怒川温泉フリーパス",
+        railways: "東武鉄道",
         prefectures: ["栃木県"],
-        days: ["1泊2日"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        fitDurations: [2],
         style: ["温泉・自然", "王道観光"],
         level: "超初心者向け",
-        price: "浅草発 大人 3,000円",
+        price: "浅草発 3,000円",
         catchcopy: "浅草から鬼怒川温泉へお得に往復！テーマパーク優待も充実",
         good_point: "浅草〜鬼怒川温泉間の往復と下今市〜新藤原間の乗り放題が2日間有効。日光江戸村や東武ワールドスクウェアの割引特典付き。",
         caution: "特急スペーシアXやリバティに乗る場合は別途特急券が必要。路線バスはフリー区間に含まれません。",
@@ -545,11 +614,14 @@
       {
         id: 12,
         name: "ときわ路パス",
+        railways: "JR東日本（茨城県内）・ひたちなか海浜鉄道・鹿島臨海鉄道・関東鉄道・真岡鐵道",
         prefectures: ["茨城県"],
-        days: ["日帰り"],
+        dayCondition: "weekend_only",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
         style: ["乗り物・景色", "王道観光"],
         level: "慣れてきた人向け",
-        price: "大人 2,430円",
+        price: "2,430円",
         catchcopy: "茨城県内のJR線＋ローカル私鉄4社が1日乗り放題",
         good_point: "常磐線・水戸線・水郡線に加え、ひたちなか海浜鉄道・鹿島臨海鉄道・関東鉄道・真岡鐵道まで乗れる太っ腹な1日券。",
         caution: "春・秋などの期間限定の土日祝のみ発売・利用可能。都内からの往復分は含まれないためフリーエリア入口までの切符が別途必要。",
@@ -558,11 +630,14 @@
       {
         id: 13,
         name: "TX！1日乗り放題きっぷ",
-        prefectures: ["茨城県", "東京都", "千葉県", "埼玉県"],
-        days: ["日帰り"],
+        railways: "つくばエクスプレス全線（秋葉原〜つくば）",
+        prefectures: ["東京都", "埼玉県", "千葉県", "茨城県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
-        price: "大人 2,560円",
+        price: "2,560円",
         catchcopy: "秋葉原〜つくばの単純往復と同額！途中下車するほどお得",
         good_point: "つくばエクスプレス全線が1日乗り放題。秋葉原からつくばまで往復するだけで元が取れるため、初心者でも計算いらずです。",
         caution: "発売期間が限定（GW・夏休み・年末年始・土日祝の特定キャンペーン時など）されている場合があるため事前に発売状況を確認。",
@@ -575,24 +650,192 @@
     // ==========================================
     const filterOptions = {
       area: ["すべて（指定なし）", "東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県"],
-      days: ["指定なし", "日帰り", "1泊2日以上"],
-      style: ["指定なし", "街歩き・グルメ", "温泉・自然", "乗り物・景色", "王道観光"],
-      level: ["指定なし", "超初心者向け", "慣れてきた人向け"]
+      style: ["すべて", "街歩き・グルメ", "温泉・自然", "乗り物・景色", "王道観光"],
+      level: ["すべて", "超初心者向け", "慣れてきた人向け"]
     };
 
     let currentFilters = {
       area: "すべて（指定なし）",
-      days: "指定なし",
-      style: "指定なし",
-      level: "指定なし"
+      startDate: "",
+      duration: 1,
+      style: "すべて",
+      level: "すべて"
     };
+
+    // ==========================================
+    // 日本の祝日判定ロジック（内閣府基準・春分/秋分近似含む）
+    // ==========================================
+    function getJapaneseHolidayName(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth() + 1;
+      const d = dateObj.getDate();
+      const w = dateObj.getDay(); // 0:日 .. 6:土
+
+      const nthWeekday = (year, month, weekday, n) => {
+        const firstDay = new Date(year, month - 1, 1).getDay();
+        const diff = (weekday - firstDay + 7) % 7;
+        return 1 + diff + (n - 1) * 7;
+      };
+
+      const vernalEquinox = Math.floor(20.8431 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+      const autumnalEquinox = Math.floor(23.2488 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+
+      const fixedHolidays = {
+        "1-1": "元日",
+        "2-11": "建国記念の日",
+        "2-23": "天皇誕生日",
+        "4-29": "昭和の日",
+        "5-3": "憲法記念日",
+        "5-4": "みどりの日",
+        "5-5": "こどもの日",
+        "8-11": "山の日",
+        "11-3": "文化の日",
+        "11-23": "勤労感謝の日"
+      };
+
+      const key = `${m}-${d}`;
+      if (fixedHolidays[key]) return fixedHolidays[key];
+      if (m === 3 && d === vernalEquinox) return "春分の日";
+      if (m === 9 && d === autumnalEquinox) return "秋分の日";
+
+      if (m === 1 && d === nthWeekday(y, 1, 1, 2)) return "成人の日";
+      if (m === 7 && d === nthWeekday(y, 7, 1, 3)) return "海の日";
+      if (m === 9 && d === nthWeekday(y, 9, 1, 3)) return "敬老の日";
+      if (m === 10 && d === nthWeekday(y, 10, 1, 2)) return "スポーツの日";
+
+      // 振替休日判定（前日が日曜かつ祝日の場合、および5/6振替）
+      if (w === 1) {
+        const yesterday = new Date(y, m - 1, d - 1);
+        if (getJapaneseHolidayNameRaw(yesterday)) return "振替休日";
+      }
+      if (m === 5 && d === 6 && (w === 2 || w === 3)) {
+        return "振替休日";
+      }
+
+      return null;
+    }
+
+    function getJapaneseHolidayNameRaw(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth() + 1;
+      const d = dateObj.getDate();
+      const nthWeekday = (year, month, weekday, n) => {
+        const firstDay = new Date(year, month - 1, 1).getDay();
+        const diff = (weekday - firstDay + 7) % 7;
+        return 1 + diff + (n - 1) * 7;
+      };
+      const vernalEquinox = Math.floor(20.8431 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+      const autumnalEquinox = Math.floor(23.2488 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+      const fixedHolidays = {
+        "1-1": "元日", "2-11": "建国記念の日", "2-23": "天皇誕生日",
+        "4-29": "昭和の日", "5-3": "憲法記念日", "5-4": "みどりの日",
+        "5-5": "こどもの日", "8-11": "山の日", "11-3": "文化の日", "11-23": "勤労感謝の日"
+      };
+      if (fixedHolidays[`${m}-${d}`]) return true;
+      if (m === 3 && d === vernalEquinox) return true;
+      if (m === 9 && d === autumnalEquinox) return true;
+      if (m === 1 && d === nthWeekday(y, 1, 1, 2)) return true;
+      if (m === 7 && d === nthWeekday(y, 7, 1, 3)) return true;
+      if (m === 9 && d === nthWeekday(y, 9, 1, 3)) return true;
+      if (m === 10 && d === nthWeekday(y, 10, 1, 2)) return true;
+      return false;
+    }
+
+    // 次の土曜日をYYYY-MM-DD形式で取得
+    function getNextSaturdayISO() {
+      const today = new Date();
+      const day = today.getDay();
+      const daysUntilSat = (6 - day + 7) % 7 || 7;
+      const nextSat = new Date(today.getFullYear(), today.getMonth(), today.getDate() + daysUntilSat);
+      const yyyy = nextSat.getFullYear();
+      const mm = String(nextSat.getMonth() + 1).padStart(2, "0");
+      const dd = String(nextSat.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    // 日程全体の曜日・祝日分析
+    function analyzeSchedule(startDateStr, durationDays) {
+      if (!startDateStr) {
+        return {
+          valid: false,
+          hasWeekday: false,
+          hasWeekendOrHoliday: false,
+          isWeekendHolidayOnly: false,
+          isWeekdayOnly: false,
+          rangeLabel: "日程未指定",
+          typeLabel: "すべての曜日条件を表示",
+          badgeClass: "bg-slate-200 text-slate-700"
+        };
+      }
+
+      const [y, m, d] = startDateStr.split("-").map(Number);
+      const weekdaysJP = ["日", "月", "火", "水", "木", "金", "土"];
+      let hasWeekday = false;
+      let hasWeekendOrHoliday = false;
+      const dateLabels = [];
+      const holidayNotes = [];
+
+      for (let i = 0; i < durationDays; i++) {
+        const cur = new Date(y, m - 1, d + i);
+        const dow = cur.getDay();
+        const holidayName = getJapaneseHolidayName(cur);
+        const isWeekendOrHol = dow === 0 || dow === 6 || Boolean(holidayName);
+
+        if (isWeekendOrHol) {
+          hasWeekendOrHoliday = true;
+          if (holidayName) holidayNotes.push(`${cur.getMonth() + 1}/${cur.getDate()}(${holidayName})`);
+        } else {
+          hasWeekday = true;
+        }
+
+        if (i === 0 || i === durationDays - 1) {
+          const tag = holidayName ? `${weekdaysJP[dow]}・祝` : weekdaysJP[dow];
+          dateLabels.push(`${cur.getMonth() + 1}月${cur.getDate()}日(${tag})`);
+        }
+      }
+
+      const rangeLabel =
+        durationDays === 1 ? dateLabels[0] : `${dateLabels[0]} 〜 ${dateLabels[1]}（${durationDays}日間）`;
+
+      let typeLabel = "";
+      let badgeClass = "";
+
+      if (hasWeekendOrHoliday && !hasWeekday) {
+        typeLabel = "土日祝のみの日程";
+        badgeClass = "bg-rose-100 text-rose-800 border border-rose-200";
+      } else if (hasWeekday && !hasWeekendOrHoliday) {
+        typeLabel = "平日のみの日程";
+        badgeClass = "bg-sky-100 text-sky-800 border border-sky-200";
+      } else {
+        typeLabel = "平日＋土日祝を含む日程";
+        badgeClass = "bg-amber-100 text-amber-800 border border-amber-200";
+      }
+
+      return {
+        valid: true,
+        hasWeekday,
+        hasWeekendOrHoliday,
+        isWeekendHolidayOnly: hasWeekendOrHoliday && !hasWeekday,
+        isWeekdayOnly: hasWeekday && !hasWeekendOrHoliday,
+        rangeLabel,
+        typeLabel,
+        badgeClass,
+        holidayNotes
+      };
+    }
 
     // ==========================================
     // 初期化処理
     // ==========================================
     window.addEventListener("DOMContentLoaded", () => {
+      const defaultSat = getNextSaturdayISO();
+      const dateInput = document.getElementById("start-date-input");
+      dateInput.value = defaultSat;
+      currentFilters.startDate = defaultSat;
+      currentFilters.duration = 1;
+
       renderFilterButtons();
-      runDiagnosis();
+      handleDateOrDurationChange();
       renderDatabaseTable();
     });
 
@@ -649,15 +892,49 @@
       });
     }
 
+    function handleDateOrDurationChange() {
+      const startDate = document.getElementById("start-date-input").value;
+      const duration = Number(document.getElementById("duration-select").value);
+      currentFilters.startDate = startDate;
+      currentFilters.duration = duration;
+
+      const schedule = analyzeSchedule(startDate, duration);
+      const summaryBox = document.getElementById("schedule-summary-box");
+
+      const holidayText =
+        schedule.holidayNotes && schedule.holidayNotes.length > 0
+          ? `<span class="text-rose-600 font-medium">※祝日：${schedule.holidayNotes.join("・")}</span>`
+          : "";
+
+      summaryBox.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-slate-600 font-semibold">判定日程：${escapeHtml(schedule.rangeLabel)}</span>
+          ${holidayText}
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full font-bold ${schedule.badgeClass}">
+          ${escapeHtml(schedule.typeLabel)}
+        </span>
+      `;
+
+      runDiagnosis();
+    }
+
     function resetFilters() {
+      const defaultSat = getNextSaturdayISO();
+      document.getElementById("start-date-input").value = defaultSat;
+      document.getElementById("duration-select").value = "1";
+      document.getElementById("show-excluded-toggle").checked = false;
+
       currentFilters = {
         area: "すべて（指定なし）",
-        days: "指定なし",
-        style: "指定なし",
-        level: "指定なし"
+        startDate: defaultSat,
+        duration: 1,
+        style: "すべて",
+        level: "すべて"
       };
+
       renderFilterButtons();
-      runDiagnosis();
+      handleDateOrDurationChange();
       showToast("条件をリセットしました");
     }
 
@@ -672,20 +949,31 @@
       const container = document.getElementById("ticket-cards-container");
       const countBtn = document.getElementById("result-count-btn");
       const badgeCount = document.getElementById("result-badge-count");
+      const showExcluded = document.getElementById("show-excluded-toggle").checked;
 
-      // アクティブな条件数をカウント
+      const schedule = analyzeSchedule(currentFilters.startDate, currentFilters.duration);
+
       let activeCriteriaCount = 0;
       if (currentFilters.area !== "すべて（指定なし）") activeCriteriaCount++;
-      if (currentFilters.days !== "指定なし") activeCriteriaCount++;
-      if (currentFilters.style !== "指定なし") activeCriteriaCount++;
-      if (currentFilters.level !== "指定なし") activeCriteriaCount++;
+      activeCriteriaCount++; // 日数フィット判定
+      if (currentFilters.style !== "すべて") activeCriteriaCount++;
+      if (currentFilters.level !== "すべて") activeCriteriaCount++;
 
-      // 各切符のスコアを計算
-      const scoredTickets = ticketsData.map((ticket) => {
+      const evaluatedTickets = ticketsData.map((ticket) => {
         let matchedCount = 0;
         let areaMismatch = false;
+        let dateExcludedReason = null;
 
-        // 1. 都道府県判定
+        // 1. 日程（曜日・祝日）利用可否判定
+        if (schedule.valid) {
+          if (ticket.dayCondition === "weekend_only" && schedule.hasWeekday) {
+            dateExcludedReason = "選択した日程に「平日」が含まれているため、土日祝・特定日限定のこの切符は利用できません。";
+          } else if (ticket.dayCondition === "weekday_only" && schedule.hasWeekendOrHoliday) {
+            dateExcludedReason = "選択した日程に「土日祝」が含まれているため、平日限定のこの切符は利用できません。";
+          }
+        }
+
+        // 2. 都道府県判定
         if (currentFilters.area !== "すべて（指定なし）") {
           if (ticket.prefectures.includes(currentFilters.area)) {
             matchedCount++;
@@ -694,57 +982,59 @@
           }
         }
 
-        // 2. 日数判定
-        if (currentFilters.days !== "指定なし") {
-          const targetDay = currentFilters.days === "1泊2日以上" ? "1泊2日" : "日帰り";
-          if (ticket.days.includes(targetDay)) matchedCount++;
+        // 3. 旅行期間フィット判定
+        const fitDurations = ticket.fitDurations || [1];
+        if (fitDurations.includes(currentFilters.duration)) {
+          matchedCount++;
         }
 
-        // 3. テーマ判定
-        if (currentFilters.style !== "指定なし") {
-          if (ticket.style.includes(currentFilters.style)) matchedCount++;
+        // 4. テーマ判定
+        if (currentFilters.style !== "すべて") {
+          if (ticket.style.includes(currentFilters.style)) {
+            matchedCount++;
+          }
         }
 
-        // 4. 難易度判定
-        if (currentFilters.level !== "指定なし") {
-          if (ticket.level === currentFilters.level) matchedCount++;
+        // 5. 難易度判定
+        if (currentFilters.level !== "すべて") {
+          if (ticket.level === currentFilters.level) {
+            matchedCount++;
+          }
         }
 
-        // マッチ度（%）の算出
-        let matchPercent = 100;
-        if (activeCriteriaCount > 0) {
-          matchPercent = Math.round((matchedCount / activeCriteriaCount) * 100);
-        }
+        const matchPercent = Math.round((matchedCount / activeCriteriaCount) * 100);
 
         return {
           ...ticket,
           matchedCount,
           matchPercent,
-          areaMismatch
+          areaMismatch,
+          dateExcludedReason
         };
       });
 
-      // フィルタリングとソート：
-      // 条件指定がある場合、マッチ度0%や都道府県不一致は除外しつつ、関連度の高い順に並べる
-      let filtered = scoredTickets;
-      if (activeCriteriaCount > 0) {
-        filtered = scoredTickets.filter((t) => t.matchedCount > 0 && !t.areaMismatch);
-      }
+      // 都道府県不一致を除外し、日程条件合致・不合致でフィルタリング
+      let filtered = evaluatedTickets.filter((t) => {
+        if (t.areaMismatch) return false;
+        if (t.dateExcludedReason && !showExcluded) return false;
+        return true;
+      });
 
+      // ソート（利用可能な切符を優先 → マッチ度順 → 単一都県優先 → ID順）
       filtered.sort((a, b) => {
+        const aExcluded = a.dateExcludedReason ? 1 : 0;
+        const bExcluded = b.dateExcludedReason ? 1 : 0;
+        if (aExcluded !== bExcluded) return aExcluded - bExcluded;
         if (b.matchPercent !== a.matchPercent) return b.matchPercent - a.matchPercent;
-        // 同じマッチ度の場合、単一都県特化の切符を広域パスより少し優先して表示
         if (a.prefectures.length !== b.prefectures.length) {
           return a.prefectures.length - b.prefectures.length;
         }
         return a.id - b.id;
       });
 
-      // 件数表示更新
       countBtn.textContent = filtered.length;
       badgeCount.textContent = `${filtered.length}件`;
 
-      // 結果が0件の場合
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
@@ -754,7 +1044,7 @@
               </svg>
             </div>
             <h4 class="font-bold text-slate-700">条件にぴったりの切符が見つかりませんでした</h4>
-            <p class="text-xs sm:text-sm text-slate-500">「テーマ」や「切符の扱い慣れ」を「指定なし」にすると候補が広がります。</p>
+            <p class="text-xs sm:text-sm text-slate-500">「日程条件に合わない切符も参考として表示する」にチェックを入れるか、条件をリセットしてみてください。</p>
             <button onclick="resetFilters()" class="mt-2 bg-sky-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-sky-700">
               すべての条件をリセット
             </button>
@@ -763,20 +1053,24 @@
         return;
       }
 
-      // カード描画
       container.innerHTML = filtered
         .map((ticket) => {
-          // マッチ度バッジの色と文言
+          const isExcluded = Boolean(ticket.dateExcludedReason);
+
+          // マッチ度バッジ
           let matchBadgeHtml = "";
-          if (activeCriteriaCount === 0) {
-            matchBadgeHtml = `<span class="bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold px-2.5 py-1 rounded-full">定番おすすめ</span>`;
+          if (isExcluded) {
+            matchBadgeHtml = `<span class="bg-slate-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">日程条件対象外</span>`;
           } else if (ticket.matchPercent === 100) {
             matchBadgeHtml = `<span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-xs flex items-center gap-1">★ マッチ度 100%</span>`;
           } else {
             matchBadgeHtml = `<span class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">マッチ度 ${ticket.matchPercent}%</span>`;
           }
 
-          // 都道府県バッジ（複数都県またぎの場合はコンパクトに表示）
+          // 利用可能日条件バッジ
+          const dayCondBadge = getDayConditionBadgeHtml(ticket.dayCondition);
+
+          // 都道府県バッジ
           const prefBadgesHtml = ticket.prefectures
             .map(
               (p) =>
@@ -790,23 +1084,38 @@
               ? "bg-teal-50 text-teal-700 border-teal-200"
               : "bg-indigo-50 text-indigo-700 border-indigo-200";
 
+          // 日程除外時の警告バナー
+          const excludedBannerHtml = isExcluded
+            ? `
+              <div class="bg-rose-50 border-b border-rose-200 px-5 py-2.5 flex items-center gap-2 text-xs sm:text-sm text-rose-800 font-medium">
+                <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>${escapeHtml(ticket.dateExcludedReason)}</span>
+              </div>
+            `
+            : "";
+
           return `
             <article class="bg-white rounded-2xl shadow-sm border ${
-              ticket.matchPercent === 100 && activeCriteriaCount > 0
+              isExcluded
+                ? "border-slate-300 opacity-85"
+                : ticket.matchPercent === 100
                 ? "border-emerald-300 ring-2 ring-emerald-500/10"
                 : "border-slate-200/90"
             } overflow-hidden transition-all hover:shadow-md animate-fade-in">
               
+              ${excludedBannerHtml}
+
               <!-- カード上部ヘッダー -->
               <div class="p-5 sm:p-6 pb-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${matchBadgeHtml}
                     ${prefBadgesHtml}
+                    ${dayCondBadge}
+                    <span class="bg-sky-50 text-sky-700 border border-sky-200 text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.validDurationLabel)}</span>
                     <span class="border ${levelBadgeClass} text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.level)}</span>
-                  </div>
-                  <div class="text-xs text-slate-500 font-medium">
-                    対象：${ticket.days.map(escapeHtml).join(" / ")}
                   </div>
                 </div>
 
@@ -818,6 +1127,14 @@
                   <div class="text-sm sm:text-base font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-lg self-start sm:self-auto shrink-0">
                     ${escapeHtml(ticket.price)}
                   </div>
+                </div>
+
+                <!-- 利用可能な鉄道会社（パス名の直下） -->
+                <div class="mt-2 flex items-start sm:items-center gap-1.5 text-xs sm:text-sm text-slate-600 bg-slate-100/90 px-3 py-1.5 rounded-lg border border-slate-200/70">
+                  <svg class="w-4 h-4 text-sky-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-6 4h4M7 3h10a2 2 0 012 2v11a3 3 0 01-3 3H8a3 3 0 01-3-3V5a2 2 0 012-2zm1 16l-2 2m10-2l2 2"></path>
+                  </svg>
+                  <span><strong class="text-slate-700">利用可能路線：</strong>${escapeHtml(ticket.railways)}</span>
                 </div>
 
                 <!-- 一言キャッチコピー -->
@@ -886,8 +1203,24 @@
         .join("");
     }
 
+    function getDayConditionBadgeHtml(dayCondition) {
+      if (dayCondition === "weekend_only") {
+        return `<span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-0.5 rounded-md">土日祝・特定日限定</span>`;
+      }
+      if (dayCondition === "weekday_only") {
+        return `<span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded-md">平日限定</span>`;
+      }
+      return `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium px-2.5 py-0.5 rounded-md">毎日利用可</span>`;
+    }
+
+    function getDayConditionText(dayCondition) {
+      if (dayCondition === "weekend_only") return "土日祝・特定日限定";
+      if (dayCondition === "weekday_only") return "平日限定";
+      return "毎日利用可";
+    }
+
     // ==========================================
-    // データ一覧（スプレッドシート風）描画・編集
+    // データ一覧（DB）描画・CSV出力・編集
     // ==========================================
     function renderDatabaseTable() {
       const tbody = document.getElementById("database-table-body");
@@ -895,10 +1228,13 @@
         .map(
           (t) => `
           <tr class="hover:bg-slate-50 transition-colors">
-            <td class="py-3 px-3 font-mono text-slate-400">${t.id}</td>
-            <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(t.name)}</td>
-            <td class="py-3 px-3">
-              <div class="flex flex-wrap gap-1 max-w-[180px]">
+            <td class="py-3 px-3 font-mono text-slate-400 align-top">${t.id}</td>
+            <td class="py-3 px-3 align-top min-w-[220px]">
+              <div class="font-bold text-slate-800">${escapeHtml(t.name)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(t.railways)}</div>
+            </td>
+            <td class="py-3 px-3 align-top">
+              <div class="flex flex-wrap gap-1 max-w-[160px]">
                 ${t.prefectures
                   .map(
                     (p) =>
@@ -907,15 +1243,16 @@
                   .join("")}
               </div>
             </td>
-            <td class="py-3 px-3 whitespace-nowrap text-slate-600">${t.days.map(escapeHtml).join(", ")}</td>
-            <td class="py-3 px-3 text-slate-600 max-w-[160px] truncate">${t.style.map(escapeHtml).join(", ")}</td>
-            <td class="py-3 px-3 whitespace-nowrap">
-              <span class="text-xs px-2 py-0.5 rounded ${
+            <td class="py-3 px-3 whitespace-nowrap align-top">${getDayConditionBadgeHtml(t.dayCondition)}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-slate-600 align-top">${escapeHtml(t.validDurationLabel)}</td>
+            <td class="py-3 px-3 whitespace-nowrap font-medium text-slate-700 align-top">${escapeHtml(t.price)}</td>
+            <td class="py-3 px-3 align-top">
+              <div class="text-xs text-slate-600">${t.style.map(escapeHtml).join(" / ")}</div>
+              <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded ${
                 t.level === "超初心者向け" ? "bg-teal-50 text-teal-700" : "bg-indigo-50 text-indigo-700"
               }">${escapeHtml(t.level)}</span>
             </td>
-            <td class="py-3 px-3 whitespace-nowrap text-slate-700">${escapeHtml(t.price)}</td>
-            <td class="py-3 px-3 whitespace-nowrap text-center">
+            <td class="py-3 px-3 whitespace-nowrap text-center align-top">
               <button onclick="openTicketModal(${t.id})" class="text-sky-600 hover:text-sky-800 font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-sky-50 transition-colors">
                 編集
               </button>
@@ -924,6 +1261,58 @@
         `
         )
         .join("");
+    }
+
+    function downloadCSV() {
+      const headers = [
+        "id",
+        "name",
+        "railways",
+        "prefectures",
+        "day_condition",
+        "valid_duration",
+        "price",
+        "style",
+        "level",
+        "catchcopy",
+        "good_point",
+        "caution",
+        "model_course"
+      ];
+
+      const escapeCSV = (val) => `"${String(val).replace(/"/g, '""')}"`;
+
+      const rows = ticketsData.map((t) =>
+        [
+          t.id,
+          t.name,
+          t.railways,
+          t.prefectures.join("|"),
+          getDayConditionText(t.dayCondition),
+          t.validDurationLabel,
+          t.price,
+          t.style.join("|"),
+          t.level,
+          t.catchcopy,
+          t.good_point,
+          t.caution,
+          t.model_course
+        ]
+          .map(escapeCSV)
+          .join(",")
+      );
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "kanto_free_passes.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("CSVファイルをダウンロードしました");
     }
 
     // ==========================================
@@ -942,6 +1331,9 @@
         document.getElementById("form-id").value = ticket.id;
         document.getElementById("form-name").value = ticket.name;
         document.getElementById("form-price").value = ticket.price;
+        document.getElementById("form-railways").value = ticket.railways;
+        document.getElementById("form-day-condition").value = ticket.dayCondition || "daily";
+        document.getElementById("form-valid-duration-label").value = ticket.validDurationLabel;
         document.getElementById("form-level").value = ticket.level;
         document.getElementById("form-catchcopy").value = ticket.catchcopy;
         document.getElementById("form-good").value = ticket.good_point;
@@ -952,7 +1344,7 @@
           cb.checked = ticket.prefectures.includes(cb.value);
         });
         document.querySelectorAll('input[name="form-days"]').forEach((cb) => {
-          cb.checked = ticket.days.includes(cb.value);
+          cb.checked = (ticket.fitDurations || [1]).includes(Number(cb.value));
         });
         document.querySelectorAll('input[name="form-style"]').forEach((cb) => {
           cb.checked = ticket.style.includes(cb.value);
@@ -960,7 +1352,8 @@
       } else {
         title.textContent = "新しい切符データを追加";
         document.getElementById("form-id").value = "";
-        // 新規追加時はデフォルトで東京都にチェック
+        document.getElementById("form-day-condition").value = "daily";
+        document.getElementById("form-valid-duration-label").value = "1日間有効";
         const defaultPref = document.querySelector('input[name="form-prefectures"][value="東京都"]');
         if (defaultPref) defaultPref.checked = true;
       }
@@ -979,8 +1372,8 @@
       const selectedPrefectures = Array.from(document.querySelectorAll('input[name="form-prefectures"]:checked')).map(
         (cb) => cb.value
       );
-      const selectedDays = Array.from(document.querySelectorAll('input[name="form-days"]:checked')).map(
-        (cb) => cb.value
+      const selectedDays = Array.from(document.querySelectorAll('input[name="form-days"]:checked')).map((cb) =>
+        Number(cb.value)
       );
       const selectedStyles = Array.from(document.querySelectorAll('input[name="form-style"]:checked')).map(
         (cb) => cb.value
@@ -990,9 +1383,12 @@
         id: idVal ? Number(idVal) : ticketsData.length + 1,
         name: document.getElementById("form-name").value.trim(),
         price: document.getElementById("form-price").value.trim(),
+        railways: document.getElementById("form-railways").value.trim(),
+        dayCondition: document.getElementById("form-day-condition").value,
+        validDurationLabel: document.getElementById("form-valid-duration-label").value.trim(),
         prefectures: selectedPrefectures.length > 0 ? selectedPrefectures : ["東京都"],
         level: document.getElementById("form-level").value,
-        days: selectedDays.length > 0 ? selectedDays : ["日帰り"],
+        fitDurations: selectedDays.length > 0 ? selectedDays : [1],
         style: selectedStyles.length > 0 ? selectedStyles : ["王道観光"],
         catchcopy: document.getElementById("form-catchcopy").value.trim(),
         good_point: document.getElementById("form-good").value.trim(),
