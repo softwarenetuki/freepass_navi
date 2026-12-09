@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>関東フリー切符ナビ（プロトタイプ）</title>
-  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000bcac81f8b36d24195d8a060f%26fn%3Dcode_artifact%25281%2529.html%26cd%3Dattachment%26ts%3D498888%26p%3Dfs%26cid%3D1%26sig%3D4616fd88252860a57015af0b0000eee39dbf8dbb0a9d30fabe60026caffb8313%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000f1ac82129945d7ee2395a62a%26fn%3Dcode_artifact%25282%2529.html%26cd%3Dattachment%26ts%3D498888%26p%3Dfs%26cid%3D1%26sig%3Dec8005376968fca41b666babb352bb5c40d497186e53fbc3792dd844e9e96d1c%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -179,7 +179,7 @@
             <span>日程条件に合わない切符も参考として表示する</span>
           </label>
           <button onclick="scrollToResults()" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
-            <span>診断結果を見る（<span id="result-count-btn">13</span>件）</span>
+            <span>診断結果を見る（<span id="result-count-btn">18</span>件）</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
@@ -192,7 +192,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
             <span>おすすめのフリー切符</span>
-            <span id="result-badge-count" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">13件</span>
+            <span id="result-badge-count" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">18件</span>
           </h3>
           <span class="text-xs text-slate-500">日程条件＆マッチ度順に表示中</span>
         </div>
@@ -307,6 +307,7 @@
             <select id="form-day-condition" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-sky-500">
               <option value="daily">毎日利用可</option>
               <option value="weekend_only">土日祝・特定日限定</option>
+              <option value="weekend_or_designated">土休日＋指定期間（休日おでかけパス）</option>
               <option value="weekday_only">平日限定</option>
               <option value="seasonal">期間限定（発売時期あり）</option>
             </select>
@@ -597,7 +598,7 @@
         price: "浅草発 3,000円",
         catchcopy: "浅草からの往復＋日光の世界遺産めぐりバスが2日間乗り放題",
         good_point: "スマホ画面を見せるだけで東武線の往復と日光エリアの電車・バスに乗車可能。東照宮周辺の観光に最適です。",
-        caution: "中禅寺湖や湯元温泉まで行く場合は対象エリア外のため、上位版の「まるごと日光・鬼怒川フリーパス」が必要です。",
+        caution: "中禅寺湖・華厳の滝まで足を延ばす場合は、対象範囲が広い「デジタル中禅寺・華厳の滝フリーパス」を検討してください。",
         model_course: "1日目：浅草発 → 東武日光駅 → 日光東照宮・二荒山神社 / 2日目：日光田母沢御用邸 → 門前町食べ歩き"
       },
       {
@@ -647,6 +648,86 @@
         good_point: "つくばエクスプレス全線が1日乗り放題。秋葉原からつくばまで往復するだけで元が取れるため、初心者でも計算いらずです。",
         caution: "発売期間が限定（GW・夏休み・年末年始・土日祝の特定キャンペーン時など）されている場合があるため事前に発売状況を確認。",
         model_course: "09:30 秋葉原発 → 10:30 つくば駅・JAXA筑波宇宙センター → 14:30 流山おおたかの森散策 → 18:00 浅草"
+      },
+      {
+        id: 14,
+        name: "休日おでかけパス",
+        railways: "JR東日本（東京近郊フリーエリア）・りんかい線・東京モノレール",
+        prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県"],
+        dayCondition: "weekend_or_designated",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
+        style: ["乗り物・景色", "王道観光"],
+        level: "慣れてきた人向け",
+        price: "大人 2,950円／小児 1,470円",
+        catchcopy: "JRの広いフリーエリアに、りんかい線・東京モノレールもプラス",
+        good_point: "東京近郊のJR線普通・快速列車の普通車自由席に加え、りんかい線と東京モノレールも1日乗り降り自由。別途特急券等を購入すれば対象エリア内の新幹線・特急も利用できます。",
+        caution: "土休日のほか、4/29〜5/5・7/20〜8/31・12/29〜1/3は平日も利用可能。東海道新幹線は対象外で、紙のきっぷのみです。",
+        model_course: "東京近郊のJR沿線を周遊 → お台場（りんかい線） → 羽田空港（東京モノレール）"
+      },
+      {
+        id: 15,
+        name: "ヨコハマ・みなとみらいパス",
+        railways: "JR京浜東北・根岸線（横浜〜新杉田）・横浜高速鉄道みなとみらい線",
+        prefectures: ["神奈川県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
+        style: ["街歩き・グルメ", "王道観光"],
+        level: "超初心者向け",
+        price: "大人 560円／小児 280円",
+        catchcopy: "横浜・元町・中華街・みなとみらいを1枚で散策",
+        good_point: "JR横浜〜新杉田間とみなとみらい線が1日乗り降り自由。横浜中華街、山下公園、赤レンガ倉庫、みなとみらいを巡る街歩きに便利です。",
+        caution: "JRのフリー区間は横浜〜新杉田間です。三溪園などへ向かうバスや、エリア外の移動は別料金です。",
+        model_course: "横浜駅 → 桜木町・みなとみらい → 元町・中華街 → 山下公園 → 石川町"
+      },
+      {
+        id: 16,
+        name: "東急線ワンデーパス",
+        railways: "東急電鉄全線（こどもの国線を含む）",
+        prefectures: ["東京都", "神奈川県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        fitDurations: [1],
+        style: ["街歩き・グルメ", "王道観光"],
+        level: "超初心者向け",
+        price: "大人 780円／小児 390円（Q SKIP限定 大人740円）",
+        catchcopy: "渋谷・自由が丘・二子玉川・横浜方面を東急線で周遊",
+        good_point: "東急線全線が1日乗り降り自由。沿線のカフェや商店街、街歩きを複数楽しむ日に向いています。",
+        caution: "JR線・東京メトロ・横浜市営地下鉄は対象外です。モバイルPASMOやApple PayのPASMOなど、利用できないICカードがあります。",
+        model_course: "渋谷 → 自由が丘 → 二子玉川 → たまプラーザ → 武蔵小杉"
+      },
+      {
+        id: 17,
+        name: "丹沢・大山フリーパス",
+        railways: "小田急線（発駅〜本厚木・渋沢間の往復）・神奈川中央交通指定区間・大山ケーブル（Aキップのみ）",
+        prefectures: ["神奈川県"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効（A・Bキップ）",
+        fitDurations: [1, 2],
+        style: ["温泉・自然", "乗り物・景色"],
+        level: "慣れてきた人向け",
+        price: "発駅・券種により大人790〜2,520円",
+        catchcopy: "大山ハイキング・阿夫利神社・丹沢エリアの周遊に",
+        good_point: "Aキップは大山ケーブルカー付き、Bキップはケーブルカーなし。小田急線の発駅に応じた往復割引と、指定区間のバス・鉄道の周遊を組み合わせられます。",
+        caution: "発駅によって料金が変わります。Bキップに大山ケーブルカーは含まれず、ケーブルカーを利用する場合は別料金（割引あり）です。",
+        model_course: "伊勢原駅 → 大山ケーブル → 阿夫利神社 → 大山寺・こま参道 → 伊勢原駅"
+      },
+      {
+        id: 18,
+        name: "デジタル中禅寺・華厳の滝フリーパス",
+        railways: "東武鉄道・東武バス日光",
+        prefectures: ["栃木県"],
+        dayCondition: "daily",
+        validDurationLabel: "4日間有効",
+        fitDurations: [1, 2, 3],
+        style: ["温泉・自然", "乗り物・景色", "王道観光"],
+        level: "慣れてきた人向け",
+        price: "浅草発 大人 4,500円／小児 2,250円",
+        catchcopy: "日光東照宮だけでなく中禅寺湖・華厳の滝まで足を延ばす旅に",
+        good_point: "NIKKO MaaSで購入するデジタルパス。世界遺産エリアから中禅寺湖・華厳の滝方面まで、対象の鉄道・バスを組み合わせて4日間周遊できます。",
+        caution: "表示価格は浅草発の目安です。発駅や季節で価格が異なる場合があり、特急・SL・DLは別料金です。購入画面で対象区間を確認してください。",
+        model_course: "東武日光駅 → 日光東照宮 → 中禅寺湖 → 華厳の滝 → 奥日光散策"
       }
     ];
 
@@ -850,7 +931,19 @@
         { id: "misaki", name: "三崎港・まぐろ料理", area: "三浦" },
         { id: "hakone", name: "箱根湯本・温泉街", area: "箱根" },
         { id: "owakudani", name: "大涌谷", area: "箱根" },
-        { id: "ashinoko", name: "芦ノ湖・箱根神社", area: "箱根" }
+        { id: "ashinoko", name: "芦ノ湖・箱根神社", area: "箱根" },
+        { id: "oyama", name: "大山・阿夫利神社", area: "伊勢原" },
+        { id: "oyama_cable", name: "大山ケーブルカー・大山寺", area: "伊勢原" },
+        { id: "yabitsu", name: "ヤビツ峠・丹沢ハイキング", area: "秦野" },
+        { id: "iiyama", name: "飯山温泉", area: "厚木" },
+        { id: "yokohama", name: "横浜赤レンガ倉庫", area: "横浜" },
+        { id: "yamashita", name: "山下公園・横浜中華街", area: "横浜" },
+        { id: "minatomirai", name: "みなとみらい・大さん橋", area: "横浜" },
+        { id: "motomachi", name: "元町・山手西洋館", area: "横浜" },
+        { id: "jiyugaoka", name: "自由が丘", area: "目黒" },
+        { id: "futakotamagawa", name: "二子玉川", area: "世田谷" },
+        { id: "musashikosugi", name: "武蔵小杉", area: "川崎" },
+        { id: "tamagawa", name: "多摩川台公園", area: "大田" }
       ],
       "千葉県": [
         { id: "naritasan", name: "成田山新勝寺・表参道", area: "成田" },
@@ -890,6 +983,22 @@
         { id: "hitachi", name: "国営ひたち海浜公園", area: "ひたちなか" }
       ]
     };
+
+    function isHolidayOdekakePassValid(startDate, duration) {
+      if (!startDate) return true;
+      const [y, m, d] = startDate.split("-").map(Number);
+      for (let i = 0; i < duration; i++) {
+        const date = new Date(y, m - 1, d + i);
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        const weekday = date.getDay();
+        const inSpring = month === 4 && day >= 29 || month === 5 && day <= 5;
+        const inSummer = month === 7 && day >= 20 || month === 8;
+        const inWinter = month === 12 && day >= 29 || month === 1 && day <= 3;
+        if (!(weekday === 0 || weekday === 6 || inSpring || inSummer || inWinter)) return false;
+      }
+      return true;
+    }
 
     function isWithinTicketPeriod(ticket, startDate, duration) {
       if (!ticket.availablePeriods || !startDate) return true;
@@ -932,8 +1041,11 @@
           <span class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">${selectedIds.includes(place.id) ? '☑' : '□'}</span><span><strong class="block text-xs text-slate-800">${escapeHtml(place.name)}</strong><span class="text-[11px] text-slate-500">${escapeHtml(place.area)}</span></span></span>
         </button>`).join("");
       const itineraryHtml = selected.length ? selected.map((place, index) => {
-        const day = ticket.validDurationLabel.includes("2日") && selected.length > 3 && index >= Math.ceil(selected.length/2) ? 2 : 1;
-        const dayIndex = day === 2 ? index - Math.ceil(selected.length/2) : index;
+        const durationMatch = ticket.validDurationLabel.match(/(\d+)日間/);
+        const passDays = durationMatch ? Number(durationMatch[1]) : 1;
+        const itemsPerDay = Math.max(1, Math.ceil(selected.length / passDays));
+        const day = Math.min(passDays, Math.floor(index / itemsPerDay) + 1);
+        const dayIndex = index % itemsPerDay;
         const hour = 9 + dayIndex * 2;
         return `<li class="flex items-center gap-3 py-2"><span class="w-14 shrink-0 text-xs font-bold text-sky-700">${day === 2 ? '2日目' : '1日目'} ${String(hour).padStart(2,'0')}:00</span><span class="flex-1 text-sm text-slate-800">${escapeHtml(place.name)}</span><span class="flex gap-1"><button type="button" aria-label="上へ" onclick="moveDestination(${ticket.id}, '${place.id}', -1)" class="rounded-md border px-2 py-1 text-xs">↑</button><button type="button" aria-label="下へ" onclick="moveDestination(${ticket.id}, '${place.id}', 1)" class="rounded-md border px-2 py-1 text-xs">↓</button><button type="button" aria-label="削除" onclick="toggleDestination(${ticket.id}, '${place.id}')" class="rounded-md border px-2 py-1 text-xs text-rose-600">×</button></span></li>`;
       }).join("") : '<li class="text-xs text-slate-500 py-2">まだ行き先が選ばれていません。上の候補から2か所以上選んでみてね。</li>';
@@ -1096,6 +1208,8 @@
             dateExcludedReason = `利用期間外です。利用可能期間：${periods.map(p => `${p.start}〜${p.end}`).join("・")}`;
           } else if (ticket.dayCondition === "weekend_only" && schedule.hasWeekday) {
             dateExcludedReason = "選択した日程に「平日」が含まれているため、土日祝・特定日限定のこの切符は利用できません。";
+          } else if (ticket.dayCondition === "weekend_or_designated" && !isHolidayOdekakePassValid(currentFilters.startDate, currentFilters.duration)) {
+            dateExcludedReason = "休日おでかけパスは土休日、または4/29〜5/5・7/20〜8/31・12/29〜1/3の指定期間に利用できます。";
           } else if (ticket.dayCondition === "weekday_only" && schedule.hasWeekendOrHoliday) {
             dateExcludedReason = "選択した日程に「土日祝」が含まれているため、平日限定のこの切符は利用できません。";
           }
@@ -1330,6 +1444,9 @@
       if (dayCondition === "weekday_only") {
         return `<span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded-md">平日限定</span>`;
       }
+      if (dayCondition === "weekend_or_designated") {
+        return `<span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-0.5 rounded-md">土休日・指定期間</span>`;
+      }
       if (dayCondition === "seasonal") {
         return `<span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">期間限定</span>`;
       }
@@ -1339,6 +1456,7 @@
     function getDayConditionText(dayCondition) {
       if (dayCondition === "weekend_only") return "土日祝・特定日限定";
       if (dayCondition === "weekday_only") return "平日限定";
+      if (dayCondition === "weekend_or_designated") return "土休日・指定期間";
       if (dayCondition === "seasonal") return "期間限定";
       return "毎日利用可";
     }
