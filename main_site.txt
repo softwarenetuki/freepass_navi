@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>関東フリー切符ナビ（プロトタイプ）</title>
-  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000f1ac82129945d7ee2395a62a%26fn%3Dcode_artifact%25282%2529.html%26cd%3Dattachment%26ts%3D498888%26p%3Dfs%26cid%3D1%26sig%3Dec8005376968fca41b666babb352bb5c40d497186e53fbc3792dd844e9e96d1c%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000007b9c81f8a5bdf32e34078959%26fn%3Dkanto_freepass_q1_multi.html%26cd%3Dattachment%26ts%3D498888%26p%3Dfs%26cid%3D1%26sig%3Df7131a6d79fc446961bdc9d44efe564c306c207425ef4bb3f84e0cb2b18b85cd%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -124,8 +124,9 @@
           <!-- Q1: 都道府県 -->
           <div>
             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">
-              Q1. 何県へ行きたいですか？（都道府県を選択）
+              Q1. 何県へ行きたいですか？（都道府県を複数選択可）
             </label>
+            <p class="text-[11px] text-slate-500 mb-2">複数の県を選べます。未選択の場合は、エリアを限定せずに検索します。</p>
             <div id="filter-area" class="flex flex-wrap gap-2"></div>
           </div>
 
@@ -735,13 +736,13 @@
     // 診断フィルター状態管理
     // ==========================================
     const filterOptions = {
-      area: ["すべて（指定なし）", "東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県"],
+      area: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県"],
       style: ["すべて", "街歩き・グルメ", "温泉・自然", "乗り物・景色", "王道観光"],
       level: ["すべて", "超初心者向け", "慣れてきた人向け"]
     };
 
     let currentFilters = {
-      area: "すべて（指定なし）",
+      area: [],
       startDate: "",
       duration: 1,
       style: "すべて",
@@ -1034,7 +1035,10 @@
     function renderModelPlanner(ticket) {
       if (activePlannerTicketId !== ticket.id) return "";
       const selectedIds = selectedPlacesByTicket[ticket.id] || [];
-      const places = ticket.prefectures.flatMap(pref => destinationCatalog[pref] || []);
+      const plannerPrefectures = currentFilters.area.length > 0
+        ? ticket.prefectures.filter(pref => currentFilters.area.includes(pref))
+        : ticket.prefectures;
+      const places = plannerPrefectures.flatMap(pref => destinationCatalog[pref] || []);
       const selected = selectedIds.map(id => places.find(place => place.id === id)).filter(Boolean);
       const optionsHtml = places.map(place => `
         <button type="button" onclick="toggleDestination(${ticket.id}, '${place.id}')" class="text-left rounded-xl border p-3 transition-all ${selectedIds.includes(place.id) ? 'border-sky-500 bg-sky-50 ring-1 ring-sky-200' : 'border-slate-200 bg-white hover:border-sky-300'}">
@@ -1053,7 +1057,8 @@
       return `
         <section class="mx-5 sm:mx-6 mb-5 rounded-2xl border border-sky-200 bg-sky-50/60 p-4 sm:p-5 animate-fade-in">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h5 class="font-bold text-slate-800 text-sm">行きたい場所を選んでモデルコースを作成</h5><span class="text-xs text-slate-500">${selected.length}か所選択中</span></div>
-          <p class="text-xs text-slate-600 mb-3">候補をクリックして複数選択できます。選んだ順にコースへ追加され、↑↓で順番も調整できます。</p>
+          <p class="text-xs text-slate-600 mb-3">候補はQ1で選んだ都道府県に絞っています（未選択の場合は、この切符の対象エリア全体）。候補を複数選択し、↑↓で順番も調整できます。</p>
+          <p class="text-[11px] text-slate-500 mb-3">表示対象：${plannerPrefectures.map(escapeHtml).join("・") || "該当する行き先がありません"}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
           <div class="mt-4 rounded-xl bg-white border border-slate-200 p-3"><div class="flex items-center justify-between gap-2"><strong class="text-xs text-slate-800">あなたのモデルコース</strong><span class="text-[11px] text-slate-500">選択順・目安時刻</span></div><ol class="mt-2 divide-y divide-slate-100">${itineraryHtml}</ol>
           ${selected.length >= 2 ? `<a href="${mapUrl}" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700">Google マップで経路を見る ↗</a>` : ''}
@@ -1111,6 +1116,45 @@
         const container = document.getElementById(`filter-${key}`);
         container.innerHTML = "";
 
+        // Q1だけは複数選択式。未選択＝エリア指定なし。
+        if (key === "area") {
+          const noneBtn = document.createElement("button");
+          noneBtn.type = "button";
+          noneBtn.textContent = "指定なし（すべて）";
+          const noneSelected = currentFilters.area.length === 0;
+          noneBtn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ${
+            noneSelected ? "pill-selected" : "pill-unselected"
+          }`;
+          noneBtn.onclick = () => {
+            currentFilters.area = [];
+            renderFilterButtons();
+            runDiagnosis();
+          };
+          container.appendChild(noneBtn);
+
+          filterOptions.area.forEach((option) => {
+            const isSelected = currentFilters.area.includes(option);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = `${isSelected ? "✓ " : ""}${option}`;
+            btn.className = `px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ${
+              isSelected ? "pill-selected" : "pill-unselected"
+            }`;
+            btn.setAttribute("aria-pressed", String(isSelected));
+            btn.onclick = () => {
+              if (isSelected) {
+                currentFilters.area = currentFilters.area.filter(area => area !== option);
+              } else {
+                currentFilters.area = [...currentFilters.area, option];
+              }
+              renderFilterButtons();
+              runDiagnosis();
+            };
+            container.appendChild(btn);
+          });
+          return;
+        }
+
         filterOptions[key].forEach((option) => {
           const isSelected = currentFilters[key] === option;
           const btn = document.createElement("button");
@@ -1163,7 +1207,7 @@
       document.getElementById("show-excluded-toggle").checked = false;
 
       currentFilters = {
-        area: "すべて（指定なし）",
+        area: [],
         startDate: defaultSat,
         duration: 1,
         style: "すべて",
@@ -1191,7 +1235,7 @@
       const schedule = analyzeSchedule(currentFilters.startDate, currentFilters.duration);
 
       let activeCriteriaCount = 0;
-      if (currentFilters.area !== "すべて（指定なし）") activeCriteriaCount++;
+      if (currentFilters.area.length > 0) activeCriteriaCount++;
       activeCriteriaCount++; // 日数フィット判定
       if (currentFilters.style !== "すべて") activeCriteriaCount++;
       if (currentFilters.level !== "すべて") activeCriteriaCount++;
@@ -1216,8 +1260,9 @@
         }
 
         // 2. 都道府県判定
-        if (currentFilters.area !== "すべて（指定なし）") {
-          if (ticket.prefectures.includes(currentFilters.area)) {
+        if (currentFilters.area.length > 0) {
+          const matchingAreas = currentFilters.area.filter(area => ticket.prefectures.includes(area));
+          if (matchingAreas.length > 0) {
             matchedCount++;
           } else {
             areaMismatch = true;
