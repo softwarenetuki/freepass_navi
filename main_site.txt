@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>関東フリー切符ナビ（プロトタイプ）</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000bcac81f8b36d24195d8a060f%26fn%3Dcode_artifact%25281%2529.html%26cd%3Dattachment%26ts%3D498888%26p%3Dfs%26cid%3D1%26sig%3D4616fd88252860a57015af0b0000eee39dbf8dbb0a9d30fabe60026caffb8313%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1795996467954&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -308,6 +308,7 @@
               <option value="daily">毎日利用可</option>
               <option value="weekend_only">土日祝・特定日限定</option>
               <option value="weekday_only">平日限定</option>
+              <option value="seasonal">期間限定（発売時期あり）</option>
             </select>
           </div>
           <div>
@@ -413,9 +414,8 @@
           <textarea id="form-caution" rows="2" required placeholder="例：特急列車に乗る場合は別途特急券が必要です。" class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500"></textarea>
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">ざっくりモデルコース *</label>
-          <input type="text" id="form-course" required placeholder="例：10:00 駅到着 → 12:00 ランチ → 15:00 観光" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
+        <div class="rounded-xl bg-sky-50 border border-sky-100 p-3 text-xs text-sky-800">
+          モデルコースは切符カードから行きたい場所を選んで、その場で作成できます。ここでの固定コース入力は不要です。
         </div>
 
         <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
@@ -552,8 +552,13 @@
         name: "サンキュー♥ちばフリーパス",
         railways: "JR東日本（千葉県内）・小湊鐵道・いすみ鉄道・銚子電鉄・流鉄・東京湾フェリーほか",
         prefectures: ["千葉県"],
-        dayCondition: "daily",
-        validDurationLabel: "2日間有効",
+        dayCondition: "seasonal",
+        validDurationLabel: "2日間有効・期間限定",
+        // JR東日本公式：2026年度は秋（9/1〜10/31）と早春（1/4〜2/28）が利用期間
+        availablePeriods: [
+          { start: "2026-09-01", end: "2026-10-31", label: "2026年秋" },
+          { start: "2027-01-04", end: "2027-02-28", label: "2027年早春" }
+        ],
         fitDurations: [2],
         style: ["乗り物・景色", "温泉・自然"],
         level: "慣れてきた人向け",
@@ -825,6 +830,126 @@
     }
 
     // ==========================================
+    // 行きたい場所から作るモデルコース
+    // ==========================================
+    let activePlannerTicketId = null;
+    const selectedPlacesByTicket = {};
+    const destinationCatalog = {
+      "東京都": [
+        { id: "ueno", name: "上野公園・博物館", area: "上野" },
+        { id: "asakusa", name: "浅草寺・仲見世", area: "浅草" },
+        { id: "skytree", name: "東京スカイツリー", area: "押上" },
+        { id: "ginza", name: "銀座・築地", area: "銀座" },
+        { id: "shibuya", name: "渋谷・表参道", area: "渋谷" },
+        { id: "shinjuku", name: "新宿御苑", area: "新宿" }
+      ],
+      "神奈川県": [
+        { id: "kamakura", name: "鎌倉・鶴岡八幡宮", area: "鎌倉" },
+        { id: "hasedera", name: "長谷寺・鎌倉大仏", area: "長谷" },
+        { id: "enoshima", name: "江の島", area: "藤沢" },
+        { id: "misaki", name: "三崎港・まぐろ料理", area: "三浦" },
+        { id: "hakone", name: "箱根湯本・温泉街", area: "箱根" },
+        { id: "owakudani", name: "大涌谷", area: "箱根" },
+        { id: "ashinoko", name: "芦ノ湖・箱根神社", area: "箱根" }
+      ],
+      "千葉県": [
+        { id: "naritasan", name: "成田山新勝寺・表参道", area: "成田" },
+        { id: "sawara", name: "佐原の町並み・小江戸散策", area: "香取" },
+        { id: "choshi", name: "銚子電鉄・犬吠埼", area: "銚子" },
+        { id: "nokogiri", name: "鋸山・日本寺", area: "富津" },
+        { id: "kamogawa", name: "鴨川シーワールド", area: "鴨川" },
+        { id: "tateyama", name: "館山・沖ノ島", area: "館山" },
+        { id: "kominato", name: "小湊鐵道・養老渓谷", area: "市原・大多喜" },
+        { id: "isumi", name: "いすみ鉄道沿線", area: "いすみ" },
+        { id: "motherfarm", name: "マザー牧場", area: "富津" },
+        { id: "katsuura", name: "勝浦朝市・海岸", area: "勝浦" },
+        { id: "nokogiri_ferry", name: "金谷港・東京湾フェリー", area: "富津" }
+      ],
+      "埼玉県": [
+        { id: "chichibu", name: "秩父神社・番場通り", area: "秩父" },
+        { id: "hitsujiyama", name: "羊山公園", area: "秩父" },
+        { id: "nagatoro", name: "長瀞・岩畳", area: "長瀞" },
+        { id: "kawagoe", name: "川越・蔵造りの町並み", area: "川越" }
+      ],
+      "群馬県": [
+        { id: "tomio", name: "富岡製糸場", area: "富岡" },
+        { id: "ikaho", name: "伊香保温泉・石段街", area: "渋川" },
+        { id: "kusatsu", name: "草津温泉", area: "草津" },
+        { id: "watarase", name: "わたらせ渓谷鐵道", area: "みどり" }
+      ],
+      "栃木県": [
+        { id: "tosho", name: "日光東照宮", area: "日光" },
+        { id: "lakechuzenji", name: "中禅寺湖・華厳の滝", area: "奥日光" },
+        { id: "kinugawa", name: "鬼怒川温泉", area: "日光" },
+        { id: "edowonder", name: "東武ワールドスクウェア", area: "鬼怒川" }
+      ],
+      "茨城県": [
+        { id: "kairakuen", name: "偕楽園", area: "水戸" },
+        { id: "nakaminato", name: "那珂湊おさかな市場", area: "ひたちなか" },
+        { id: "oarai", name: "大洗磯前神社・海岸", area: "大洗" },
+        { id: "hitachi", name: "国営ひたち海浜公園", area: "ひたちなか" }
+      ]
+    };
+
+    function isWithinTicketPeriod(ticket, startDate, duration) {
+      if (!ticket.availablePeriods || !startDate) return true;
+      const [y, m, d] = startDate.split("-").map(Number);
+      const last = new Date(y, m - 1, d + duration - 1);
+      const lastISO = `${last.getFullYear()}-${String(last.getMonth()+1).padStart(2,"0")}-${String(last.getDate()).padStart(2,"0")}`;
+      return ticket.availablePeriods.some(period => startDate >= period.start && lastISO <= period.end);
+    }
+
+    function toggleModelPlanner(ticketId) {
+      activePlannerTicketId = activePlannerTicketId === ticketId ? null : ticketId;
+      if (!selectedPlacesByTicket[ticketId]) selectedPlacesByTicket[ticketId] = [];
+      runDiagnosis();
+    }
+
+    function toggleDestination(ticketId, placeId) {
+      const selected = selectedPlacesByTicket[ticketId] || (selectedPlacesByTicket[ticketId] = []);
+      const index = selected.indexOf(placeId);
+      if (index >= 0) selected.splice(index, 1);
+      else selected.push(placeId);
+      runDiagnosis();
+    }
+
+    function moveDestination(ticketId, placeId, direction) {
+      const selected = selectedPlacesByTicket[ticketId] || [];
+      const index = selected.indexOf(placeId);
+      const next = index + direction;
+      if (index < 0 || next < 0 || next >= selected.length) return;
+      [selected[index], selected[next]] = [selected[next], selected[index]];
+      runDiagnosis();
+    }
+
+    function renderModelPlanner(ticket) {
+      if (activePlannerTicketId !== ticket.id) return "";
+      const selectedIds = selectedPlacesByTicket[ticket.id] || [];
+      const places = ticket.prefectures.flatMap(pref => destinationCatalog[pref] || []);
+      const selected = selectedIds.map(id => places.find(place => place.id === id)).filter(Boolean);
+      const optionsHtml = places.map(place => `
+        <button type="button" onclick="toggleDestination(${ticket.id}, '${place.id}')" class="text-left rounded-xl border p-3 transition-all ${selectedIds.includes(place.id) ? 'border-sky-500 bg-sky-50 ring-1 ring-sky-200' : 'border-slate-200 bg-white hover:border-sky-300'}">
+          <span class="flex items-start gap-2"><span class="mt-0.5 text-sky-600">${selectedIds.includes(place.id) ? '☑' : '□'}</span><span><strong class="block text-xs text-slate-800">${escapeHtml(place.name)}</strong><span class="text-[11px] text-slate-500">${escapeHtml(place.area)}</span></span></span>
+        </button>`).join("");
+      const itineraryHtml = selected.length ? selected.map((place, index) => {
+        const day = ticket.validDurationLabel.includes("2日") && selected.length > 3 && index >= Math.ceil(selected.length/2) ? 2 : 1;
+        const dayIndex = day === 2 ? index - Math.ceil(selected.length/2) : index;
+        const hour = 9 + dayIndex * 2;
+        return `<li class="flex items-center gap-3 py-2"><span class="w-14 shrink-0 text-xs font-bold text-sky-700">${day === 2 ? '2日目' : '1日目'} ${String(hour).padStart(2,'0')}:00</span><span class="flex-1 text-sm text-slate-800">${escapeHtml(place.name)}</span><span class="flex gap-1"><button type="button" aria-label="上へ" onclick="moveDestination(${ticket.id}, '${place.id}', -1)" class="rounded-md border px-2 py-1 text-xs">↑</button><button type="button" aria-label="下へ" onclick="moveDestination(${ticket.id}, '${place.id}', 1)" class="rounded-md border px-2 py-1 text-xs">↓</button><button type="button" aria-label="削除" onclick="toggleDestination(${ticket.id}, '${place.id}')" class="rounded-md border px-2 py-1 text-xs text-rose-600">×</button></span></li>`;
+      }).join("") : '<li class="text-xs text-slate-500 py-2">まだ行き先が選ばれていません。上の候補から2か所以上選んでみてね。</li>';
+      const mapUrl = selected.length ? `https://www.google.com/maps/dir/${selected.map(p => encodeURIComponent(p.name)).join('/')}` : "";
+      return `
+        <section class="mx-5 sm:mx-6 mb-5 rounded-2xl border border-sky-200 bg-sky-50/60 p-4 sm:p-5 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h5 class="font-bold text-slate-800 text-sm">行きたい場所を選んでモデルコースを作成</h5><span class="text-xs text-slate-500">${selected.length}か所選択中</span></div>
+          <p class="text-xs text-slate-600 mb-3">候補をクリックして複数選択できます。選んだ順にコースへ追加され、↑↓で順番も調整できます。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
+          <div class="mt-4 rounded-xl bg-white border border-slate-200 p-3"><div class="flex items-center justify-between gap-2"><strong class="text-xs text-slate-800">あなたのモデルコース</strong><span class="text-[11px] text-slate-500">選択順・目安時刻</span></div><ol class="mt-2 divide-y divide-slate-100">${itineraryHtml}</ol>
+          ${selected.length >= 2 ? `<a href="${mapUrl}" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700">Google マップで経路を見る ↗</a>` : ''}
+          <p class="mt-2 text-[11px] text-slate-500">※時刻と順番は計画用の目安です。実際の列車・バスの時刻、乗換、施設の営業日・予約条件は別途確認してください。</p></div>
+        </section>`;
+    }
+
+    // ==========================================
     // 初期化処理
     // ==========================================
     window.addEventListener("DOMContentLoaded", () => {
@@ -966,7 +1091,10 @@
 
         // 1. 日程（曜日・祝日）利用可否判定
         if (schedule.valid) {
-          if (ticket.dayCondition === "weekend_only" && schedule.hasWeekday) {
+          if (!isWithinTicketPeriod(ticket, currentFilters.startDate, currentFilters.duration)) {
+            const periods = ticket.availablePeriods || [];
+            dateExcludedReason = `利用期間外です。利用可能期間：${periods.map(p => `${p.start}〜${p.end}`).join("・")}`;
+          } else if (ticket.dayCondition === "weekend_only" && schedule.hasWeekday) {
             dateExcludedReason = "選択した日程に「平日」が含まれているため、土日祝・特定日限定のこの切符は利用できません。";
           } else if (ticket.dayCondition === "weekday_only" && schedule.hasWeekendOrHoliday) {
             dateExcludedReason = "選択した日程に「土日祝」が含まれているため、平日限定のこの切符は利用できません。";
@@ -1115,6 +1243,7 @@
                     ${prefBadgesHtml}
                     ${dayCondBadge}
                     <span class="bg-sky-50 text-sky-700 border border-sky-200 text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.validDurationLabel)}</span>
+                    ${ticket.availablePeriods ? '<span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">2026年秋：9/1〜10/31・2027年早春：1/4〜2/28</span>' : ''}
                     <span class="border ${levelBadgeClass} text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.level)}</span>
                   </div>
                 </div>
@@ -1182,21 +1311,12 @@
                   </p>
                 </div>
 
-                <!-- ざっくりモデルコース -->
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
-                  <div class="flex items-center gap-1.5 text-slate-700 font-bold text-xs sm:text-sm mb-1">
-                    <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    元が取れるざっくりモデルコース
-                  </div>
-                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    ${escapeHtml(ticket.model_course)}
-                  </p>
-                </div>
+                <button type="button" onclick="toggleModelPlanner(${ticket.id})" aria-expanded="${activePlannerTicketId === ticket.id}" class="w-full rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 p-3.5 text-left transition-colors flex items-center justify-between gap-3">
+                  <span><strong class="block text-sm">${activePlannerTicketId === ticket.id ? 'モデルコース作成を閉じる' : '行きたい場所からモデルコースを作る'}</strong><span class="block text-xs text-sky-700 mt-1">複数の観光スポットを選んで、自分だけのコースを作成できます</span></span><span class="text-xl">${activePlannerTicketId === ticket.id ? '−' : '＋'}</span>
+                </button>
 
               </div>
+              ${renderModelPlanner(ticket)}
             </article>
           `;
         })
@@ -1210,12 +1330,16 @@
       if (dayCondition === "weekday_only") {
         return `<span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded-md">平日限定</span>`;
       }
+      if (dayCondition === "seasonal") {
+        return `<span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">期間限定</span>`;
+      }
       return `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium px-2.5 py-0.5 rounded-md">毎日利用可</span>`;
     }
 
     function getDayConditionText(dayCondition) {
       if (dayCondition === "weekend_only") return "土日祝・特定日限定";
       if (dayCondition === "weekday_only") return "平日限定";
+      if (dayCondition === "seasonal") return "期間限定";
       return "毎日利用可";
     }
 
@@ -1338,7 +1462,7 @@
         document.getElementById("form-catchcopy").value = ticket.catchcopy;
         document.getElementById("form-good").value = ticket.good_point;
         document.getElementById("form-caution").value = ticket.caution;
-        document.getElementById("form-course").value = ticket.model_course;
+        if (document.getElementById("form-course")) document.getElementById("form-course").value = ticket.model_course || "";
 
         document.querySelectorAll('input[name="form-prefectures"]').forEach((cb) => {
           cb.checked = ticket.prefectures.includes(cb.value);
@@ -1393,7 +1517,7 @@
         catchcopy: document.getElementById("form-catchcopy").value.trim(),
         good_point: document.getElementById("form-good").value.trim(),
         caution: document.getElementById("form-caution").value.trim(),
-        model_course: document.getElementById("form-course").value.trim()
+        model_course: document.getElementById("form-course") ? document.getElementById("form-course").value.trim() : ""
       };
 
       if (idVal) {
