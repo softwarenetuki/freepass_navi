@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>関東フリー切符ナビ（プロトタイプ）</title>
-  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000e6b8821196000792377b2a5f%26fn%3Dkanto_freepass_q1_multi.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3Ddb0e9cd05163647fb326f738284b3f6735d0c1d756ef27735b9709005853c4ce%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000a96481f8a09af73ce0443280%26fn%3Dkanto_freepass_adult_child_prices.html%26cd%3Dattachment%26ts%3D498889%26p%3Dfs%26cid%3D1%26sig%3D78cf362aa6042f6cb545cb9533f4e15e6b75bf85ac3e7d6f7793f481f80436c3%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="987dbdb1ccc640be9091440a208" src="//injections.adguard.org?ts=1796000064798&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -293,7 +293,7 @@
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">料金目安 *</label>
-            <input type="text" id="form-price" required placeholder="例：浅草発 大人 4,500円" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
+            <input type="text" id="form-price" required placeholder="例：浅草発 大人 4,500円／小児 2,250円" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-sky-500" />
           </div>
         </div>
 
@@ -447,7 +447,7 @@
         fitDurations: [1, 2],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
-        price: "700円",
+        price: "大人 700円／小児 350円",
         catchcopy: "4回乗れば元が取れる都内観光の最強パス",
         good_point: "券売機やQRコードですぐ買えて、使用開始から24時間使えるので1泊2日にも便利。",
         caution: "都営地下鉄（大江戸線・浅草線など）やJR山手線には乗れません。",
@@ -463,7 +463,7 @@
         fitDurations: [1],
         style: ["王道観光", "街歩き・グルメ"],
         level: "超初心者向け",
-        price: "1,720円",
+        price: "大人 1,720円／小児 860円",
         catchcopy: "路線図が読めなくても安心！23区内の電車・地下鉄・バスが全部乗れる",
         good_point: "JRも地下鉄も都バスも網羅。乗り換え検索で出てきた路線にそのまま乗れるので改札で迷いません。",
         caution: "1日あたり5〜6回以上乗り降りしないと元が取りにくい少し高めな価格設定。",
@@ -479,7 +479,7 @@
         fitDurations: [1],
         style: ["乗り物・景色", "王道観光"],
         level: "慣れてきた人向け",
-        price: "2,670円",
+        price: "大人 2,850円／小児 1,420円",
         catchcopy: "手持ちのSuicaがそのまま関東広域パスに変身",
         good_point: "モバイルSuicaや券売機で手持ちのSuicaに搭載可能。鎌倉・高尾山・川越・成田など少し遠くへ行くならこれ。",
         caution: "土日祝・長期休み限定。平日には使えず、新幹線も乗れません。",
@@ -495,7 +495,7 @@
         fitDurations: [1],
         style: ["王道観光", "街歩き・グルメ"],
         level: "超初心者向け",
-        price: "新宿発 1,640円前後",
+        price: "新宿発 大人 1,640円前後／小児 410〜430円（発駅で変動）",
         catchcopy: "初めての鎌倉・江ノ島ならこれ1枚で完結",
         good_point: "小田急線の往復＋江ノ電全線乗り放題がセット。スマホ（EMot）でも買えて、沿線施設の割引特典も豊富。",
         caution: "特急ロマンスカーに乗る場合は、別途特急券の購入が必要です。",
@@ -511,7 +511,7 @@
         fitDurations: [1],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
-        price: "品川発 3,750円前後",
+        price: "品川発 大人 3,850円〜／小児 2,950〜3,450円（券種・利用日で変動）",
         catchcopy: "電車＋バス＋まぐろ食事券＋お土産券が全部セット",
         good_point: "手ぶら感覚で三浦半島のグルメ旅が楽しめます。デジタルきっぷなら利用日に応じてお得に購入可能。",
         caution: "人気店はランチ時に混雑し、店舗によって定休日も異なるため候補を2〜3個決めておくのが安心。",
@@ -527,7 +527,7 @@
         fitDurations: [2, 3],
         style: ["温泉・自然", "乗り物・景色"],
         level: "超初心者向け",
-        price: "新宿発 7,100円（2日間）",
+        price: "新宿発 大人 7,100円／小児 1,600円（2日間）",
         catchcopy: "登山電車・ロープウェイ・海賊船など8種類の乗り物が乗り放題",
         good_point: "箱根ゴールデンコースを回るなら圧倒的にお得。移動そのものがアトラクションになり、約70施設の優待もつきます。",
         caution: "基本は2日間有効（1日券なし）。ロマンスカーは別途特急券が必要で、伊豆箱根バスには乗れません。",
@@ -543,7 +543,7 @@
         fitDurations: [1, 2],
         style: ["温泉・自然", "街歩き・グルメ"],
         level: "超初心者向け",
-        price: "池袋発 2,350円前後",
+        price: "池袋発 大人 2,540円／小児 1,190円",
         catchcopy: "都心から約1時間半で行ける自然＆パワースポット旅",
         good_point: "西武線の往復と秩父エリア（芦ヶ久保〜西武秩父）の乗り放題が2日間有効。日帰りでも1泊でも使いやすいです。",
         caution: "特急ラビューに乗る場合は別途特急券が必要。長瀞方面（秩父鉄道）へ行く場合は区間を確認。",
@@ -564,7 +564,7 @@
         fitDurations: [2],
         style: ["乗り物・景色", "温泉・自然"],
         level: "慣れてきた人向け",
-        price: "4,170円",
+        price: "大人 4,170円／小児 2,080円",
         catchcopy: "千葉県内のJR・ローカル線・フェリーまで2日間乗り放題",
         good_point: "房総半島をぐるっと一周したい中級者にも人気。小湊鉄道やいすみ鉄道などのローカル線や東京湾フェリーも対象。",
         caution: "通年販売ではなく期間限定発売（秋や早春など）のため、旅行時期に発売されているか事前確認が必須。",
@@ -580,7 +580,7 @@
         fitDurations: [1],
         style: ["乗り物・景色", "温泉・自然"],
         level: "慣れてきた人向け",
-        price: "2,600円",
+        price: "大人 2,500円／小児 1,250円",
         catchcopy: "群馬県内のJRもローカル私鉄も1日乗り放題の鉄旅パス",
         good_point: "JR線に加え、わたらせ渓谷鐵道・上信電鉄・上毛電鉄などの私鉄や一部バスも対象。スマホ（GunMaaS等）で購入できます。",
         caution: "設定期間内の利用が可能（時期により土日祝限定になる場合あり）。新幹線や特急の特急券は別途必要です。",
@@ -596,7 +596,7 @@
         fitDurations: [1, 2],
         style: ["王道観光", "温泉・自然"],
         level: "超初心者向け",
-        price: "浅草発 3,000円",
+        price: "浅草発 大人 3,000円／小児 1,500円",
         catchcopy: "浅草からの往復＋日光の世界遺産めぐりバスが2日間乗り放題",
         good_point: "スマホ画面を見せるだけで東武線の往復と日光エリアの電車・バスに乗車可能。東照宮周辺の観光に最適です。",
         caution: "中禅寺湖・華厳の滝まで足を延ばす場合は、対象範囲が広い「デジタル中禅寺・華厳の滝フリーパス」を検討してください。",
@@ -612,7 +612,7 @@
         fitDurations: [2],
         style: ["温泉・自然", "王道観光"],
         level: "超初心者向け",
-        price: "浅草発 3,000円",
+        price: "浅草発 大人 3,000円／小児 1,500円",
         catchcopy: "浅草から鬼怒川温泉へお得に往復！テーマパーク優待も充実",
         good_point: "浅草〜鬼怒川温泉間の往復と下今市〜新藤原間の乗り放題が2日間有効。日光江戸村や東武ワールドスクウェアの割引特典付き。",
         caution: "特急スペーシアXやリバティに乗る場合は別途特急券が必要。路線バスはフリー区間に含まれません。",
@@ -628,7 +628,7 @@
         fitDurations: [1],
         style: ["乗り物・景色", "王道観光"],
         level: "慣れてきた人向け",
-        price: "2,430円",
+        price: "大人 2,430円／小児 650円",
         catchcopy: "茨城県内のJR線＋ローカル私鉄4社が1日乗り放題",
         good_point: "常磐線・水戸線・水郡線に加え、ひたちなか海浜鉄道・鹿島臨海鉄道・関東鉄道・真岡鐵道まで乗れる太っ腹な1日券。",
         caution: "春・秋などの期間限定の土日祝のみ発売・利用可能。都内からの往復分は含まれないためフリーエリア入口までの切符が別途必要。",
@@ -644,7 +644,7 @@
         fitDurations: [1],
         style: ["街歩き・グルメ", "王道観光"],
         level: "超初心者向け",
-        price: "2,560円",
+        price: "大人 2,560円／小児 690円",
         catchcopy: "秋葉原〜つくばの単純往復と同額！途中下車するほどお得",
         good_point: "つくばエクスプレス全線が1日乗り放題。秋葉原からつくばまで往復するだけで元が取れるため、初心者でも計算いらずです。",
         caution: "発売期間が限定（GW・夏休み・年末年始・土日祝の特定キャンペーン時など）されている場合があるため事前に発売状況を確認。",
@@ -708,7 +708,7 @@
         fitDurations: [1, 2],
         style: ["温泉・自然", "乗り物・景色"],
         level: "慣れてきた人向け",
-        price: "発駅・券種により大人790〜2,520円",
+        price: "大人 790〜2,520円／小児 400〜1,220円（発駅・A/B券種で変動）",
         catchcopy: "大山ハイキング・阿夫利神社・丹沢エリアの周遊に",
         good_point: "Aキップは大山ケーブルカー付き、Bキップはケーブルカーなし。小田急線の発駅に応じた往復割引と、指定区間のバス・鉄道の周遊を組み合わせられます。",
         caution: "発駅によって料金が変わります。Bキップに大山ケーブルカーは含まれず、ケーブルカーを利用する場合は別料金（割引あり）です。",
@@ -1416,7 +1416,7 @@
                     ${escapeHtml(ticket.name)}
                   </h4>
                   <div class="text-sm sm:text-base font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-lg self-start sm:self-auto shrink-0">
-                    ${escapeHtml(ticket.price)}
+                    ${escapeHtml(ticket.price).replace(/／/g, "<br>")}
                   </div>
                 </div>
 
