@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>フリー切符ナビ（関東1都6県＋山梨県対応版）</title>
-  <script type="text/javascript" nonce="6e7eafaeac124f3e98d1fd1f41d" src="//injections.adguard.org?ts=1796769486234&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA0NjlmZmYzYTY2YzQ5MTFhMDAwNjYyMWQ5NGNmNjgzYjAxYWZhMGQwYTEwMDU0YmISCxIHEP_EqILjGBgB%26filename%3Dv1.18_4.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="6e7eafaeac124f3e98d1fd1f41d" src="//injections.adguard.org?ts=1796769486234&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.Dmr3xBlg8mA6d8qr8epICg&amp;type=user-script"></script><script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
