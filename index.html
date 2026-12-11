@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -15,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
+    /* テーマごとのCSSカスタムプロパティ（JavaScriptから動的に切り替え） */
     :root {
       --theme-bg: #f0f7ff;
       --theme-surface: #ffffff;
@@ -37,6 +39,7 @@
       transition: background-color 0.35s ease;
     }
 
+    /* スクロールバー装飾 */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -101,7 +104,7 @@
       );
     }
 
-    /* 選択ピル */
+    /* 診断フィルター用ピルボタン */
     .pill-selected {
       background-color: var(--theme-primary);
       color: #ffffff;
@@ -131,47 +134,56 @@
 </head>
 <body id="top" class="min-h-screen flex flex-col">
 
-  <!-- ヘッダー（彩りある鉄道旅グラデーション＋自動テーマ切替バー） -->
+  <!-- 1. ヘッダー（最上部・常時表示固定・スマホ表示をすっきり1行基調に最適化） -->
   <header class="theme-header-bg text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="bg-white/20 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full tracking-wide">
-            関東1都6県＋山梨県対応版
-          </span>
-          <span id="active-theme-label" class="text-white/90 text-[11px] font-medium">
-            テーマ：海と空のExpress
-          </span>
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold text-white mt-1 flex items-center gap-2 drop-shadow-xs">
-          <svg class="w-6 h-6 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
-          </svg>
-          フリー切符ナビ
-        </h1>
-        <p class="text-xs sm:text-sm text-white/90 mt-0.5">旅行初心者〜中級者のための「失敗しないお得切符」診断</p>
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 sm:py-4">
+      <!-- 上部メタ情報（バッジ＋テーマ名を1行に収める） -->
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <span class="bg-white/20 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full tracking-wide whitespace-nowrap shrink-0">
+          関東1都6県＋山梨県対応版
+        </span>
+        <span id="active-theme-label" class="text-white/90 text-[10px] sm:text-[11px] font-medium whitespace-nowrap truncate">
+          テーマ：海と空のExpress
+        </span>
       </div>
 
-      <!-- カラーテーマ切替（自動選択＋手動プレビュー切替） -->
-      <div class="flex flex-col items-start sm:items-end gap-1.5">
-        <span class="text-[11px] text-white/85 font-medium">ページ配色（自動適用・切替可）</span>
-        <div id="theme-switcher-bar" class="flex flex-wrap items-center gap-1.5 bg-black/15 backdrop-blur-xs p-1.5 rounded-full border border-white/20">
-          <!-- JSで4テーマのピルを生成 -->
-        </div>
-      </div>
+      <!-- サイトタイトル -->
+      <h1 class="text-lg sm:text-2xl font-bold text-white mt-1 sm:mt-1.5 flex items-center gap-2 drop-shadow-xs leading-tight">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
+        </svg>
+        <span class="truncate">フリー切符ナビ</span>
+      </h1>
+
+      <!-- キャッチ説明文（スマホでは非表示にし、PC/タブレット中心に表示） -->
+      <p class="hidden sm:block text-sm text-white/90 mt-1">
+        旅行初心者〜中級者のための「失敗しないお得切符」診断
+      </p>
     </div>
   </header>
 
-  <!-- サイト上部：更新中のお知らせ -->
-  <div class="bg-amber-50 border-b border-amber-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 text-xs sm:text-sm text-amber-950">
-      <span class="bg-amber-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 shadow-2xs">更新中</span>
-      <span>切符情報・料金・発売期間などのデータを随時更新中です。ご利用時は公式サイトの最新情報もあわせてご確認ください。</span>
+  <!-- 2. 配色変更バー（ヘッダー直下・更新中お知らせの上・スクロールで自然に流れる非固定配置） -->
+  <div class="bg-white/90 border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap shrink-0">
+        配色変更
+      </span>
+      <div id="theme-switcher-bar" class="flex items-center gap-1.5 sm:gap-2">
+        <!-- JSで4テーマの切替ボタンを生成（スマホは色ドットのみ、sm以上は色ドット＋色名） -->
+      </div>
     </div>
   </div>
 
-  <!-- メインコンテンツ -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-7">
+  <!-- 3. 更新中お知らせバナー（配色変更バーの直下） -->
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 text-xs sm:text-sm text-amber-950">
+      <span class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 shadow-2xs">更新中</span>
+      <span class="leading-snug">切符情報・料金・発売期間などのデータを随時更新中です。ご利用時は公式サイトの最新情報もあわせてご確認ください。</span>
+    </div>
+  </div>
+
+  <!-- 4. メインコンテンツ -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-7">
 
     <!-- 通知トースト -->
     <div id="toast-message" class="hidden fixed bottom-20 right-5 z-50 bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition-all">
@@ -181,9 +193,7 @@
       <span id="toast-text">更新しました</span>
     </div>
 
-    <!-- ==========================================
-         かんたん診断画面
-    ========================================== -->
+    <!-- かんたん診断画面 -->
     <section id="view-diagnosis" class="space-y-6 animate-fade-in">
 
       <!-- 質問パネル -->
@@ -274,7 +284,6 @@
           <span class="text-xs text-slate-500 font-medium">日程条件＆マッチ度順に表示中</span>
         </div>
 
-        <!-- カードコンテナ -->
         <div id="ticket-cards-container" class="space-y-5">
           <!-- JSで動的生成 -->
         </div>
@@ -324,7 +333,7 @@
 
   <script>
     // ==========================================
-    // 自動カラーテーマ設定（4種の鉄道旅パレット）
+    // 配色テーマ設定（4種の鉄道旅パレット）
     // ==========================================
     const colorThemes = [
       {
@@ -407,31 +416,37 @@
 
     let currentThemeId = colorThemes[0].id;
 
+    // CSSカスタムプロパティとテーマラベルを更新する
     function applyColorTheme(themeId, notify = false) {
-      const theme = colorThemes.find((t) => t.id === themeId) || colorThemes[0];
-      currentThemeId = theme.id;
-      const root = document.documentElement;
-      Object.entries(theme.vars).forEach(([prop, val]) => {
-        root.style.setProperty(prop, val);
-      });
+      try {
+        const theme = colorThemes.find((t) => t.id === themeId) || colorThemes[0];
+        currentThemeId = theme.id;
+        const root = document.documentElement;
+        Object.entries(theme.vars).forEach(([prop, val]) => {
+          root.style.setProperty(prop, val);
+        });
 
-      const label = document.getElementById("active-theme-label");
-      if (label) {
-        label.textContent = `テーマ：${theme.name}`;
-      }
+        const label = document.getElementById("active-theme-label");
+        if (label) {
+          label.textContent = `テーマ：${theme.name}`;
+        }
 
-      renderThemeSwitcher();
-      if (notify) {
-        showToast(`配色テーマを「${theme.name}」に変更しました`);
+        renderThemeSwitcher();
+        if (notify) {
+          showToast(`配色テーマを「${theme.name}」に変更しました`);
+        }
+      } catch (err) {
+        console.error("テーマ適用エラー:", err);
       }
     }
 
+    // 初期表示時に4テーマから自動選出する
     function initAutoColorTheme() {
-      // 読み込み時に自動で彩りあるテーマを選択（4テーマからランダム選出）
       const randomIndex = Math.floor(Math.random() * colorThemes.length);
       applyColorTheme(colorThemes[randomIndex].id, false);
     }
 
+    // 配色変更バーのボタンを描画（スマホでは色ドットのみ、sm以上では色ドット＋色名を表示）
     function renderThemeSwitcher() {
       const bar = document.getElementById("theme-switcher-bar");
       if (!bar) return;
@@ -443,15 +458,16 @@
               type="button"
               onclick="applyColorTheme('${theme.id}', true)"
               title="${escapeHtml(theme.name)}"
+              aria-label="${escapeHtml(theme.name)}"
               aria-pressed="${isActive}"
-              class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
                 isActive
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-white/90 hover:bg-white/15"
+                  ? "bg-slate-900 text-white border-slate-900 shadow-2xs"
+                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
               }"
             >
-              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/15" style="background-color: ${theme.dotColor};"></span>
-              <span class="hidden md:inline">${escapeHtml(theme.name.split("の")[0])}</span>
+              <span class="w-3 h-3 sm:w-2.5 sm:h-2.5 rounded-full shrink-0 border border-black/15" style="background-color: ${theme.dotColor};"></span>
+              <span class="hidden sm:inline whitespace-nowrap">${escapeHtml(theme.name)}</span>
             </button>
           `;
         })
@@ -1413,17 +1429,23 @@
     // 初期化・スクロール制御
     // ==========================================
     window.addEventListener("DOMContentLoaded", () => {
-      initAutoColorTheme();
+      try {
+        initAutoColorTheme();
 
-      const todayISO = getTodayISO();
-      const dateInput = document.getElementById("start-date-input");
-      dateInput.value = todayISO;
-      currentFilters.startDate = todayISO;
-      currentFilters.duration = 1;
+        const todayISO = getTodayISO();
+        const dateInput = document.getElementById("start-date-input");
+        if (dateInput) {
+          dateInput.value = todayISO;
+        }
+        currentFilters.startDate = todayISO;
+        currentFilters.duration = 1;
 
-      renderFilterButtons();
-      handleDateOrDurationChange();
-      handleScroll();
+        renderFilterButtons();
+        handleDateOrDurationChange();
+        handleScroll();
+      } catch (err) {
+        console.error("初期化エラー:", err);
+      }
     });
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -1440,11 +1462,6 @@
 
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function switchTab() {
-      const diagView = document.getElementById("view-diagnosis");
-      if (diagView) diagView.classList.remove("hidden");
     }
 
     // ==========================================
@@ -1512,8 +1529,10 @@
     }
 
     function handleDateOrDurationChange() {
-      const startDate = document.getElementById("start-date-input").value;
-      const duration = Number(document.getElementById("duration-select").value);
+      const dateInput = document.getElementById("start-date-input");
+      const durationSelect = document.getElementById("duration-select");
+      const startDate = dateInput ? dateInput.value : "";
+      const duration = durationSelect ? Number(durationSelect.value) : 1;
       currentFilters.startDate = startDate;
       currentFilters.duration = duration;
 
@@ -1522,9 +1541,12 @@
 
     function resetFilters() {
       const todayISO = getTodayISO();
-      document.getElementById("start-date-input").value = todayISO;
-      document.getElementById("duration-select").value = "1";
-      document.getElementById("show-excluded-toggle").checked = false;
+      const dateInput = document.getElementById("start-date-input");
+      const durationSelect = document.getElementById("duration-select");
+      const excludedToggle = document.getElementById("show-excluded-toggle");
+      if (dateInput) dateInput.value = todayISO;
+      if (durationSelect) durationSelect.value = "1";
+      if (excludedToggle) excludedToggle.checked = false;
 
       currentFilters = {
         area: [],
@@ -1740,7 +1762,6 @@
                   「${escapeHtml(ticket.catchcopy)}」
                 </p>
 
-                <!-- 金額表示（テーマカラーのソフトボックス） -->
                 <div class="my-4 theme-soft-box border rounded-xl px-4 py-3.5 text-center">
                   <div class="text-[11px] font-bold tracking-wider uppercase opacity-85 mb-1">料金目安</div>
                   <div class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed whitespace-pre-line">
@@ -1901,9 +1922,11 @@
     function showToast(message) {
       const toast = document.getElementById("toast-message");
       const text = document.getElementById("toast-text");
+      if (!toast || !text) return;
       text.textContent = message;
       toast.classList.remove("hidden");
-      setTimeout(() => {
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
         toast.classList.add("hidden");
       }, 3000);
     }
