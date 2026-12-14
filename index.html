@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="description" content="関東1都6県＋山梨県の鉄道・バスフリー切符を診断。行き先・日程・テーマ・使い慣れ度から、料金目安や初心者安心ポイント、注意点までわかりやすく比較できます。" />
 <!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
 <script>
@@ -242,11 +241,12 @@
               </div>
             </div>
 
-            <!-- Q3: テーマ -->
+            <!-- Q3: テーマ（11種類・複数選択対応） -->
             <div>
-              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-                Q3. 旅のテーマ・気分は？
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                Q3. 旅のテーマ・気分は？（複数選択可・行きたい場所の絞り込みにも連動）
               </label>
+              <p class="text-xs text-slate-500 mb-2.5">複数選択すると、いずれかのテーマに合う切符（OR条件）を優先し、各カードの「行きたい場所」も同じテーマで自動絞り込みされます。</p>
               <div id="filter-style" class="flex flex-wrap gap-2"></div>
             </div>
 
@@ -522,6 +522,7 @@
 
     // ==========================================
     // マスターデータ（関東1都6県＋山梨県のフリー切符24件）
+    // 新11テーマを割り当て
     // ==========================================
     const ticketsData = [
       {
@@ -532,7 +533,7 @@
         dayCondition: "daily",
         validDurationLabel: "24時間有効",
         fitDurations: [1, 2],
-        style: ["街歩き・グルメ", "王道観光"],
+        style: ["寺社仏閣", "グルメ", "お土産・直売", "レトロ街歩き・歴史散策", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 700円 小児 350円",
         catchcopy: "4回乗れば元が取れる都内観光の最強パス",
@@ -548,7 +549,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["王道観光", "街歩き・グルメ"],
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "レトロ街歩き・歴史散策", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 1,720円 小児 860円",
         catchcopy: "路線図が読めなくても安心！23区内の電車・地下鉄・バスが全部乗れる",
@@ -564,7 +565,7 @@
         dayCondition: "weekend_only",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["乗り物・景色", "王道観光"],
+        style: ["寺社仏閣", "グルメ", "景色", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,850円 小児 1,420円",
         catchcopy: "手持ちのSuicaがそのまま関東広域パスに変身",
@@ -580,7 +581,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["王道観光", "街歩き・グルメ"],
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景"],
         level: "超初心者向け",
         price: "発駅により変動\n例：新宿発 大人1,640円 小児430円\n  町田発 大人1,180円 小児430円",
         fareVariants: [{ id: "standard", name: "通常のフリーパス", summary: "小田急線の往復と江ノ電・小田急線フリー区間を利用", area: "小田急線（発駅〜藤沢駅の往復）＋小田急線（藤沢〜片瀬江ノ島）＋江ノ電全線", benefits: ["江ノ電全線が乗り降り自由", "小田急線の藤沢〜片瀬江ノ島間が乗り降り自由", "沿線施設などの優待あり"] }],
@@ -602,7 +603,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["街歩き・グルメ", "王道観光"],
+        style: ["グルメ", "景色", "お土産・直売", "鉄道・乗り物体験"],
         level: "超初心者向け",
         price: "発駅・利用日・券種で変動\n（デジタル大人3,650円〜5,150円）",
         fareVariants: [
@@ -633,7 +634,7 @@
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
         fitDurations: [2, 3],
-        style: ["温泉・自然", "乗り物・景色"],
+        style: ["寺社仏閣", "温泉", "景色", "鉄道・乗り物体験", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "発駅・有効期間で変動\n例：新宿発2日間 大人7,100円 小児1,600円",
         fareVariants: [
@@ -663,7 +664,7 @@
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
         fitDurations: [1, 2],
-        style: ["温泉・自然", "街歩き・グルメ"],
+        style: ["寺社仏閣", "グルメ", "温泉", "お土産・直売", "酒蔵・ワイナリー", "自然・ハイキング", "花・季節の絶景"],
         level: "超初心者向け",
         price: "発駅で変動\n例：池袋発 大人2,540円 小児1,190円",
         fareVariants: [{ id: "standard", name: "秩父フリーきっぷ", summary: "西武線の発駅により発売額が変わる", area: "西武線各駅〜西武秩父方面の往復＋秩父エリアのフリー区間", benefits: ["西武線の往復乗車", "秩父エリアの対象区間が乗り降り自由"] }],
@@ -696,7 +697,7 @@
         availablePeriods: sanqChibaSchedule.periods,
         seasonBadgeText: sanqChibaSchedule.badgeText,
         fitDurations: [2],
-        style: ["乗り物・景色", "温泉・自然"],
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 4,170円 小児 2,080円",
         catchcopy: "千葉県内のJR・ローカル線・フェリーまで2日間乗り放題",
@@ -712,7 +713,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["乗り物・景色", "温泉・自然"],
+        style: ["グルメ", "温泉", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,500円 小児 1,250円",
         catchcopy: "群馬県内のJRもローカル私鉄も1日乗り放題の鉄旅パス",
@@ -728,7 +729,7 @@
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
         fitDurations: [1, 2],
-        style: ["王道観光", "温泉・自然"],
+        style: ["寺社仏閣", "グルメ", "お土産・直売", "レトロ街歩き・歴史散策"],
         level: "超初心者向け",
         price: "浅草発 大人 3,000円 小児 1,500円",
         catchcopy: "浅草からの往復＋日光の世界遺産めぐりバスが2日間乗り放題",
@@ -744,7 +745,7 @@
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
         fitDurations: [2],
-        style: ["温泉・自然", "王道観光"],
+        style: ["温泉", "鉄道・乗り物体験", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "浅草発 大人 3,000円 小児 1,500円",
         catchcopy: "浅草から鬼怒川温泉へお得に往復！テーマパーク優待も充実",
@@ -760,7 +761,7 @@
         dayCondition: "weekend_only",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["乗り物・景色", "王道観光"],
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,430円 小児 650円",
         catchcopy: "茨城県内のJR線＋ローカル私鉄4社が1日乗り放題",
@@ -776,7 +777,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["街歩き・グルメ", "王道観光"],
+        style: ["寺社仏閣", "グルメ", "自然・ハイキング", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 2,560円 小児 690円",
         catchcopy: "秋葉原〜つくばの単純往復と同額！途中下車するほどお得",
@@ -792,7 +793,7 @@
         dayCondition: "weekend_or_designated",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["乗り物・景色", "王道観光"],
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,950円 小児 1,470円",
         catchcopy: "JRの広いフリーエリアに、りんかい線・東京モノレールもプラス",
@@ -808,7 +809,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["街歩き・グルメ", "王道観光"],
+        style: ["グルメ", "景色", "お土産・直売", "レトロ街歩き・歴史散策", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 560円 小児 280円",
         catchcopy: "横浜・元町・中華街・みなとみらいを1枚で散策",
@@ -824,7 +825,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["街歩き・グルメ", "王道観光"],
+        style: ["グルメ", "お土産・直売", "レトロ街歩き・歴史散策", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 780円 小児 390円\n（Q SKIP限定 大人740円）",
         catchcopy: "渋谷・自由が丘・二子玉川・横浜方面を東急線で周遊",
@@ -840,7 +841,7 @@
         dayCondition: "daily",
         validDurationLabel: "2日間有効（A・Bキップ）",
         fitDurations: [1, 2],
-        style: ["温泉・自然", "乗り物・景色"],
+        style: ["寺社仏閣", "温泉", "景色", "鉄道・乗り物体験", "自然・ハイキング"],
         level: "慣れてきた人向け",
         price: "発駅・券種で変動\n（大人 790〜2,520円 小児 400〜920円）",
         fareVariants: [
@@ -880,7 +881,7 @@
         dayCondition: "daily",
         validDurationLabel: "4日間有効",
         fitDurations: [1, 2, 3],
-        style: ["温泉・自然", "乗り物・景色", "王道観光"],
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景"],
         level: "慣れてきた人向け",
         price: "浅草発 大人 4,500円 小児 2,250円",
         catchcopy: "日光東照宮だけでなく中禅寺湖・華厳の滝まで足を延ばす旅に",
@@ -896,7 +897,7 @@
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
         fitDurations: [2],
-        style: ["王道観光", "乗り物・景色"],
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "券種で変動\nバスのみ：大人 3,300円 小児 1,660円\n富士急電車セット：大人 4,700円 小児 2,360円",
         fareVariants: [
@@ -932,7 +933,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["街歩き・グルメ", "王道観光"],
+        style: ["グルメ", "景色", "お土産・直売", "鉄道・乗り物体験", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 3,000円 小児 2,000円",
         catchcopy: "電車＆周遊バス乗り放題＋沿線グルメ・お土産引換券つき1日パス",
@@ -948,7 +949,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間／2日間有効",
         fitDurations: [1, 2],
-        style: ["温泉・自然", "乗り物・景色"],
+        style: ["温泉", "景色", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "期間・プランで変動\n1日券：大人 1,500円 小児 750円\n2日券：大人 2,000円 小児 1,000円",
         fareVariants: [
@@ -991,7 +992,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間／2日間有効",
         fitDurations: [1, 2],
-        style: ["温泉・自然", "王道観光"],
+        style: ["景色", "お土産・直売", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景"],
         level: "超初心者向け",
         price: "期間・プランで変動\n1日券：大人 1,800円 小児 900円\n2日券：大人 2,200円 小児 1,100円",
         fareVariants: [
@@ -1034,7 +1035,7 @@
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
         fitDurations: [1],
-        style: ["街歩き・グルメ", "王道観光"],
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "酒蔵・ワイナリー", "レトロ街歩き・歴史散策", "花・季節の絶景"],
         level: "超初心者向け",
         price: "発駅により変動\n（大人 510円〜1,850円 小児 360円〜1,020円）",
         fareVariants: [
@@ -1068,7 +1069,7 @@
         validDurationLabel: "1日間有効",
         seasonBadgeText: "土休日・年末年始（12/30〜1/3）",
         fitDurations: [1],
-        style: ["乗り物・景色", "温泉・自然"],
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,720円 小児 1,360円",
         catchcopy: "JR身延線で甲府・下部温泉・身延山エリアを1日乗り放題",
@@ -1079,11 +1080,23 @@
     ];
 
     // ==========================================
-    // 診断フィルター状態管理
+    // 診断フィルター状態管理（Q3を11テーマ＆複数選択配列に変更）
     // ==========================================
     const filterOptions = {
       area: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県", "山梨県"],
-      style: ["すべて", "街歩き・グルメ", "温泉・自然", "乗り物・景色", "王道観光"],
+      style: [
+        "寺社仏閣",
+        "グルメ",
+        "温泉",
+        "景色",
+        "お土産・直売",
+        "酒蔵・ワイナリー",
+        "鉄道・乗り物体験",
+        "レトロ街歩き・歴史散策",
+        "自然・ハイキング",
+        "花・季節の絶景",
+        "博物館・美術館めぐり"
+      ],
       level: ["すべて", "超初心者向け", "慣れてきた人向け"]
     };
 
@@ -1091,7 +1104,7 @@
       area: [],
       startDate: "",
       duration: 1,
-      style: "すべて",
+      style: [],
       level: "すべて"
     };
 
@@ -1233,89 +1246,215 @@
     }
 
     // ==========================================
-    // 行きたい場所のピックアップ
+    // 行きたい場所のピックアップ（全8都県・新11テーマ分類済みデータ）
+    // - 寺社仏閣：年間参拝者250万人以上クラス中心
+    // - グルメ：★4.5以上クラスの名物・食べ歩きエリア単位
+    // - 温泉：〇〇温泉・温泉郷
+    // - 景色：鉄道沿線駅から半径1km圏内の絶景
+    // - お土産・直売：駅から半径500m以内の市場・直売・銘菓街
+    // - 酒蔵・ワイナリー：駅1.5km以内のワイナリー＆駅近の有名酒蔵
+    // - 鉄道・乗り物体験 / レトロ街歩き・歴史散策 / 自然・ハイキング / 花・季節の絶景 / 博物館・美術館めぐり
     // ==========================================
     let activePlannerTicketId = null;
     const selectedPlacesByTicket = {};
+
     const destinationCatalog = {
       "東京都": [
-        { id: "ueno", name: "上野公園・博物館", area: "上野" },
-        { id: "asakusa", name: "浅草寺・仲見世", area: "浅草" },
-        { id: "skytree", name: "東京スカイツリー", area: "押上" },
-        { id: "ginza", name: "銀座・築地", area: "銀座" },
-        { id: "shibuya", name: "渋谷・表参道", area: "渋谷" },
-        { id: "shinjuku", name: "新宿御苑", area: "新宿" }
+        { id: "asakusa", name: "浅草寺・仲見世・伝法院通り", area: "浅草（浅草駅すぐ）", themes: ["寺社仏閣", "レトロ街歩き・歴史散策"] },
+        { id: "meiji_jingu", name: "明治神宮", area: "原宿（原宿駅・明治神宮前駅すぐ）", themes: ["寺社仏閣", "自然・ハイキング"] },
+        { id: "kanda_myojin", name: "神田明神", area: "御茶ノ水・秋葉原（駅徒歩5分）", themes: ["寺社仏閣"] },
+        { id: "jindaiji", name: "深大寺・門前そば街", area: "調布（調布駅・三鷹駅からバス）", themes: ["寺社仏閣", "グルメ"] },
+        { id: "ginza_tsukiji_gourmet", name: "銀座・築地グルメ食べ歩きエリア", area: "銀座・築地（駅徒歩圏）", themes: ["グルメ"] },
+        { id: "ameyoko", name: "上野アメ横食べ歩きエリア", area: "上野・御徒町（駅すぐ）", themes: ["グルメ", "お土産・直売"] },
+        { id: "tsukishima", name: "月島もんじゃストリート", area: "月島（月島駅すぐ）", themes: ["グルメ"] },
+        { id: "okutama_onsen", name: "奥多摩温泉（もえぎの湯周辺）", area: "奥多摩（奥多摩駅徒歩圏）", themes: ["温泉"] },
+        { id: "skytree", name: "東京スカイツリー・東京ソラマチ", area: "押上（押上駅・とうきょうスカイツリー駅直結）", themes: ["景色", "お土産・直売"] },
+        { id: "odaiba_seaside", name: "お台場海浜公園・レインボーブリッジ展望", area: "お台場（お台場海浜公園駅徒歩3分）", themes: ["景色"] },
+        { id: "tsukiji_market", name: "築地場外市場（魚介・珍味直売）", area: "築地（築地駅・築地市場駅徒歩500m以内）", themes: ["お土産・直売"] },
+        { id: "kameido_funabashiya", name: "亀戸・船橋屋本店周辺銘菓街", area: "亀戸（亀戸駅徒歩500m以内）", themes: ["お土産・直売"] },
+        { id: "sawanoi", name: "澤乃井（小澤酒造・きき酒処＆清流ガーデン）", area: "青梅・沢井（沢井駅徒歩5分）", themes: ["酒蔵・ワイナリー"] },
+        { id: "ishikawa_brewery", name: "石川酒造（多満自慢・直売＆併設レストラン）", area: "福生（拝島駅・熊川駅圏内）", themes: ["酒蔵・ワイナリー"] },
+        { id: "yanesen", name: "谷中銀座・根津（谷根千レトロ散策）", area: "日暮里・千駄木（駅徒歩5分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "nihonbashi", name: "日本橋・老舗街レトロ建築散策", area: "日本橋（日本橋駅・三越前駅すぐ）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "takaosan", name: "高尾山ハイキング", area: "高尾（高尾山口駅徒歩すぐ）", themes: ["自然・ハイキング", "景色"] },
+        { id: "mitakesan", name: "御岳山・御岳渓谷トレッキング", area: "青梅（御嶽駅・ケーブルカー）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
+        { id: "ueno_park", name: "上野恩賜公園（桜並木・不忍池）", area: "上野（上野駅徒歩2分）", themes: ["花・季節の絶景"] },
+        { id: "shinjuku_gyoen", name: "新宿御苑（桜・紅葉の名所）", area: "新宿（新宿御苑前駅徒歩5分）", themes: ["花・季節の絶景"] },
+        { id: "showa_kinen", name: "国営昭和記念公園（チューリップ・コスモス・銀杏）", area: "立川（西立川駅徒歩2分）", themes: ["花・季節の絶景"] },
+        { id: "ueno_museums", name: "上野の博物館・美術館・上野動物園", area: "上野（上野駅徒歩5分）", themes: ["博物館・美術館めぐり"] },
+        { id: "ghibli_museum", name: "三鷹の森ジブリ美術館", area: "三鷹（三鷹駅・吉祥寺駅徒歩圏）", themes: ["博物館・美術館めぐり"] },
+        { id: "miraikan", name: "日本科学未来館", area: "お台場（テレコムセンター駅徒歩4分）", themes: ["博物館・美術館めぐり"] }
       ],
       "神奈川県": [
-        { id: "kamakura", name: "鎌倉・鶴岡八幡宮", area: "鎌倉" },
-        { id: "hasedera", name: "長谷寺・鎌倉大仏", area: "長谷" },
-        { id: "enoshima", name: "江の島", area: "藤沢" },
-        { id: "misaki", name: "三崎港・まぐろ料理", area: "三浦" },
-        { id: "hakone", name: "箱根湯本・温泉街", area: "箱根" },
-        { id: "owakudani", name: "大涌谷", area: "箱根" },
-        { id: "ashinoko", name: "芦ノ湖・箱根神社", area: "箱根" },
-        { id: "oyama", name: "大山・阿夫利神社", area: "伊勢原" },
-        { id: "oyama_cable", name: "大山ケーブルカー・大山寺", area: "伊勢原" },
-        { id: "yabitsu", name: "ヤビツ峠・丹沢ハイキング", area: "秦野" },
-        { id: "iiyama", name: "飯山温泉", area: "厚木" },
-        { id: "yokohama", name: "横浜赤レンガ倉庫", area: "横浜" },
-        { id: "yamashita", name: "山下公園・横浜中華街", area: "横浜" },
-        { id: "minatomirai", name: "みなとみらい・大さん橋", area: "横浜" },
-        { id: "motomachi", name: "元町・山手西洋館", area: "横浜" },
-        { id: "jiyugaoka", name: "自由が丘", area: "目黒" },
-        { id: "futakotamagawa", name: "二子玉川", area: "世田谷" },
-        { id: "musashikosugi", name: "武蔵小杉", area: "川崎" },
-        { id: "tamagawa", name: "多摩川台公園", area: "大田" }
+        { id: "kamakura_hachiman", name: "鎌倉・鶴岡八幡宮", area: "鎌倉（鎌倉駅徒歩10分）", themes: ["寺社仏閣"] },
+        { id: "kawasaki_daishi", name: "川崎大師（平間寺）", area: "川崎（川崎大師駅徒歩8分）", themes: ["寺社仏閣", "お土産・直売"] },
+        { id: "enoshima_jinja", name: "江島神社・江の島サムエル・コッキング苑", area: "藤沢（片瀬江ノ島駅・江ノ島駅徒歩圏）", themes: ["寺社仏閣", "景色"] },
+        { id: "oyama_afuri", name: "大山・阿夫利神社", area: "伊勢原（大山ケーブル駅経由）", themes: ["寺社仏閣", "自然・ハイキング"] },
+        { id: "misaki_maguro", name: "三崎港・まぐろグルメエリア", area: "三浦（三崎口駅からバス）", themes: ["グルメ"] },
+        { id: "yokohama_chinatown", name: "横浜中華街・山下公園食べ歩きエリア", area: "横浜（元町・中華街駅すぐ）", themes: ["グルメ"] },
+        { id: "komachi_gourmet", name: "鎌倉・小町通り食べ歩きエリア", area: "鎌倉（鎌倉駅徒歩1分）", themes: ["グルメ"] },
+        { id: "hakone_onsen", name: "箱根湯本温泉街", area: "箱根（箱根湯本駅徒歩圏）", themes: ["温泉"] },
+        { id: "iiyama_onsen", name: "飯山温泉郷", area: "厚木（本厚木駅からバス）", themes: ["温泉"] },
+        { id: "yugawara_onsen", name: "湯河原温泉郷", area: "湯河原（湯河原駅からバス）", themes: ["温泉"] },
+        { id: "owakudani", name: "大涌谷・噴煙地展望", area: "箱根（大涌谷駅すぐ）", themes: ["景色"] },
+        { id: "ashinoko", name: "芦ノ湖・箱根神社（平和の鳥居）", area: "箱根（元箱根港・箱根町港すぐ）", themes: ["景色", "寺社仏閣"] },
+        { id: "minatomirai_view", name: "みなとみらい・大さん橋国際客船ターミナル", area: "横浜（日本大通り駅・みなとみらい駅徒歩圏）", themes: ["景色"] },
+        { id: "shichirigahama", name: "七里ヶ浜・鎌倉高校前駅周辺（海沿い絶景）", area: "鎌倉（鎌倉高校前駅・七里ヶ浜駅すぐ）", themes: ["景色"] },
+        { id: "urari_marche", name: "三崎港うらりマルシェ（産直センター）", area: "三浦（三崎港バス停すぐ）", themes: ["お土産・直売"] },
+        { id: "kamakura_sweets_500m", name: "鎌倉駅周辺・小町通り銘菓＆直売店", area: "鎌倉（鎌倉駅徒歩500m以内）", themes: ["お土産・直売"] },
+        { id: "yokohama_nanbu_market", name: "ブランチ横浜南部市場（食の専門店街）", area: "横浜（南部市場駅徒歩1分・500m以内）", themes: ["お土産・直売", "グルメ"] },
+        { id: "kumazawa_brewery", name: "熊澤酒造（天青・湘南ビール直売＆レストラン）", area: "茅ヶ崎（香川駅徒歩6分）", themes: ["酒蔵・ワイナリー"] },
+        { id: "hakone_ropeway_ship", name: "箱根ロープウェイ・箱根海賊船", area: "箱根（早雲山〜桃源台〜箱根町港）", themes: ["鉄道・乗り物体験", "景色"] },
+        { id: "oyama_cable", name: "大山ケーブルカー・大山寺", area: "伊勢原（大山ケーブル駅）", themes: ["鉄道・乗り物体験"] },
+        { id: "enoden_ride", name: "江ノ島電鉄（路面区間・海沿い車窓体験）", area: "藤沢〜鎌倉", themes: ["鉄道・乗り物体験"] },
+        { id: "yokohama_redbrick", name: "横浜赤レンガ倉庫・馬車道（日本初ガス灯発祥の地）", area: "横浜（馬車道駅・日本大通り駅徒歩圏）", themes: ["レトロ街歩き・歴史散策", "お土産・直売"] },
+        { id: "motomachi_yamate", name: "元町・山手西洋館レトロ散策", area: "横浜（元町・中華街駅・石川町駅徒歩圏）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "jiyugaoka_futako", name: "自由が丘・二子玉川カフェ＆雑貨街歩き", area: "目黒・世田谷（自由が丘駅・二子玉川駅すぐ）", themes: ["レトロ街歩き・歴史散策", "グルメ"] },
+        { id: "yabitsu_tanzawa", name: "ヤビツ峠・丹沢ハイキング", area: "秦野（秦野駅からバス）", themes: ["自然・ハイキング"] },
+        { id: "kamakura_alps", name: "鎌倉アルプス（天園ハイキングコース）", area: "鎌倉（北鎌倉駅〜瑞泉寺）", themes: ["自然・ハイキング"] },
+        { id: "hasedera", name: "長谷寺・鎌倉大仏（紫陽花の名所）", area: "長谷（長谷駅徒歩5分）", themes: ["花・季節の絶景", "寺社仏閣"] },
+        { id: "meigetsuin", name: "明月院（北鎌倉・紫陽花と丸窓）", area: "北鎌倉（北鎌倉駅徒歩10分）", themes: ["花・季節の絶景"] },
+        { id: "gora_sengokuhara", name: "箱根強羅公園・仙石原すすき草原", area: "箱根（強羅駅徒歩5分・仙石原）", themes: ["花・季節の絶景"] },
+        { id: "hakone_museums", name: "彫刻の森美術館・ポーラ美術館", area: "箱根（彫刻の森駅徒歩2分ほか）", themes: ["博物館・美術館めぐり"] },
+        { id: "yokohama_museums", name: "横浜美術館・カップヌードルミュージアム", area: "横浜（みなとみらい駅徒歩圏）", themes: ["博物館・美術館めぐり"] },
+        { id: "yokohama_zoo", name: "よこはま動物園ズーラシア・野毛山動物園", area: "横浜（桜木町駅・鶴ヶ峰駅ほか）", themes: ["博物館・美術館めぐり"] }
       ],
       "千葉県": [
-        { id: "naritasan", name: "成田山新勝寺・表参道", area: "成田" },
-        { id: "sawara", name: "佐原の町並み・小江戸散策", area: "香取" },
-        { id: "choshi", name: "銚子電鉄・犬吠埼", area: "銚子" },
-        { id: "nokogiri", name: "鋸山・日本寺", area: "富津" },
-        { id: "kamogawa", name: "鴨川シーワールド", area: "鴨川" },
-        { id: "tateyama", name: "館山・沖ノ島", area: "館山" },
-        { id: "kominato", name: "小湊鐵道・養老渓谷", area: "市原・大多喜" },
-        { id: "isumi", name: "いすみ鉄道沿線", area: "いすみ" },
-        { id: "motherfarm", name: "マザー牧場", area: "富津" },
-        { id: "katsuura", name: "勝浦朝市・海岸", area: "勝浦" },
-        { id: "nokogiri_ferry", name: "金谷港・東京湾フェリー", area: "富津" }
+        { id: "naritasan", name: "成田山新勝寺・表参道", area: "成田（成田駅・京成成田駅徒歩10分）", themes: ["寺社仏閣", "グルメ"] },
+        { id: "choshi_seafood", name: "銚子港・新鮮海鮮グルメエリア", area: "銚子（銚子駅・観音駅圏内）", themes: ["グルメ"] },
+        { id: "katsuura_gourmet", name: "勝浦タンタンメン・港町グルメエリア", area: "勝浦（勝浦駅徒歩圏）", themes: ["グルメ"] },
+        { id: "yoro_onsen", name: "養老渓谷温泉郷", area: "市原・大多喜（養老渓谷駅圏内）", themes: ["温泉"] },
+        { id: "kamogawa_onsen", name: "小湊・鴨川温泉郷", area: "鴨川（安房鴨川駅・安房小湊駅圏内）", themes: ["温泉"] },
+        { id: "inubosaki", name: "犬吠埼灯台・君ヶ浜しおさい公園", area: "銚子（犬吠駅徒歩7分・1km圏内）", themes: ["景色"] },
+        { id: "kanaya_ferry_view", name: "金谷港・東京湾フェリー展望エリア", area: "富津（浜金谷駅徒歩8分・1km圏内）", themes: ["景色", "鉄道・乗り物体験"] },
+        { id: "katsuura_asaichi", name: "勝浦朝市（日本三大朝市・直売通り）", area: "勝浦（勝浦駅徒歩500m以内）", themes: ["お土産・直売"] },
+        { id: "tateyama_ekimae_market", name: "館山駅周辺・南房総ご当地銘菓＆海産直売", area: "館山（館山駅徒歩500m以内）", themes: ["お土産・直売"] },
+        { id: "iinuma_honke", name: "飯沼本家（甲子正宗・酒々井まがり家直売＆カフェ）", area: "酒々井（南酒々井駅・酒々井駅圏内）", themes: ["酒蔵・ワイナリー"] },
+        { id: "tokun_brewery", name: "東薫酒造（两人娘・佐原の老舗酒蔵見学＆直売）", area: "香取・佐原（佐原駅徒歩圏）", themes: ["酒蔵・ワイナリー"] },
+        { id: "kominato_trolley", name: "小湊鐵道・房総里山トロッコ列車", area: "五井〜上総中野", themes: ["鉄道・乗り物体験"] },
+        { id: "isumi_railway", name: "いすみ鉄道（ローカル気動車・菜の花沿線）", area: "大原〜上総中野", themes: ["鉄道・乗り物体験"] },
+        { id: "choshi_dentetsu", name: "銚子電気鉄道（レトロ電車＆ぬれ煎餅）", area: "銚子〜外川", themes: ["鉄道・乗り物体験", "お土産・直売"] },
+        { id: "sawara_koedo", name: "佐原の町並み・小江戸散策（水郷の小京都）", area: "香取（佐原駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "nokogiri_hike", name: "鋸山・日本寺（地獄のぞきハイキング）", area: "富津（浜金谷駅・保田駅圏内）", themes: ["自然・ハイキング", "景色"] },
+        { id: "yoro_waterfall", name: "養老渓谷・粟又の滝ハイキング", area: "大多喜（養老渓谷駅からバス）", themes: ["自然・ハイキング"] },
+        { id: "motherfarm", name: "マザー牧場（菜の花・桃色吐息の絶景）", area: "富津（君津駅・佐貫町駅からバス）", themes: ["花・季節の絶景", "博物館・美術館めぐり"] },
+        { id: "sakura_furusato", name: "佐倉ふるさと広場（オランダ風車とチューリップ・ひまわり）", area: "佐倉（京成臼井駅・京成佐倉駅圏内）", themes: ["花・季節の絶景"] },
+        { id: "kamogawa_seaworld", name: "鴨川シーワールド", area: "鴨川（安房鴨川駅から無料送迎バス）", themes: ["博物館・美術館めぐり"] },
+        { id: "rekihaku", name: "国立歴史民俗博物館（佐倉城址公園）", area: "佐倉（京成佐倉駅徒歩15分）", themes: ["博物館・美術館めぐり"] },
+        { id: "chiba_science_museum", name: "千葉県立現代産業科学館", area: "市川（本八幡駅・下総中山駅徒歩圏）", themes: ["博物館・美術館めぐり"] }
       ],
       "埼玉県": [
-        { id: "chichibu", name: "秩父神社・番場通り", area: "秩父" },
-        { id: "hitsujiyama", name: "羊山公園", area: "秩父" },
-        { id: "nagatoro", name: "長瀞・岩畳", area: "長瀞" },
-        { id: "kawagoe", name: "川越・蔵造りの町並み", area: "川越" }
+        { id: "hikawa_jinja", name: "武蔵一宮 氷川神社・大宮公園", area: "大宮（大宮駅徒歩15分）", themes: ["寺社仏閣", "花・季節の絶景"] },
+        { id: "chichibu_jinja", name: "秩父神社・番場通り", area: "秩父（秩父駅徒歩3分・西武秩父駅徒歩15分）", themes: ["寺社仏閣", "レトロ街歩き・歴史散策"] },
+        { id: "kawagoe_kashiya", name: "川越・菓子屋横丁食べ歩きエリア", area: "川越（本川越駅徒歩12分）", themes: ["グルメ"] },
+        { id: "matsurinoyu_gourmet", name: "西武秩父駅前・祭の湯フードコート（わらじかつ・みそポテト）", area: "秩父（西武秩父駅すぐ）", themes: ["グルメ"] },
+        { id: "chichibu_onsen", name: "秩父温泉郷（西武秩父駅前温泉 祭の湯ほか）", area: "秩父（西武秩父駅直結）", themes: ["温泉"] },
+        { id: "nagatoro_iwadatami", name: "長瀞・岩畳（荒川ライン下り・渓谷絶景）", area: "長瀞（長瀞駅徒歩5分・1km圏内）", themes: ["景色", "鉄道・乗り物体験"] },
+        { id: "chichibu_jibasan", name: "秩父地場産センター（物産館・地酒＆銘菓直売）", area: "秩父（秩父駅すぐ・西武秩父駅500m圏）", themes: ["お土産・直売"] },
+        { id: "honkawagoe_shopping", name: "本川越駅周辺・クレアモール＆蔵造り銘菓街", area: "川越（本川越駅徒歩500m以内）", themes: ["お土産・直売"] },
+        { id: "buko_brewery", name: "武甲酒造（武甲正宗・柳田総本店直売）", area: "秩父（御花畑駅徒歩5分・西武秩父駅徒歩8分）", themes: ["酒蔵・ワイナリー"] },
+        { id: "kagamiyama_brewery", name: "小江戸鏡山酒造（鏡山・川越唯一の地酒蔵直売）", area: "川越（本川越駅徒歩10分）", themes: ["酒蔵・ワイナリー"] },
+        { id: "sl_paleo", name: "秩父鉄道 SLパレオエクスプレス", area: "熊谷〜秩父〜三峰口", themes: ["鉄道・乗り物体験"] },
+        { id: "kawagoe_koedo", name: "川越・蔵造りの町並み（小江戸歴史散策）", area: "川越（本川越駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "nagatoro_hodosan", name: "長瀞アルプス・宝登山ハイキング", area: "長瀞（長瀞駅・宝登山ロープウェイ）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
+        { id: "mitsumine_hike", name: "秩父・三峯神社〜奥宮トレッキング", area: "秩父（西武秩父駅から急行バス）", themes: ["自然・ハイキング", "寺社仏閣"] },
+        { id: "hitsujiyama", name: "羊山公園（芝桜の丘）", area: "秩父（西武秩父駅・横瀬駅徒歩20分）", themes: ["花・季節の絶景"] },
+        { id: "gongendo", name: "幸手権現堂桜堤（桜と菜の花の絶景）", area: "幸手（幸手駅からバス）", themes: ["花・季節の絶景"] },
+        { id: "kinchakuda", name: "巾着田曼珠沙華公園（彼岸花群生地）", area: "日高（高麗駅徒歩15分）", themes: ["花・季節の絶景"] },
+        { id: "railway_museum", name: "鉄道博物館（てっぱく）", area: "大宮（鉄道博物館駅すぐ）", themes: ["博物館・美術館めぐり"] },
+        { id: "saitama_nature_museum", name: "埼玉県立自然の博物館", area: "長瀞（上長瀞駅徒歩5分）", themes: ["博物館・美術館めぐり"] },
+        { id: "tobu_zoo", name: "東武動物公園", area: "宮代（東武動物公園駅徒歩10分）", themes: ["博物館・美術館めぐり"] }
       ],
       "群馬県": [
-        { id: "tomio", name: "富岡製糸場", area: "富岡" },
-        { id: "ikaho", name: "伊香保温泉・石段街", area: "渋川" },
-        { id: "kusatsu", name: "草津温泉", area: "草津" },
-        { id: "watarase", name: "わたらせ渓谷鐵道", area: "みどり" }
+        { id: "takasaki_gourmet", name: "高崎駅周辺・高崎パスタ＆駅ナカグルメエリア", area: "高崎（高崎駅すぐ）", themes: ["グルメ"] },
+        { id: "ikaho_udon", name: "伊香保温泉・石段街＆水沢うどんエリア", area: "渋川（渋川駅からバス）", themes: ["グルメ", "温泉"] },
+        { id: "ikaho_onsen", name: "伊香保温泉・石段街", area: "渋川（渋川駅からバス）", themes: ["温泉", "レトロ街歩き・歴史散策"] },
+        { id: "kusatsu_onsen", name: "草津温泉（湯畑・西の河原温泉）", area: "草津（長野原草津口駅からバス）", themes: ["温泉"] },
+        { id: "minakami_onsen", name: "水上温泉郷（みなかみ18湯）", area: "みなかみ（水上駅徒歩圏）", themes: ["温泉"] },
+        { id: "takasaki_esite", name: "高崎駅イーサイト・群馬いろは（地場産品・銘菓直売）", area: "高崎（高崎駅直結・500m以内）", themes: ["お土産・直売"] },
+        { id: "asama_brewery", name: "浅間酒造観光センター（秘幻・直売＆食事処）", area: "長野原（長野原草津口駅圏内）", themes: ["酒蔵・ワイナリー"] },
+        { id: "tsuchida_brewery", name: "土田酒造（誉国光・直売＆蔵カフェ）", area: "川場（沼田駅からバス）", themes: ["酒蔵・ワイナリー"] },
+        { id: "watarase_trolley", name: "わたらせ渓谷鐵道・トロッコわたらせ渓谷号", area: "桐生〜間藤", themes: ["鉄道・乗り物体験", "景色"] },
+        { id: "usui_trolley", name: "碓氷峠鉄道文化むら・トロッコ列車シェルパくん", area: "安中（横川駅徒歩1分）", themes: ["鉄道・乗り物体験", "博物館・美術館めぐり"] },
+        { id: "tomioka_obata", name: "富岡製糸場・城下町小幡（甘楽の小京都）", area: "富岡・甘楽（上州富岡駅・上州福島駅圏内）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "kiryu_nokogiri", name: "桐生・重伝建ののこぎり屋根街並み散策", area: "桐生（桐生駅・西桐生駅徒歩圏）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "oze_hike", name: "尾瀬国立公園ハイキング", area: "片品（沼田駅からバス）", themes: ["自然・ハイキング"] },
+        { id: "haruna_hike", name: "榛名山・榛名湖トレッキング＆ロープウェイ", area: "高崎（高崎駅からバス）", themes: ["自然・ハイキング", "景色"] },
+        { id: "akagi_sakura", name: "赤城南面千本桜", area: "前橋（大胡駅からバス）", themes: ["花・季節の絶景"] },
+        { id: "tsutsujigaoka", name: "館林・つつじが岡公園", area: "館林（館林駅からバス・徒歩圏）", themes: ["花・季節の絶景"] },
+        { id: "gunma_nature_museum", name: "群馬県立自然史博物館", area: "富岡（上州一ノ宮駅徒歩15分）", themes: ["博物館・美術館めぐり"] },
+        { id: "hara_museum_arc", name: "ハラ ミュージアム アーク（現代美術）", area: "渋川（渋川駅からバス）", themes: ["博物館・美術館めぐり"] }
       ],
       "栃木県": [
-        { id: "tosho", name: "日光東照宮", area: "日光" },
-        { id: "lakechuzenji", name: "中禅寺湖・華厳の滝", area: "奥日光" },
-        { id: "kinugawa", name: "鬼怒川温泉", area: "日光" },
-        { id: "edowonder", name: "東武ワールドスクウェア", area: "鬼怒川" }
+        { id: "nikko_toshogu", name: "日光東照宮・二荒山神社・輪王寺", area: "日光（東武日光駅からバス）", themes: ["寺社仏閣"] },
+        { id: "sano_yakuyoke", name: "佐野厄除け大師（惣宗寺）", area: "佐野（佐野駅徒歩15分）", themes: ["寺社仏閣"] },
+        { id: "utsunomiya_gyoza", name: "宇都宮駅周辺・宇都宮餃子通り食べ歩きエリア", area: "宇都宮（宇都宮駅徒歩圏）", themes: ["グルメ"] },
+        { id: "nikko_monzen_gourmet", name: "日光門前町ゆば・食べ歩きエリア", area: "日光（東武日光駅すぐ）", themes: ["グルメ"] },
+        { id: "kinugawa_onsen", name: "鬼怒川温泉郷", area: "日光（鬼怒川温泉駅すぐ）", themes: ["温泉"] },
+        { id: "yunishigawa_onsen", name: "湯西川温泉郷", area: "日光（湯西川温泉駅からバス）", themes: ["温泉"] },
+        { id: "okunikko_onsen", name: "奥日光湯元温泉", area: "奥日光（東武日光駅からバス）", themes: ["温泉"] },
+        { id: "lakechuzenji_kegon", name: "中禅寺湖・華厳の滝", area: "奥日光（東武日光駅からバス）", themes: ["景色"] },
+        { id: "tobu_nikko_souvenir", name: "東武日光駅周辺・日光銘菓＆ゆば直売街", area: "日光（東武日光駅徒歩500m以内）", themes: ["お土産・直売"] },
+        { id: "daiichi_brewery", name: "第一酒造（開華・佐野の老舗酒蔵直売）", area: "佐野（田島駅徒歩5分・佐野駅圏内）", themes: ["酒蔵・ワイナリー"] },
+        { id: "sl_taiju", name: "東武鉄道 SL大樹（下今市〜鬼怒川温泉）", area: "下今市〜鬼怒川温泉", themes: ["鉄道・乗り物体験"] },
+        { id: "akechidaira_ropeway", name: "明智平ロープウェイ（男体山・華厳の滝パノラマ）", area: "日光（明智平バス停すぐ）", themes: ["鉄道・乗り物体験", "景色"] },
+        { id: "tochigi_kuranomachi", name: "栃木市・蔵の街（巴波川沿いの小京都）", area: "栃木（栃木駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "ashikaga_bannaji", name: "史跡足利学校・鑁阿寺（東国の小京都）", area: "足利（足利駅・足利市駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "senjogahara_hike", name: "戦場ヶ原・湯滝ハイキング（奥日光自然研究路）", area: "奥日光（赤沼・湯滝入口バス停）", themes: ["自然・ハイキング"] },
+        { id: "nasudake_hike", name: "那須岳・茶臼岳トレッキング（那須ロープウェイ）", area: "那須（黒磯駅・那須塩原駅からバス）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
+        { id: "ashikaga_flower", name: "あしかがフラワーパーク（大藤・季節の花絶景）", area: "足利（あしかがフラワーパーク駅徒歩3分）", themes: ["花・季節の絶景"] },
+        { id: "irohazaka_autumn", name: "いろは坂・中禅寺湖畔の紅葉絶景", area: "日光（東武日光駅からバス）", themes: ["花・季節の絶景", "景色"] },
+        { id: "edowonder_world", name: "東武ワールドスクウェア・日光江戸村", area: "鬼怒川（東武ワールドスクウェア駅徒歩1分）", themes: ["博物館・美術館めぐり"] },
+        { id: "nasu_animal", name: "那須どうぶつ王国", area: "那須（那須塩原駅からシャトルバス）", themes: ["博物館・美術館めぐり"] },
+        { id: "tochigi_museum", name: "栃木県立博物館・栃木県立美術館", area: "宇都宮（宇都宮駅からバス）", themes: ["博物館・美術館めぐり"] }
       ],
       "茨城県": [
-        { id: "kairakuen", name: "偕楽園", area: "水戸" },
-        { id: "nakaminato", name: "那珂湊おさかな市場", area: "ひたちなか" },
-        { id: "oarai", name: "大洗磯前神社・海岸", area: "大洗" },
-        { id: "hitachi", name: "国営ひたち海浜公園", area: "ひたちなか" }
+        { id: "kashima_jingu", name: "鹿島神宮（東国三社）", area: "鹿嶋（鹿島神宮駅徒歩10分）", themes: ["寺社仏閣"] },
+        { id: "kasama_inari", name: "笠間稲荷神社（日本三大稲荷）", area: "笠間（笠間駅徒歩20分・バス）", themes: ["寺社仏閣"] },
+        { id: "nakaminato_gourmet", name: "那珂湊おさかな市場（海鮮グルメ＆直売）", area: "ひたちなか（那珂湊駅徒歩10分・500m圏）", themes: ["グルメ", "お土産・直売"] },
+        { id: "daigo_fukuroda_onsen", name: "大子温泉・袋田温泉郷", area: "大子（常陸大子駅・袋田駅圏内）", themes: ["温泉"] },
+        { id: "oarai_coast", name: "大洗磯前神社（神磯の鳥居）・大洗海岸", area: "大洗（大洗駅からバス・徒歩圏）", themes: ["景色", "寺社仏閣"] },
+        { id: "meiri_shurui", name: "明利酒類（別春館・副将軍＆梅酒直売・試飲）", area: "水戸（水戸駅圏内）", themes: ["酒蔵・ワイナリー"] },
+        { id: "sudo_honke", name: "須藤本家（郷乃譽・日本最古級の酒蔵）", area: "笠間（笠間エリア）", themes: ["酒蔵・ワイナリー"] },
+        { id: "hitachinaka_rail", name: "ひたちなか海浜鉄道湊線（レトロ気動車＆駅名標アート）", area: "勝田〜阿字ヶ浦", themes: ["鉄道・乗り物体験"] },
+        { id: "koga_koedo", name: "古河・城下町歴史散策（下総の小京都）", area: "古河（古河駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "yuki_tsumugi", name: "結城・蔵造りの街並み＆結城紬散策", area: "結城（結城駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "tsukubasan_hike", name: "筑波山ハイキング（ケーブルカー・ロープウェイ）", area: "つくば（つくば駅からシャトルバス）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
+        { id: "fukuroda_waterfall", name: "袋田の滝・生瀬富士トレッキング", area: "大子（袋田駅からバス）", themes: ["自然・ハイキング", "景色"] },
+        { id: "kairakuen", name: "偕楽園（日本三名園・梅の名所）", area: "水戸（偕楽園臨時駅すぐ・水戸駅からバス）", themes: ["花・季節の絶景"] },
+        { id: "hitachi_seaside", name: "国営ひたち海浜公園（ネモフィラ・コキアの絶景）", area: "ひたちなか（勝田駅・阿字ヶ浦駅からバス）", themes: ["花・季節の絶景"] },
+        { id: "jaxa_tsukuba", name: "JAXA筑波宇宙センター", area: "つくば（つくば駅からバス）", themes: ["博物館・美術館めぐり"] },
+        { id: "aquaworld_oarai", name: "アクアワールド茨城県大洗水族館", area: "大洗（大洗駅からバス）", themes: ["博物館・美術館めぐり"] },
+        { id: "ibaraki_modern_art", name: "茨城県近代美術館（千波湖畔）", area: "水戸（水戸駅からバス）", themes: ["博物館・美術館めぐり"] }
       ],
       "山梨県": [
-        { id: "fujiq", name: "富士急ハイランド", area: "富士吉田" },
-        { id: "oshino", name: "忍野八海", area: "忍野" },
-        { id: "kawaguchiko", name: "河口湖・大石公園", area: "富士河口湖" },
-        { id: "yamanakako", name: "山中湖・花の都公園", area: "山中湖" },
-        { id: "arakurayama", name: "新倉山浅間公園（忠霊塔）", area: "富士吉田" },
-        { id: "kitaguchi", name: "北口本宮冨士浅間神社", area: "富士吉田" },
-        { id: "shosenkyo", name: "御岳昇仙峡", area: "甲府" },
-        { id: "isawa", name: "石和温泉郷", area: "笛吹" },
-        { id: "takeda", name: "武田神社", area: "甲府" },
-        { id: "kiyosato", name: "清里高原・萌木の村", area: "北杜" },
-        { id: "fugaku_narusawa", name: "富岳風穴・鳴沢氷穴", area: "鳴沢" }
+        { id: "kitaguchi_sengen", name: "北口本宮冨士浅間神社", area: "富士吉田（富士山駅からバス・徒歩圏）", themes: ["寺社仏閣"] },
+        { id: "takeda_jinja", name: "武田神社", area: "甲府（甲府駅からバス）", themes: ["寺社仏閣"] },
+        { id: "minobusan_kuonji", name: "身延山久遠寺（日蓮宗総本山・ロープウェイ）", area: "身延（身延駅からバス）", themes: ["寺社仏閣", "鉄道・乗り物体験"] },
+        { id: "yoshida_udon_gourmet", name: "下吉田・本町通り周辺（吉田のうどん食べ歩きエリア）", area: "富士吉田（下吉田駅・富士山駅徒歩圏）", themes: ["グルメ"] },
+        { id: "kofu_houtou_gourmet", name: "甲府駅周辺・ほうとう＆鳥もつ煮グルメエリア", area: "甲府（甲府駅徒歩圏）", themes: ["グルメ"] },
+        { id: "isawa_onsen", name: "石和温泉郷", area: "笛吹（石和温泉駅徒歩圏）", themes: ["温泉"] },
+        { id: "shimobe_onsen", name: "下部温泉郷（信玄の隠し湯）", area: "身延（下部温泉駅徒歩圏）", themes: ["温泉"] },
+        { id: "kawaguchiko_onsen", name: "富士河口湖温泉郷", area: "富士河口湖（河口湖駅徒歩圏）", themes: ["温泉"] },
+        { id: "kawaguchiko_oishi", name: "河口湖・大石公園（富士山＆湖畔絶景）", area: "富士河口湖（河口湖周遊バス）", themes: ["景色", "花・季節の絶景"] },
+        { id: "arakurayama", name: "新倉山浅間公園（忠霊塔・五重塔と富士山）", area: "富士吉田（下吉田駅徒歩10分・1km圏内）", themes: ["景色", "花・季節の絶景"] },
+        { id: "shosenkyo", name: "御岳昇仙峡（渓谷絶景トレッキング）", area: "甲府（甲府駅からバス）", themes: ["景色", "自然・ハイキング"] },
+        { id: "fujisan_qsta", name: "富士山駅直結「Q-STA」・富士吉田地場産直売", area: "富士吉田（富士山駅直結・500m以内）", themes: ["お土産・直売"] },
+        { id: "katsunuma_wineries", name: "勝沼ぶどうの丘・勝沼ワイナリー群（試飲＆直売）", area: "甲州市（勝沼ぶどう郷駅徒歩1.5km圏内）", themes: ["酒蔵・ワイナリー"] },
+        { id: "sasaichi_brewery", name: "笹一酒造（旦・笹一酒遊館直売＆蔵元カフェ）", area: "大月（笹子駅徒歩5分）", themes: ["酒蔵・ワイナリー"] },
+        { id: "kawaguchiko_ropeway_ship", name: "富士山パノラマロープウェイ・河口湖遊覧船「天晴」", area: "富士河口湖（河口湖畔）", themes: ["鉄道・乗り物体験", "景色"] },
+        { id: "yamanakako_ship", name: "山中湖遊覧船「白鳥の湖号」・花の都公園", area: "山中湖（ふじっ湖号）", themes: ["鉄道・乗り物体験", "花・季節の絶景"] },
+        { id: "fujisan_view_express", name: "富士山ビュー特急・フジサン特急（車窓体験）", area: "大月〜河口湖", themes: ["鉄道・乗り物体験"] },
+        { id: "honcho_retro", name: "下吉田・本町通り（昭和レトロ商店街＆富士山ビュー）", area: "富士吉田（下吉田駅徒歩5分）", themes: ["レトロ街歩き・歴史散策"] },
+        { id: "koshu_yumekoji", name: "甲州夢小路（甲府駅北口の明治・大正レトロ街並み）", area: "甲府（甲府駅徒歩1分）", themes: ["レトロ街歩き・歴史散策", "お土産・直売"] },
+        { id: "kiyosato_hike", name: "清里高原・萌木の村〜吐竜の滝ハイキング", area: "北杜（清里駅徒歩圏）", themes: ["自然・ハイキング"] },
+        { id: "mitsutoge_hike", name: "三つ峠山ハイキング（富士山展望の名峰）", area: "西桂・富士河口湖（三つ峠駅徒歩圏）", themes: ["自然・ハイキング", "景色"] },
+        { id: "fuji_shibazakura", name: "富士本栖湖リゾート（富士芝桜まつり）", area: "富士河口湖（河口湖駅からバス）", themes: ["花・季節の絶景"] },
+        { id: "kawaguchiko_momiji", name: "河口湖もみじ回廊（紅葉絶景）", area: "富士河口湖（河口湖周遊バス）", themes: ["花・季節の絶景"] },
+        { id: "kawaguchiko_museums", name: "河口湖美術館・久保田一竹美術館", area: "富士河口湖（河口湖周遊バス）", themes: ["博物館・美術館めぐり"] },
+        { id: "yamanashi_pref_museums", name: "山梨県立美術館・山梨県立文学館（芸術の森公園）", area: "甲府（甲府駅からバス）", themes: ["博物館・美術館めぐり"] },
+        { id: "yamanashi_science", name: "山梨県立科学館（愛宕山こどもの国）", area: "甲府（甲府駅北口からバス・徒歩圏）", themes: ["博物館・美術館めぐり"] },
+        { id: "fujiq", name: "富士急ハイランド・リサとガスパール タウン", area: "富士吉田（富士急ハイランド駅すぐ）", themes: ["博物館・美術館めぐり", "グルメ"] }
       ]
     };
 
@@ -1378,16 +1517,35 @@
       runDiagnosis();
     }
 
+    // Q3で選択したテーマに連動して「行きたい場所をピックアップ」パネルを描画
     function renderModelPlanner(ticket) {
       if (activePlannerTicketId !== ticket.id) return "";
       const selectedIds = selectedPlacesByTicket[ticket.id] || [];
       const plannerPrefectures = currentFilters.area.length > 0
         ? ticket.prefectures.filter((pref) => currentFilters.area.includes(pref))
         : ticket.prefectures;
-      const places = plannerPrefectures.flatMap((pref) => destinationCatalog[pref] || []);
-      const selected = selectedIds.map((id) => places.find((place) => place.id === id)).filter(Boolean);
-      const optionsHtml = places.map((place) => {
+
+      // 対象都道府県の全スポットを取得
+      const allPlacesInArea = plannerPrefectures.flatMap((pref) => destinationCatalog[pref] || []);
+
+      // Q3でテーマが選択されている場合は、いずれかのテーマに一致するスポットのみ（OR条件）に絞り込み
+      const activeThemes = currentFilters.style || [];
+      const filteredPlaces = activeThemes.length > 0
+        ? allPlacesInArea.filter((place) =>
+            Array.isArray(place.themes) && place.themes.some((t) => activeThemes.includes(t))
+          )
+        : allPlacesInArea;
+
+      // ピックアップ済みリストは全対象スポットから解決（テーマ切替時も選択状態を保持）
+      const selected = selectedIds
+        .map((id) => allPlacesInArea.find((place) => place.id === id))
+        .filter(Boolean);
+
+      const optionsHtml = filteredPlaces.map((place) => {
         const isSelected = selectedIds.includes(place.id);
+        const themeTagsHtml = (place.themes || [])
+          .map((t) => `<span class="inline-block bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded">${escapeHtml(t)}</span>`)
+          .join("");
         return `
           <button type="button" aria-pressed="${isSelected}" onclick="toggleDestination(${ticket.id}, '${place.id}')"
             class="text-left rounded-xl border p-3 transition-all cursor-pointer ${isSelected
@@ -1395,10 +1553,23 @@
               : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}">
             <span class="flex items-start gap-2">
               <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded ${isSelected ? 'theme-badge-primary' : 'border border-slate-300 bg-white text-transparent'}">${isSelected ? '✓' : ''}</span>
-              <span><strong class="block text-xs text-slate-900">${escapeHtml(place.name)}</strong><span class="text-[11px] text-slate-500">${escapeHtml(place.area)}</span></span>
+              <span class="min-w-0">
+                <strong class="block text-xs text-slate-900">${escapeHtml(place.name)}</strong>
+                <span class="block text-[11px] text-slate-500 mt-0.5">${escapeHtml(place.area)}</span>
+                <span class="flex flex-wrap gap-1 mt-1.5">${themeTagsHtml}</span>
+              </span>
             </span>
           </button>`;
       }).join("");
+
+      const emptyMessage = activeThemes.length > 0
+        ? "選択テーマに該当する候補はありません"
+        : "この切符に対応する観光地候補はありません。";
+
+      const themeFilterLabel = activeThemes.length > 0
+        ? activeThemes.map(escapeHtml).join("・")
+        : "指定なし（すべてのテーマを表示）";
+
       const selectedHtml = selected.length
         ? selected.map((place) => `
             <span class="inline-flex items-center gap-1.5 rounded-full border theme-soft-box px-3 py-1.5 text-xs font-semibold">
@@ -1413,9 +1584,15 @@
             <h5 class="font-bold text-slate-800 text-sm">行きたい場所をピックアップ</h5>
             <span class="rounded-full theme-badge-primary px-3 py-1 text-xs font-bold">${selected.length}か所選択中</span>
           </div>
-          <p class="mb-3 text-xs text-slate-600">気になる観光地をクリックして選択してください。複数選択でき、もう一度クリックすると解除できます。</p>
-          <p class="mb-3 text-[11px] text-slate-500">表示対象：${plannerPrefectures.map(escapeHtml).join("・") || "該当する行き先がありません"}</p>
-          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">${optionsHtml || '<p class="text-xs text-slate-500">この切符に対応する観光地候補はありません。</p>'}</div>
+          <p class="mb-2 text-xs text-slate-600">気になる観光地をクリックして選択してください。複数選択でき、もう一度クリックすると解除できます。</p>
+          <div class="mb-3 space-y-0.5 text-[11px] text-slate-600 bg-white/70 rounded-lg px-3 py-2 border border-slate-200/70">
+            <p><strong>対象エリア：</strong>${plannerPrefectures.map(escapeHtml).join("・") || "該当する行き先がありません"}</p>
+            <p><strong>絞り込みテーマ（Q3）：</strong>${themeFilterLabel}</p>
+          </div>
+          ${filteredPlaces.length > 0
+            ? `<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">${optionsHtml}</div>`
+            : `<div class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-xs sm:text-sm font-medium text-slate-600">${emptyMessage}</div>`
+          }
           <div class="mt-4 rounded-xl border border-slate-200 bg-white p-3">
             <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
               <strong class="text-xs text-slate-800">ピックアップした場所</strong>
@@ -1466,30 +1643,32 @@
     }
 
     // ==========================================
-    // フィルターUIの描画と操作
+    // フィルターUIの描画と操作（Q1・Q3は複数選択対応）
     // ==========================================
     function renderFilterButtons() {
       Object.keys(filterOptions).forEach((key) => {
         const container = document.getElementById(`filter-${key}`);
+        if (!container) return;
         container.innerHTML = "";
 
-        if (key === "area") {
+        if (key === "area" || key === "style") {
           const noneBtn = document.createElement("button");
           noneBtn.type = "button";
           noneBtn.textContent = "指定なし（すべて）";
-          const noneSelected = currentFilters.area.length === 0;
+          const noneSelected = currentFilters[key].length === 0;
           noneBtn.className = `px-3.5 py-1.5 rounded-full border text-xs sm:text-sm transition-all cursor-pointer ${
             noneSelected ? "pill-selected" : "pill-unselected"
           }`;
+          noneBtn.setAttribute("aria-pressed", String(noneSelected));
           noneBtn.onclick = () => {
-            currentFilters.area = [];
+            currentFilters[key] = [];
             renderFilterButtons();
             runDiagnosis();
           };
           container.appendChild(noneBtn);
 
-          filterOptions.area.forEach((option) => {
-            const isSelected = currentFilters.area.includes(option);
+          filterOptions[key].forEach((option) => {
+            const isSelected = currentFilters[key].includes(option);
             const btn = document.createElement("button");
             btn.type = "button";
             btn.textContent = `${isSelected ? "✓ " : ""}${option}`;
@@ -1499,9 +1678,9 @@
             btn.setAttribute("aria-pressed", String(isSelected));
             btn.onclick = () => {
               if (isSelected) {
-                currentFilters.area = currentFilters.area.filter((area) => area !== option);
+                currentFilters[key] = currentFilters[key].filter((item) => item !== option);
               } else {
-                currentFilters.area = [...currentFilters.area, option];
+                currentFilters[key] = [...currentFilters[key], option];
               }
               renderFilterButtons();
               runDiagnosis();
@@ -1553,7 +1732,7 @@
         area: [],
         startDate: todayISO,
         duration: 1,
-        style: "すべて",
+        style: [],
         level: "すべて"
       };
 
@@ -1573,14 +1752,15 @@
       const container = document.getElementById("ticket-cards-container");
       const countBtn = document.getElementById("result-count-btn");
       const badgeCount = document.getElementById("result-badge-count");
-      const showExcluded = document.getElementById("show-excluded-toggle").checked;
+      const excludedToggle = document.getElementById("show-excluded-toggle");
+      const showExcluded = excludedToggle ? excludedToggle.checked : false;
 
       const schedule = analyzeSchedule(currentFilters.startDate, currentFilters.duration);
 
       let activeCriteriaCount = 0;
       if (currentFilters.area.length > 0) activeCriteriaCount++;
       activeCriteriaCount++;
-      if (currentFilters.style !== "すべて") activeCriteriaCount++;
+      if (currentFilters.style.length > 0) activeCriteriaCount++;
       if (currentFilters.level !== "すべて") activeCriteriaCount++;
 
       const evaluatedTickets = ticketsData.map((ticket) => {
@@ -1617,8 +1797,13 @@
           matchedCount++;
         }
 
-        if (currentFilters.style !== "すべて" && ticket.style.includes(currentFilters.style)) {
-          matchedCount++;
+        // Q3：複数選択（OR判定）で1つ以上一致すればマッチ達成＋一致テーマ数も算出
+        let matchedThemeCount = 0;
+        if (currentFilters.style.length > 0) {
+          matchedThemeCount = currentFilters.style.filter((theme) => ticket.style.includes(theme)).length;
+          if (matchedThemeCount > 0) {
+            matchedCount++;
+          }
         }
 
         if (currentFilters.level !== "すべて" && ticket.level === currentFilters.level) {
@@ -1630,6 +1815,7 @@
         return {
           ...ticket,
           matchedCount,
+          matchedThemeCount,
           matchPercent,
           areaMismatch,
           dateExcludedReason
@@ -1647,14 +1833,15 @@
         const bExcluded = b.dateExcludedReason ? 1 : 0;
         if (aExcluded !== bExcluded) return aExcluded - bExcluded;
         if (b.matchPercent !== a.matchPercent) return b.matchPercent - a.matchPercent;
+        if (b.matchedThemeCount !== a.matchedThemeCount) return b.matchedThemeCount - a.matchedThemeCount;
         if (a.prefectures.length !== b.prefectures.length) {
           return a.prefectures.length - b.prefectures.length;
         }
         return a.id - b.id;
       });
 
-      countBtn.textContent = filtered.length;
-      badgeCount.textContent = `${filtered.length}件`;
+      if (countBtn) countBtn.textContent = filtered.length;
+      if (badgeCount) badgeCount.textContent = `${filtered.length}件`;
 
       if (filtered.length === 0) {
         container.innerHTML = `
@@ -1781,8 +1968,14 @@
                 <div class="flex flex-wrap gap-1.5 mt-3">
                   ${ticket.style
                     .map(
-                      (s) =>
-                        `<span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full"># ${escapeHtml(s)}</span>`
+                      (s) => {
+                        const isMatchedTheme = currentFilters.style.includes(s);
+                        return `<span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${
+                          isMatchedTheme
+                            ? "theme-soft-box border font-bold"
+                            : "text-slate-600 bg-slate-100"
+                        }"># ${escapeHtml(s)}</span>`;
+                      }
                     )
                     .join("")}
                 </div>
@@ -1814,7 +2007,7 @@
                 </div>
 
                 <button type="button" onclick="toggleModelPlanner(${ticket.id})" aria-expanded="${activePlannerTicketId === ticket.id}" class="w-full rounded-xl border theme-soft-box hover:opacity-95 p-3.5 text-left transition-all flex items-center justify-between gap-3 cursor-pointer">
-                  <span><strong class="block text-sm">${activePlannerTicketId === ticket.id ? '行きたい場所の選択を閉じる' : '行きたい場所をピックアップ'}</strong><span class="block text-xs opacity-80 mt-0.5">気になる観光スポットを複数選択して保存できます</span></span><span class="text-xl font-bold">${activePlannerTicketId === ticket.id ? '−' : '＋'}</span>
+                  <span><strong class="block text-sm">${activePlannerTicketId === ticket.id ? '行きたい場所の選択を閉じる' : '行きたい場所をピックアップ'}</strong><span class="block text-xs opacity-80 mt-0.5">${currentFilters.style.length > 0 ? 'Q3で選択中のテーマに合う観光スポットを表示します' : '気になる観光スポットを複数選択して保存できます'}</span></span><span class="text-xl font-bold">${activePlannerTicketId === ticket.id ? '−' : '＋'}</span>
                 </button>
               </div>
               ${renderModelPlanner(ticket)}
