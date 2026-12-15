@@ -12,13 +12,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>フリー切符ナビ（関東1都6県＋山梨県対応版）</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     /* テーマごとのCSSカスタムプロパティ（JavaScriptから動的に切り替え） */
     :root {
-      --theme-bg: #f0f7ff;
+      --theme-bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
       --theme-surface: #ffffff;
       --theme-border: #bae6fd;
       --theme-text: #1e293b;
@@ -34,9 +35,10 @@
 
     body {
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      background-color: var(--theme-bg);
+      background: var(--theme-bg-gradient);
+      background-attachment: fixed;
       color: var(--theme-text);
-      transition: background-color 0.35s ease;
+      transition: background 0.35s ease;
     }
 
     /* スクロールバー装飾 */
@@ -67,7 +69,7 @@
     .theme-btn-primary {
       background-color: var(--theme-primary);
       color: #ffffff;
-      box-shadow: 0 3px 10px -2px rgba(2, 132, 199, 0.28);
+      box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.22);
       transition: background-color 0.2s ease, transform 0.15s ease;
     }
     .theme-btn-primary:hover {
@@ -134,76 +136,70 @@
 </head>
 <body id="top" class="min-h-screen flex flex-col">
 
-  <!-- 1. ヘッダー（最上部・常時表示固定・スマホ表示をすっきり1行基調に最適化） -->
+  <!-- 1. ヘッダー（最上部・常時表示固定） -->
   <header class="theme-header-bg text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 sm:py-4">
-      <!-- 上部メタ情報（バッジ＋テーマ名を1行に収める） -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-4">
       <div class="flex items-center justify-between gap-2 min-w-0">
-        <span class="bg-white/20 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full tracking-wide whitespace-nowrap shrink-0">
+        <span class="bg-white/20 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full tracking-wide whitespace-nowrap shrink-0">
           関東1都6県＋山梨県対応版
         </span>
-        <span id="active-theme-label" class="text-white/90 text-[10px] sm:text-[11px] font-medium whitespace-nowrap truncate">
-          テーマ：海と空のExpress
+        <span id="active-theme-label" class="text-white/95 text-[10px] sm:text-[11px] font-medium whitespace-nowrap truncate">
+          テーマ：海と空
         </span>
       </div>
 
-      <!-- サイトタイトル -->
       <h1 class="text-lg sm:text-2xl font-bold text-white mt-1 sm:mt-1.5 flex items-center gap-2 drop-shadow-xs leading-tight">
-        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
-        </svg>
+        <i class="fa-solid fa-ticket text-white/95 shrink-0"></i>
         <span class="truncate">フリー切符ナビ</span>
       </h1>
 
-      <!-- キャッチ説明文（スマホでは非表示にし、PC/タブレット中心に表示） -->
       <p class="hidden sm:block text-sm text-white/90 mt-1">
         旅行初心者〜中級者のための「失敗しないお得切符」診断
       </p>
     </div>
   </header>
 
-  <!-- 2. 配色変更バー（ヘッダー直下・更新中お知らせの上・スクロールで自然に流れる非固定配置） -->
-  <div class="bg-white/90 border-b border-slate-200/80">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
-      <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap shrink-0">
-        配色変更
+  <!-- 2. 配色変更バー（海と空 / 高原と温泉 / 夕焼けローカル線 / 夜汽車と街歩き） -->
+  <div class="bg-white/90 backdrop-blur-xs border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+        <i class="fa-solid fa-palette theme-icon-color"></i>
+        <span>配色変更</span>
       </span>
-      <div id="theme-switcher-bar" class="flex items-center gap-1.5 sm:gap-2">
-        <!-- JSで4テーマの切替ボタンを生成（スマホは色ドットのみ、sm以上は色ドット＋色名） -->
+      <div id="theme-switcher-bar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+        <!-- JSで4テーマの切替ボタンを生成 -->
       </div>
     </div>
   </div>
 
-  <!-- 3. 更新中お知らせバナー（配色変更バーの直下） -->
-  <div class="bg-amber-50 border-b border-amber-200">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 text-xs sm:text-sm text-amber-950">
+  <!-- 3. 更新中お知らせバナー -->
+  <div class="bg-amber-50/95 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 text-xs sm:text-sm text-amber-950">
       <span class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 shadow-2xs">更新中</span>
       <span class="leading-snug">切符情報・料金・発売期間などのデータを随時更新中です。ご利用時は公式サイトの最新情報もあわせてご確認ください。</span>
     </div>
   </div>
 
   <!-- 4. メインコンテンツ -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-7">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-7">
 
     <!-- 通知トースト -->
     <div id="toast-message" class="hidden fixed bottom-20 right-5 z-50 bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition-all">
-      <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-      </svg>
+      <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
       <span id="toast-text">更新しました</span>
     </div>
 
-    <!-- かんたん診断画面 -->
-    <section id="view-diagnosis" class="space-y-6 animate-fade-in">
+    <!-- かんたん診断画面（PC2カラム / スマホ1カラム） -->
+    <section id="view-diagnosis" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
 
-      <!-- 質問パネル -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <!-- 左カラム：質問パネル（Q1〜Q3の3問構成） -->
+      <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden lg:sticky lg:top-24">
         <div class="theme-card-top-bar"></div>
-        <div class="p-5 sm:p-7">
-          <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-slate-100">
             <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2.5">
               <span class="theme-badge-primary w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shadow-2xs">Q</span>
-              あなたの旅の希望を教えてください
+              旅の条件を選ぶ
             </h2>
             <button type="button" onclick="resetFilters()" class="text-xs font-medium text-slate-500 hover:text-slate-800 underline px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
               条件をリセット
@@ -213,76 +209,65 @@
           <div class="space-y-6">
             <!-- Q1: 都道府県 -->
             <div>
-              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
-                Q1. 何県へ行きたいですか？（都道府県を複数選択可）
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                Q1. 何県へ行きたいですか？（複数選択可）
               </label>
-              <p class="text-xs text-slate-500 mb-2.5">複数の県を選べます。未選択の場合は、エリアを限定せずに検索します。</p>
-              <div id="filter-area" class="flex flex-wrap gap-2"></div>
+              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">複数の県を選べます。未選択の場合は全エリアを対象にします。</p>
+              <div id="filter-area" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
             </div>
 
-            <!-- Q2: 使用開始日と期間 -->
-            <div class="theme-soft-box border rounded-xl p-4 sm:p-5">
-              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-3">
-                Q2. いつ・どれくらい行きますか？（使用開始日と期間）
+            <!-- Q2: フリー切符を使いたい日と日数 -->
+            <div class="theme-soft-box border rounded-xl p-4">
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2.5">
+                Q2. フリー切符を使いたい日と日数は？
               </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="space-y-3">
                 <div>
-                  <span class="block text-xs font-medium text-slate-600 mb-1">使用開始日（出発日）</span>
-                  <input type="date" id="start-date-input" onchange="handleDateOrDurationChange()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30" />
+                  <span class="block text-xs font-medium text-slate-700 mb-1">利用開始日（出発日）</span>
+                  <input type="date" id="start-date-input" onchange="handleDateOrDurationChange()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30" />
                 </div>
                 <div>
-                  <span class="block text-xs font-medium text-slate-600 mb-1">旅行期間（日数）</span>
-                  <select id="duration-select" onchange="handleDateOrDurationChange()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30">
-                    <option value="1">日帰り（1日間）</option>
-                    <option value="2">1泊2日（2日間）</option>
-                    <option value="3">2泊3日以上（3日間〜）</option>
-                  </select>
+                  <span class="block text-xs font-medium text-slate-700 mb-1.5">フリー切符を使いたい日数</span>
+                  <div id="filter-duration" class="flex flex-wrap gap-1.5"></div>
+                  <p class="mt-2 text-[11px] leading-relaxed text-slate-600">
+                    ※2泊3日の旅行のうち、1日だけ使う場合は「1日だけ」を選んでください（1〜2日間有効の切符は「1日だけ」「連続2日間」のどちらでも表示されます）。
+                  </p>
                 </div>
               </div>
             </div>
 
-            <!-- Q3: テーマ（11種類・複数選択対応） -->
+            <!-- Q3: テーマ（11テーマ複数選択OR・行きたい場所候補と連動） -->
             <div>
-              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
-                Q3. 旅のテーマ・気分は？（複数選択可・行きたい場所の絞り込みにも連動）
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                Q3. 旅のテーマ・気分は？（複数選択可）
               </label>
-              <p class="text-xs text-slate-500 mb-2.5">複数選択すると、いずれかのテーマに合う切符（OR条件）を優先し、各カードの「行きたい場所」も同じテーマで自動絞り込みされます。</p>
-              <div id="filter-style" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <!-- Q4: 切符の扱い慣れ -->
-            <div>
-              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-                Q4. 鉄道・フリー切符の使い慣れ度は？
-              </label>
-              <div id="filter-level" class="flex flex-wrap gap-2"></div>
+              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">選んだテーマのいずれかに合う切符を表示し、カード内の「行きたい場所」欄にも連動します。</p>
+              <div id="filter-style" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
             </div>
           </div>
 
           <!-- アクションバー -->
-          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="mt-6 pt-4 border-t border-slate-100 space-y-3">
             <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
               <input type="checkbox" id="show-excluded-toggle" onchange="runDiagnosis()" class="rounded text-sky-600 focus:ring-sky-500 w-4 h-4" />
-              <span>日程条件に合わない切符も参考として表示する</span>
+              <span>日程・日数条件に合わない切符も参考表示する</span>
             </label>
-            <button type="button" onclick="scrollToResults()" class="w-full sm:w-auto theme-btn-primary active:scale-[0.99] font-bold text-sm px-6 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" onclick="scrollToResults()" class="w-full theme-btn-primary active:scale-[0.99] font-bold text-sm px-5 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
               <span>診断結果を見る（<span id="result-count-btn">24</span>件）</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
+              <i class="fa-solid fa-chevron-down text-xs"></i>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- 診断結果一覧エリア -->
-      <div id="results-section" class="space-y-4 pt-2">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+      <!-- 右カラム：診断結果一覧エリア -->
+      <div id="results-section" class="lg:col-span-7 space-y-4">
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl border border-slate-200/90 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
           <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
             <span>おすすめのフリー切符</span>
             <span id="result-badge-count" class="theme-badge-primary text-xs font-bold px-3 py-0.5 rounded-full shadow-2xs">24件</span>
           </h3>
-          <span class="text-xs text-slate-500 font-medium">日程条件＆マッチ度順に表示中</span>
+          <span class="text-[11px] sm:text-xs text-slate-500 font-medium">適合 ＞ 県数少 ＞ 限定 ＞ 期間短 ＞ ID順</span>
         </div>
 
         <div id="ticket-cards-container" class="space-y-5">
@@ -300,24 +285,20 @@
     aria-label="サイトの一番上へ移動"
     class="hidden fixed bottom-5 right-5 z-40 theme-btn-primary text-xs sm:text-sm font-bold px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 cursor-pointer"
   >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
-    </svg>
+    <i class="fa-solid fa-arrow-up text-xs"></i>
     <span>上へ戻る</span>
   </button>
 
   <!-- フッター -->
-  <footer class="bg-white border-t border-slate-200 py-7 mt-10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2.5">
+  <footer class="bg-white/95 border-t border-slate-200 py-7 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2.5">
       <div>
         <button
           type="button"
           onclick="scrollToTop()"
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
         >
-          <svg class="w-4 h-4 theme-icon-color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
-          </svg>
+          <i class="fa-solid fa-arrow-up theme-icon-color"></i>
           <span>ページの一番上へ戻る</span>
         </button>
       </div>
@@ -334,141 +315,112 @@
 
   <script>
     // ==========================================
-    // 配色テーマ設定（4種の鉄道旅パレット）
+    // 1. 4色テーマ配色・背景データ（海と空 / 高原と温泉 / 夕焼けローカル線 / 夜汽車と街歩き）
     // ==========================================
-    const colorThemes = [
-      {
+    const colorThemes = {
+      ocean: {
         id: "ocean",
-        name: "海と空のExpress",
+        name: "海と空",
         dotColor: "#0284c7",
-        vars: {
-          "--theme-bg": "#f0f7ff",
-          "--theme-surface": "#ffffff",
-          "--theme-border": "#bae6fd",
-          "--theme-text": "#1e293b",
-          "--theme-muted": "#475569",
-          "--theme-primary": "#0284c7",
-          "--theme-primary-hover": "#0369a1",
-          "--theme-soft": "#e0f2fe",
-          "--theme-soft-text": "#075985",
-          "--theme-gradient-from": "#0284c7",
-          "--theme-gradient-via": "#2563eb",
-          "--theme-gradient-to": "#4f46e5"
-        }
+        bgGradient: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%)",
+        border: "#bae6fd",
+        primary: "#0284c7",
+        primaryHover: "#0369a1",
+        soft: "#e0f2fe",
+        softText: "#075985",
+        gradientFrom: "#0284c7",
+        gradientVia: "#2563eb",
+        gradientTo: "#4f46e5"
       },
-      {
-        id: "resort",
-        name: "高原と温泉のResort",
+      highland: {
+        id: "highland",
+        name: "高原と温泉",
         dotColor: "#059669",
-        vars: {
-          "--theme-bg": "#f0fdf9",
-          "--theme-surface": "#ffffff",
-          "--theme-border": "#a7f3d0",
-          "--theme-text": "#1e293b",
-          "--theme-muted": "#475569",
-          "--theme-primary": "#059669",
-          "--theme-primary-hover": "#047857",
-          "--theme-soft": "#d1fae5",
-          "--theme-soft-text": "#065f46",
-          "--theme-gradient-from": "#059669",
-          "--theme-gradient-via": "#0d9488",
-          "--theme-gradient-to": "#0e7490"
-        }
+        bgGradient: "linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f8fafc 100%)",
+        border: "#a7f3d0",
+        primary: "#059669",
+        primaryHover: "#047857",
+        soft: "#d1fae5",
+        softText: "#065f46",
+        gradientFrom: "#059669",
+        gradientVia: "#0d9488",
+        gradientTo: "#0284c7"
       },
-      {
+      sunset: {
         id: "sunset",
         name: "夕焼けローカル線",
         dotColor: "#ea580c",
-        vars: {
-          "--theme-bg": "#fff8f1",
-          "--theme-surface": "#ffffff",
-          "--theme-border": "#fed7aa",
-          "--theme-text": "#1e293b",
-          "--theme-muted": "#475569",
-          "--theme-primary": "#ea580c",
-          "--theme-primary-hover": "#c2410c",
-          "--theme-soft": "#ffedd5",
-          "--theme-soft-text": "#9a3412",
-          "--theme-gradient-from": "#f59e0b",
-          "--theme-gradient-via": "#ea580c",
-          "--theme-gradient-to": "#e11d48"
-        }
+        bgGradient: "linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fffbeb 100%)",
+        border: "#fed7aa",
+        primary: "#ea580c",
+        primaryHover: "#c2410c",
+        soft: "#ffedd5",
+        softText: "#9a3412",
+        gradientFrom: "#ea580c",
+        gradientVia: "#e11d48",
+        gradientTo: "#d97706"
       },
-      {
+      night: {
         id: "night",
         name: "夜汽車と街歩き",
         dotColor: "#4f46e5",
-        vars: {
-          "--theme-bg": "#f5f3ff",
-          "--theme-surface": "#ffffff",
-          "--theme-border": "#ddd6fe",
-          "--theme-text": "#1e293b",
-          "--theme-muted": "#475569",
-          "--theme-primary": "#4f46e5",
-          "--theme-primary-hover": "#4338ca",
-          "--theme-soft": "#ede9fe",
-          "--theme-soft-text": "#3730a3",
-          "--theme-gradient-from": "#4f46e5",
-          "--theme-gradient-via": "#7c3aed",
-          "--theme-gradient-to": "#6d28d9"
-        }
+        bgGradient: "linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f1f5f9 100%)",
+        border: "#c7d2fe",
+        primary: "#4f46e5",
+        primaryHover: "#3730a3",
+        soft: "#e0e7ff",
+        softText: "#3730a3",
+        gradientFrom: "#312e81",
+        gradientVia: "#4f46e5",
+        gradientTo: "#6d28d9"
       }
-    ];
+    };
 
-    let currentThemeId = colorThemes[0].id;
+    let currentThemeId = "ocean";
 
-    // CSSカスタムプロパティとテーマラベルを更新する
-    function applyColorTheme(themeId, notify = false) {
-      try {
-        const theme = colorThemes.find((t) => t.id === themeId) || colorThemes[0];
-        currentThemeId = theme.id;
-        const root = document.documentElement;
-        Object.entries(theme.vars).forEach(([prop, val]) => {
-          root.style.setProperty(prop, val);
-        });
+    function applyColorTheme(themeId) {
+      const theme = colorThemes[themeId] || colorThemes.ocean;
+      currentThemeId = theme.id;
 
-        const label = document.getElementById("active-theme-label");
-        if (label) {
-          label.textContent = `テーマ：${theme.name}`;
-        }
+      const root = document.documentElement;
+      root.style.setProperty("--theme-bg-gradient", theme.bgGradient);
+      root.style.setProperty("--theme-border", theme.border);
+      root.style.setProperty("--theme-primary", theme.primary);
+      root.style.setProperty("--theme-primary-hover", theme.primaryHover);
+      root.style.setProperty("--theme-soft", theme.soft);
+      root.style.setProperty("--theme-soft-text", theme.softText);
+      root.style.setProperty("--theme-gradient-from", theme.gradientFrom);
+      root.style.setProperty("--theme-gradient-via", theme.gradientVia);
+      root.style.setProperty("--theme-gradient-to", theme.gradientTo);
 
-        renderThemeSwitcher();
-        if (notify) {
-          showToast(`配色テーマを「${theme.name}」に変更しました`);
-        }
-      } catch (err) {
-        console.error("テーマ適用エラー:", err);
+      const labelEl = document.getElementById("active-theme-label");
+      if (labelEl) {
+        labelEl.textContent = `テーマ：${theme.name}`;
       }
+
+      renderThemeSwitcher();
     }
 
-    // 初期表示時に4テーマから自動選出する
-    function initAutoColorTheme() {
-      const randomIndex = Math.floor(Math.random() * colorThemes.length);
-      applyColorTheme(colorThemes[randomIndex].id, false);
-    }
-
-    // 配色変更バーのボタンを描画（スマホでは色ドットのみ、sm以上では色ドット＋色名を表示）
     function renderThemeSwitcher() {
       const bar = document.getElementById("theme-switcher-bar");
       if (!bar) return;
-      bar.innerHTML = colorThemes
+
+      bar.innerHTML = Object.values(colorThemes)
         .map((theme) => {
           const isActive = theme.id === currentThemeId;
           return `
             <button
               type="button"
-              onclick="applyColorTheme('${theme.id}', true)"
-              title="${escapeHtml(theme.name)}"
-              aria-label="${escapeHtml(theme.name)}"
+              onclick="applyColorTheme('${theme.id}')"
               aria-pressed="${isActive}"
-              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
+              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs border transition-all whitespace-nowrap cursor-pointer ${
                 isActive
-                  ? "bg-slate-900 text-white border-slate-900 shadow-2xs"
-                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                  ? "bg-slate-900 text-white border-slate-900 font-bold shadow-2xs"
+                  : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50 font-medium"
               }"
             >
-              <span class="w-3 h-3 sm:w-2.5 sm:h-2.5 rounded-full shrink-0 border border-black/15" style="background-color: ${theme.dotColor};"></span>
-              <span class="hidden sm:inline whitespace-nowrap">${escapeHtml(theme.name)}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60" style="background-color: ${theme.dotColor};"></span>
+              <span>${escapeHtml(theme.name)}</span>
             </button>
           `;
         })
@@ -476,53 +428,215 @@
     }
 
     // ==========================================
-    // 都道府県別の固有カラーバッジ定義
+    // 2. フィルター選択肢・現在の状態（Q1〜Q3の3問構成）
     // ==========================================
-    const prefectureColorMap = {
-      "東京都": "bg-blue-100 text-blue-800 border-blue-200",
-      "神奈川県": "bg-cyan-100 text-cyan-800 border-cyan-200",
-      "千葉県": "bg-amber-100 text-amber-800 border-amber-200",
-      "埼玉県": "bg-emerald-100 text-emerald-800 border-emerald-200",
-      "群馬県": "bg-purple-100 text-purple-800 border-purple-200",
-      "栃木県": "bg-orange-100 text-orange-800 border-orange-200",
-      "茨城県": "bg-indigo-100 text-indigo-800 border-indigo-200",
-      "山梨県": "bg-rose-100 text-rose-800 border-rose-200"
+    const filterOptions = {
+      area: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県", "山梨県"],
+      duration: [
+        { value: "any", label: "指定なし" },
+        { value: "1", label: "1日だけ" },
+        { value: "2", label: "連続2日間" },
+        { value: "3", label: "3日間以上" }
+      ],
+      style: [
+        "寺社仏閣",
+        "グルメ",
+        "温泉",
+        "景色",
+        "お土産・直売",
+        "酒蔵・ワイナリー",
+        "鉄道・乗り物体験",
+        "レトロ街歩き・歴史散策",
+        "自然・ハイキング",
+        "花・季節の絶景",
+        "博物館・美術館めぐり"
+      ]
     };
 
-    function getPrefectureBadgeClass(pref) {
-      return prefectureColorMap[pref] || "bg-slate-100 text-slate-700 border-slate-200";
+    const currentFilters = {
+      area: [],
+      startDate: getTodayDateString(),
+      duration: "any",
+      style: []
+    };
+
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
     // ==========================================
-    // サンキュー♥ちばフリーパス 年度・期間自動計算
-    // （毎年 9/1〜10/31 と 1/4〜2/28 ※うるう年は2/29。2/28経過後に年を1つ進める）
+    // 3. 祝日・季節パス・日程判定ロジック
     // ==========================================
-    function getSanqChibaSchedule(refDate = new Date()) {
-      const year = refDate.getFullYear();
-      const month = refDate.getMonth() + 1;
-
-      const baseYear = month >= 3 ? year + 1 : year;
-      const autumnYear = baseYear - 1;
-      const springYear = baseYear;
-
-      const isLeapSpring = (springYear % 4 === 0 && springYear % 100 !== 0) || (springYear % 400 === 0);
-      const springEndDay = isLeapSpring ? 29 : 28;
-      const springEndMMDD = isLeapSpring ? "02-29" : "02-28";
-
+    function getSanqChibaSchedule(baseDateStr) {
+      const refYear = baseDateStr ? Number(baseDateStr.split("-")[0]) : new Date().getFullYear();
+      const years = [refYear - 1, refYear, refYear + 1];
+      const periods = [];
+      years.forEach((y) => {
+        periods.push({ start: `${y}-01-04`, end: `${y}-02-28` });
+        periods.push({ start: `${y}-09-01`, end: `${y}-11-30` });
+      });
       return {
-        badgeText: `${autumnYear}年秋：9/1〜10/31・${springYear}年早春：1/4〜2/${springEndDay}`,
-        periods: [
-          { start: `${autumnYear}-09-01`, end: `${autumnYear}-10-31`, label: `${autumnYear}年秋` },
-          { start: `${springYear}-01-04`, end: `${springYear}-${springEndMMDD}`, label: `${springYear}年早春` }
-        ]
+        periods,
+        badgeText: "期間限定（1〜2月・9〜11月頃）"
       };
     }
 
     const sanqChibaSchedule = getSanqChibaSchedule();
 
+    function isJapaneseHoliday(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth() + 1;
+      const d = dateObj.getDate();
+      const dow = dateObj.getDay();
+
+      // 固定祝日
+      if (m === 1 && d === 1) return true; // 元日
+      if (m === 2 && d === 11) return true; // 建国記念の日
+      if (m === 2 && d === 23) return true; // 天皇誕生日
+      if (m === 4 && d === 29) return true; // 昭和の日
+      if (m === 5 && (d === 3 || d === 4 || d === 5)) return true; // 憲法記念日・みどりの日・こどもの日
+      if (m === 8 && d === 11) return true; // 山の日
+      if (m === 11 && (d === 3 || d === 23)) return true; // 文化の日・勤労感謝の日
+
+      // ハッピーマンデー（第2・第3月曜日）
+      const nthMonday = Math.floor((d - 1) / 7) + 1;
+      if (dow === 1) {
+        if (m === 1 && nthMonday === 2) return true; // 成人の日
+        if (m === 7 && nthMonday === 3) return true; // 海の日
+        if (m === 9 && nthMonday === 3) return true; // 敬老の日
+        if (m === 10 && nthMonday === 2) return true; // スポーツの日
+      }
+
+      // 春分の日・秋分の日（簡易計算）
+      const vernalEquinox = Math.floor(20.8431 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+      const autumnalEquinox = Math.floor(23.2488 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+      if (m === 3 && d === vernalEquinox) return true;
+      if (m === 9 && d === autumnalEquinox) return true;
+
+      return false;
+    }
+
+    function getTripDates(startDateStr, durationChoice) {
+      if (!startDateStr) return [];
+      const [y, m, d] = startDateStr.split("-").map(Number);
+      if (!y || !m || !d) return [];
+
+      const daysCount = durationChoice === "2" ? 2 : durationChoice === "3" ? 3 : 1;
+      const list = [];
+      for (let i = 0; i < daysCount; i++) {
+        list.push(new Date(y, m - 1, d + i));
+      }
+      return list;
+    }
+
+    function analyzeSchedule(startDateStr, durationChoice) {
+      const dates = getTripDates(startDateStr, durationChoice);
+      if (dates.length === 0) {
+        return { valid: false, dates: [], hasWeekday: false, hasWeekendOrHoliday: false };
+      }
+      let hasWeekday = false;
+      let hasWeekendOrHoliday = false;
+      dates.forEach((dt) => {
+        const dow = dt.getDay();
+        const isWeekend = dow === 0 || dow === 6 || isJapaneseHoliday(dt);
+        if (isWeekend) hasWeekendOrHoliday = true;
+        else hasWeekday = true;
+      });
+      return { valid: true, dates, hasWeekday, hasWeekendOrHoliday };
+    }
+
+    function formatDateYMD(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function isWithinTicketPeriod(ticket, startDateStr, durationChoice) {
+      const dates = getTripDates(startDateStr, durationChoice);
+      if (dates.length === 0) return true;
+
+      const periods = ticket.dynamicSeasonSchedule
+        ? getSanqChibaSchedule(startDateStr).periods
+        : ticket.availablePeriods;
+
+      if (!periods || periods.length === 0) return true;
+
+      return dates.every((dt) => {
+        const ymd = formatDateYMD(dt);
+        return periods.some((p) => ymd >= p.start && ymd <= p.end);
+      });
+    }
+
+    function isHolidayOdekakePassValid(startDateStr, durationChoice) {
+      const dates = getTripDates(startDateStr, durationChoice);
+      if (dates.length === 0) return true;
+      return dates.every((dt) => {
+        const dow = dt.getDay();
+        if (dow === 0 || dow === 6 || isJapaneseHoliday(dt)) return true;
+        const m = dt.getMonth() + 1;
+        const d = dt.getDate();
+        if (m === 4 && d >= 29) return true;
+        if (m === 5 && d <= 5) return true;
+        if (m === 7 && d >= 20) return true;
+        if (m === 8) return true;
+        if (m === 12 && d >= 29) return true;
+        if (m === 1 && d <= 3) return true;
+        return false;
+      });
+    }
+
+    function isJrCentralHolidayPassValid(startDateStr, durationChoice) {
+      const dates = getTripDates(startDateStr, durationChoice);
+      if (dates.length === 0) return true;
+      return dates.every((dt) => {
+        const dow = dt.getDay();
+        if (dow === 0 || dow === 6 || isJapaneseHoliday(dt)) return true;
+        const m = dt.getMonth() + 1;
+        const d = dt.getDate();
+        if (m === 12 && d >= 30) return true;
+        if (m === 1 && d <= 3) return true;
+        return false;
+      });
+    }
+
+    // Q2日数適合判定（「1.5」は1日だけ・連続2日間の両方で適合）
+    function matchesRequestedDuration(ticket, durationChoice) {
+      if (durationChoice === "any") return true;
+      const dur = ticket.durationSortValue;
+      if (durationChoice === "1") {
+        return dur === 1 || dur === 1.5;
+      }
+      if (durationChoice === "2") {
+        return dur === 2 || dur === 1.5;
+      }
+      if (durationChoice === "3") {
+        return dur >= 3;
+      }
+      return true;
+    }
+
+    function getDurationMismatchReason(ticket, durationChoice) {
+      if (matchesRequestedDuration(ticket, durationChoice)) return null;
+      if (durationChoice === "1") {
+        return `この切符は「${ticket.validDurationLabel}」のため、「1日だけ」の利用希望とは日数が異なります。`;
+      }
+      if (durationChoice === "2") {
+        return `この切符は「${ticket.validDurationLabel}」のため、「連続2日間」の利用希望とは日数が異なります。`;
+      }
+      if (durationChoice === "3") {
+        return `この切符は「${ticket.validDurationLabel}」のため、「3日間以上」の利用希望とは日数が異なります。`;
+      }
+      return null;
+    }
+
     // ==========================================
-    // マスターデータ（関東1都6県＋山梨県のフリー切符24件）
-    // 新11テーマを割り当て
+    // 4. マスターデータ（関東1都6県＋山梨県のフリー切符24件）
+    // durationSortValue: 1（1日・24時間）/ 1.5（1〜2日）/ 2（2日）/ 3（3日）/ 4（4日）
     // ==========================================
     const ticketsData = [
       {
@@ -532,8 +646,8 @@
         prefectures: ["東京都"],
         dayCondition: "daily",
         validDurationLabel: "24時間有効",
-        fitDurations: [1, 2],
-        style: ["寺社仏閣", "グルメ", "お土産・直売", "レトロ街歩き・歴史散策", "花・季節の絶景", "博物館・美術館めぐり"],
+        durationSortValue: 1,
+        style: ["寺社仏閣", "グルメ", "お土産・直売", "レトロ街歩き・歴史散策", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 700円 小児 350円",
         catchcopy: "4回乗れば元が取れる都内観光の最強パス",
@@ -548,7 +662,7 @@
         prefectures: ["東京都"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
+        durationSortValue: 1,
         style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "レトロ街歩き・歴史散策", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 1,720円 小児 860円",
@@ -564,8 +678,8 @@
         prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県", "山梨県"],
         dayCondition: "weekend_only",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["寺社仏閣", "グルメ", "景色", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
+        durationSortValue: 1,
+        style: ["寺社仏閣", "グルメ", "景色", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景"],
         level: "慣れてきた人向け",
         price: "大人 2,850円 小児 1,420円",
         catchcopy: "手持ちのSuicaがそのまま関東広域パスに変身",
@@ -580,8 +694,8 @@
         prefectures: ["神奈川県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景"],
+        durationSortValue: 1,
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "花・季節の絶景"],
         level: "超初心者向け",
         price: "発駅により変動\n例：新宿発 大人1,640円 小児430円\n  町田発 大人1,180円 小児430円",
         fareVariants: [{ id: "standard", name: "通常のフリーパス", summary: "小田急線の往復と江ノ電・小田急線フリー区間を利用", area: "小田急線（発駅〜藤沢駅の往復）＋小田急線（藤沢〜片瀬江ノ島）＋江ノ電全線", benefits: ["江ノ電全線が乗り降り自由", "小田急線の藤沢〜片瀬江ノ島間が乗り降り自由", "沿線施設などの優待あり"] }],
@@ -602,8 +716,8 @@
         prefectures: ["神奈川県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["グルメ", "景色", "お土産・直売", "鉄道・乗り物体験"],
+        durationSortValue: 1,
+        style: ["グルメ", "景色", "お土産・直売"],
         level: "超初心者向け",
         price: "発駅・利用日・券種で変動\n（デジタル大人3,650円〜5,150円）",
         fareVariants: [
@@ -633,7 +747,7 @@
         prefectures: ["神奈川県"],
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
-        fitDurations: [2, 3],
+        durationSortValue: 2,
         style: ["寺社仏閣", "温泉", "景色", "鉄道・乗り物体験", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "発駅・有効期間で変動\n例：新宿発2日間 大人7,100円 小児1,600円",
@@ -663,7 +777,7 @@
         prefectures: ["埼玉県"],
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
-        fitDurations: [1, 2],
+        durationSortValue: 2,
         style: ["寺社仏閣", "グルメ", "温泉", "お土産・直売", "酒蔵・ワイナリー", "自然・ハイキング", "花・季節の絶景"],
         level: "超初心者向け",
         price: "発駅で変動\n例：池袋発 大人2,540円 小児1,190円",
@@ -693,10 +807,10 @@
         prefectures: ["千葉県"],
         dayCondition: "seasonal",
         validDurationLabel: "2日間有効・期間限定",
+        durationSortValue: 2,
         dynamicSeasonSchedule: true,
         availablePeriods: sanqChibaSchedule.periods,
         seasonBadgeText: sanqChibaSchedule.badgeText,
-        fitDurations: [2],
         style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 4,170円 小児 2,080円",
@@ -712,7 +826,7 @@
         prefectures: ["群馬県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
+        durationSortValue: 1,
         style: ["グルメ", "温泉", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,500円 小児 1,250円",
@@ -728,7 +842,7 @@
         prefectures: ["栃木県"],
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
-        fitDurations: [1, 2],
+        durationSortValue: 2,
         style: ["寺社仏閣", "グルメ", "お土産・直売", "レトロ街歩き・歴史散策"],
         level: "超初心者向け",
         price: "浅草発 大人 3,000円 小児 1,500円",
@@ -744,7 +858,7 @@
         prefectures: ["栃木県"],
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
-        fitDurations: [2],
+        durationSortValue: 2,
         style: ["温泉", "鉄道・乗り物体験", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "浅草発 大人 3,000円 小児 1,500円",
@@ -760,8 +874,8 @@
         prefectures: ["茨城県"],
         dayCondition: "weekend_only",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
+        durationSortValue: 1,
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,430円 小児 650円",
         catchcopy: "茨城県内のJR線＋ローカル私鉄4社が1日乗り放題",
@@ -776,7 +890,7 @@
         prefectures: ["東京都", "埼玉県", "千葉県", "茨城県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
+        durationSortValue: 1,
         style: ["寺社仏閣", "グルメ", "自然・ハイキング", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 2,560円 小児 690円",
@@ -792,8 +906,8 @@
         prefectures: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県", "山梨県"],
         dayCondition: "weekend_or_designated",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
+        durationSortValue: 1,
+        style: ["寺社仏閣", "グルメ", "景色", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "博物館・美術館めぐり"],
         level: "慣れてきた人向け",
         price: "大人 2,950円 小児 1,470円",
         catchcopy: "JRの広いフリーエリアに、りんかい線・東京モノレールもプラス",
@@ -808,7 +922,7 @@
         prefectures: ["神奈川県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
+        durationSortValue: 1,
         style: ["グルメ", "景色", "お土産・直売", "レトロ街歩き・歴史散策", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 560円 小児 280円",
@@ -824,8 +938,8 @@
         prefectures: ["東京都", "神奈川県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["グルメ", "お土産・直売", "レトロ街歩き・歴史散策", "博物館・美術館めぐり"],
+        durationSortValue: 1,
+        style: ["グルメ", "景色", "レトロ街歩き・歴史散策", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "大人 780円 小児 390円\n（Q SKIP限定 大人740円）",
         catchcopy: "渋谷・自由が丘・二子玉川・横浜方面を東急線で周遊",
@@ -840,8 +954,8 @@
         prefectures: ["神奈川県"],
         dayCondition: "daily",
         validDurationLabel: "2日間有効（A・Bキップ）",
-        fitDurations: [1, 2],
-        style: ["寺社仏閣", "温泉", "景色", "鉄道・乗り物体験", "自然・ハイキング"],
+        durationSortValue: 2,
+        style: ["寺社仏閣", "温泉", "鉄道・乗り物体験", "自然・ハイキング"],
         level: "慣れてきた人向け",
         price: "発駅・券種で変動\n（大人 790〜2,520円 小児 400〜920円）",
         fareVariants: [
@@ -880,8 +994,8 @@
         prefectures: ["栃木県"],
         dayCondition: "daily",
         validDurationLabel: "4日間有効",
-        fitDurations: [1, 2, 3],
-        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景"],
+        durationSortValue: 4,
+        style: ["寺社仏閣", "温泉", "景色", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景"],
         level: "慣れてきた人向け",
         price: "浅草発 大人 4,500円 小児 2,250円",
         catchcopy: "日光東照宮だけでなく中禅寺湖・華厳の滝まで足を延ばす旅に",
@@ -896,8 +1010,8 @@
         prefectures: ["山梨県"],
         dayCondition: "daily",
         validDurationLabel: "2日間有効",
-        fitDurations: [2],
-        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "花・季節の絶景", "博物館・美術館めぐり"],
+        durationSortValue: 2,
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "鉄道・乗り物体験", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "券種で変動\nバスのみ：大人 3,300円 小児 1,660円\n富士急電車セット：大人 4,700円 小児 2,360円",
         fareVariants: [
@@ -932,8 +1046,8 @@
         prefectures: ["山梨県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["グルメ", "景色", "お土産・直売", "鉄道・乗り物体験", "花・季節の絶景", "博物館・美術館めぐり"],
+        durationSortValue: 1,
+        style: ["グルメ", "景色", "お土産・直売", "鉄道・乗り物体験", "花・季節の絶景"],
         level: "超初心者向け",
         price: "大人 3,000円 小児 2,000円",
         catchcopy: "電車＆周遊バス乗り放題＋沿線グルメ・お土産引換券つき1日パス",
@@ -948,7 +1062,7 @@
         prefectures: ["山梨県"],
         dayCondition: "daily",
         validDurationLabel: "1日間／2日間有効",
-        fitDurations: [1, 2],
+        durationSortValue: 1.5,
         style: ["温泉", "景色", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
         level: "超初心者向け",
         price: "期間・プランで変動\n1日券：大人 1,500円 小児 750円\n2日券：大人 2,000円 小児 1,000円",
@@ -991,8 +1105,8 @@
         prefectures: ["山梨県"],
         dayCondition: "daily",
         validDurationLabel: "1日間／2日間有効",
-        fitDurations: [1, 2],
-        style: ["景色", "お土産・直売", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景"],
+        durationSortValue: 1.5,
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "鉄道・乗り物体験", "花・季節の絶景"],
         level: "超初心者向け",
         price: "期間・プランで変動\n1日券：大人 1,800円 小児 900円\n2日券：大人 2,200円 小児 1,100円",
         fareVariants: [
@@ -1034,8 +1148,8 @@
         prefectures: ["山梨県"],
         dayCondition: "daily",
         validDurationLabel: "1日間有効",
-        fitDurations: [1],
-        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "酒蔵・ワイナリー", "レトロ街歩き・歴史散策", "花・季節の絶景"],
+        durationSortValue: 1,
+        style: ["寺社仏閣", "グルメ", "景色", "お土産・直売", "レトロ街歩き・歴史散策", "花・季節の絶景"],
         level: "超初心者向け",
         price: "発駅により変動\n（大人 510円〜1,850円 小児 360円〜1,020円）",
         fareVariants: [
@@ -1067,9 +1181,9 @@
         prefectures: ["山梨県", "神奈川県"],
         dayCondition: "jr_central_holiday",
         validDurationLabel: "1日間有効",
+        durationSortValue: 1,
         seasonBadgeText: "土休日・年末年始（12/30〜1/3）",
-        fitDurations: [1],
-        style: ["寺社仏閣", "グルメ", "温泉", "景色", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "博物館・美術館めぐり"],
+        style: ["寺社仏閣", "温泉", "景色", "鉄道・乗り物体験", "自然・ハイキング"],
         level: "慣れてきた人向け",
         price: "大人 2,720円 小児 1,360円",
         catchcopy: "JR身延線で甲府・下部温泉・身延山エリアを1日乗り放題",
@@ -1080,561 +1194,216 @@
     ];
 
     // ==========================================
-    // 診断フィルター状態管理（Q3を11テーマ＆複数選択配列に変更）
+    // 5. 観光スポットデータ（関東1都6県＋山梨県 × 11テーマ）
     // ==========================================
-    const filterOptions = {
-      area: ["東京都", "神奈川県", "千葉県", "埼玉県", "群馬県", "栃木県", "茨城県", "山梨県"],
-      style: [
-        "寺社仏閣",
-        "グルメ",
-        "温泉",
-        "景色",
-        "お土産・直売",
-        "酒蔵・ワイナリー",
-        "鉄道・乗り物体験",
-        "レトロ街歩き・歴史散策",
-        "自然・ハイキング",
-        "花・季節の絶景",
-        "博物館・美術館めぐり"
-      ],
-      level: ["すべて", "超初心者向け", "慣れてきた人向け"]
-    };
-
-    let currentFilters = {
-      area: [],
-      startDate: "",
-      duration: 1,
-      style: [],
-      level: "すべて"
-    };
-
-    // ==========================================
-    // 日本の祝日判定ロジック
-    // ==========================================
-    function isFixedOrCalculatedHoliday(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = dateObj.getMonth() + 1;
-      const d = dateObj.getDate();
-
-      const nthWeekday = (year, month, weekday, n) => {
-        const firstDay = new Date(year, month - 1, 1).getDay();
-        const diff = (weekday - firstDay + 7) % 7;
-        return 1 + diff + (n - 1) * 7;
-      };
-
-      const vernalEquinox = Math.floor(20.8431 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
-      const autumnalEquinox = Math.floor(23.2488 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
-
-      const fixedHolidays = {
-        "1-1": "元日",
-        "2-11": "建国記念の日",
-        "2-23": "天皇誕生日",
-        "4-29": "昭和の日",
-        "5-3": "憲法記念日",
-        "5-4": "みどりの日",
-        "5-5": "こどもの日",
-        "8-11": "山の日",
-        "11-3": "文化の日",
-        "11-23": "勤労感謝の日"
-      };
-
-      const key = `${m}-${d}`;
-      if (fixedHolidays[key]) return fixedHolidays[key];
-      if (m === 3 && d === vernalEquinox) return "春分の日";
-      if (m === 9 && d === autumnalEquinox) return "秋分の日";
-
-      if (m === 1 && d === nthWeekday(y, 1, 1, 2)) return "成人の日";
-      if (m === 7 && d === nthWeekday(y, 7, 1, 3)) return "海の日";
-      if (m === 9 && d === nthWeekday(y, 9, 1, 3)) return "敬老の日";
-      if (m === 10 && d === nthWeekday(y, 10, 1, 2)) return "スポーツの日";
-
-      return null;
-    }
-
-    function getJapaneseHolidayName(dateObj) {
-      const direct = isFixedOrCalculatedHoliday(dateObj);
-      if (direct) return direct;
-
-      const y = dateObj.getFullYear();
-      const m = dateObj.getMonth() + 1;
-      const d = dateObj.getDate();
-      const w = dateObj.getDay();
-
-      if (w === 1) {
-        const yesterday = new Date(y, m - 1, d - 1);
-        if (isFixedOrCalculatedHoliday(yesterday)) return "振替休日";
-      }
-      if (m === 5 && d === 6 && (w === 2 || w === 3)) {
-        return "振替休日";
-      }
-
-      return null;
-    }
-
-    function getTodayISO(refDate = new Date()) {
-      const yyyy = refDate.getFullYear();
-      const mm = String(refDate.getMonth() + 1).padStart(2, "0");
-      const dd = String(refDate.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function analyzeSchedule(startDateStr, durationDays) {
-      if (!startDateStr) {
-        return {
-          valid: false,
-          hasWeekday: false,
-          hasWeekendOrHoliday: false,
-          rangeLabel: "日程未指定",
-          typeLabel: "すべての曜日条件を表示",
-          badgeClass: "bg-slate-100 text-slate-700",
-          holidayNotes: []
-        };
-      }
-
-      const [y, m, d] = startDateStr.split("-").map(Number);
-      const weekdaysJP = ["日", "月", "火", "水", "木", "金", "土"];
-      let hasWeekday = false;
-      let hasWeekendOrHoliday = false;
-      const dateLabels = [];
-      const holidayNotes = [];
-
-      for (let i = 0; i < durationDays; i++) {
-        const cur = new Date(y, m - 1, d + i);
-        const dow = cur.getDay();
-        const holidayName = getJapaneseHolidayName(cur);
-        const isWeekendOrHol = dow === 0 || dow === 6 || Boolean(holidayName);
-
-        if (isWeekendOrHol) {
-          hasWeekendOrHoliday = true;
-          if (holidayName) holidayNotes.push(`${cur.getMonth() + 1}/${cur.getDate()}(${holidayName})`);
-        } else {
-          hasWeekday = true;
-        }
-
-        if (i === 0 || i === durationDays - 1) {
-          const tag = holidayName ? `${weekdaysJP[dow]}・祝` : weekdaysJP[dow];
-          dateLabels.push(`${cur.getMonth() + 1}月${cur.getDate()}日(${tag})`);
-        }
-      }
-
-      const rangeLabel =
-        durationDays === 1 ? dateLabels[0] : `${dateLabels[0]} 〜 ${dateLabels[1]}（${durationDays}日間）`;
-
-      let typeLabel = "";
-      let badgeClass = "";
-
-      if (hasWeekendOrHoliday && !hasWeekday) {
-        typeLabel = "土日祝のみの日程";
-        badgeClass = "bg-rose-50 text-rose-700 border border-rose-200";
-      } else if (hasWeekday && !hasWeekendOrHoliday) {
-        typeLabel = "平日のみの日程";
-        badgeClass = "bg-sky-50 text-sky-700 border border-sky-200";
-      } else {
-        typeLabel = "平日＋土日祝を含む日程";
-        badgeClass = "bg-amber-50 text-amber-800 border border-amber-200";
-      }
-
-      return {
-        valid: true,
-        hasWeekday,
-        hasWeekendOrHoliday,
-        rangeLabel,
-        typeLabel,
-        badgeClass,
-        holidayNotes
-      };
-    }
-
-    // ==========================================
-    // 行きたい場所のピックアップ（全8都県・新11テーマ分類済みデータ）
-    // - 寺社仏閣：年間参拝者250万人以上クラス中心
-    // - グルメ：★4.5以上クラスの名物・食べ歩きエリア単位
-    // - 温泉：〇〇温泉・温泉郷
-    // - 景色：鉄道沿線駅から半径1km圏内の絶景
-    // - お土産・直売：駅から半径500m以内の市場・直売・銘菓街
-    // - 酒蔵・ワイナリー：駅1.5km以内のワイナリー＆駅近の有名酒蔵
-    // - 鉄道・乗り物体験 / レトロ街歩き・歴史散策 / 自然・ハイキング / 花・季節の絶景 / 博物館・美術館めぐり
-    // ==========================================
-    let activePlannerTicketId = null;
-    const selectedPlacesByTicket = {};
-
-    const destinationCatalog = {
+    const spotsByPrefecture = {
       "東京都": [
-        { id: "asakusa", name: "浅草寺・仲見世・伝法院通り", area: "浅草（浅草駅すぐ）", themes: ["寺社仏閣", "レトロ街歩き・歴史散策"] },
-        { id: "meiji_jingu", name: "明治神宮", area: "原宿（原宿駅・明治神宮前駅すぐ）", themes: ["寺社仏閣", "自然・ハイキング"] },
-        { id: "kanda_myojin", name: "神田明神", area: "御茶ノ水・秋葉原（駅徒歩5分）", themes: ["寺社仏閣"] },
-        { id: "jindaiji", name: "深大寺・門前そば街", area: "調布（調布駅・三鷹駅からバス）", themes: ["寺社仏閣", "グルメ"] },
-        { id: "ginza_tsukiji_gourmet", name: "銀座・築地グルメ食べ歩きエリア", area: "銀座・築地（駅徒歩圏）", themes: ["グルメ"] },
-        { id: "ameyoko", name: "上野アメ横食べ歩きエリア", area: "上野・御徒町（駅すぐ）", themes: ["グルメ", "お土産・直売"] },
-        { id: "tsukishima", name: "月島もんじゃストリート", area: "月島（月島駅すぐ）", themes: ["グルメ"] },
-        { id: "okutama_onsen", name: "奥多摩温泉（もえぎの湯周辺）", area: "奥多摩（奥多摩駅徒歩圏）", themes: ["温泉"] },
-        { id: "skytree", name: "東京スカイツリー・東京ソラマチ", area: "押上（押上駅・とうきょうスカイツリー駅直結）", themes: ["景色", "お土産・直売"] },
-        { id: "odaiba_seaside", name: "お台場海浜公園・レインボーブリッジ展望", area: "お台場（お台場海浜公園駅徒歩3分）", themes: ["景色"] },
-        { id: "tsukiji_market", name: "築地場外市場（魚介・珍味直売）", area: "築地（築地駅・築地市場駅徒歩500m以内）", themes: ["お土産・直売"] },
-        { id: "kameido_funabashiya", name: "亀戸・船橋屋本店周辺銘菓街", area: "亀戸（亀戸駅徒歩500m以内）", themes: ["お土産・直売"] },
-        { id: "sawanoi", name: "澤乃井（小澤酒造・きき酒処＆清流ガーデン）", area: "青梅・沢井（沢井駅徒歩5分）", themes: ["酒蔵・ワイナリー"] },
-        { id: "ishikawa_brewery", name: "石川酒造（多満自慢・直売＆併設レストラン）", area: "福生（拝島駅・熊川駅圏内）", themes: ["酒蔵・ワイナリー"] },
-        { id: "yanesen", name: "谷中銀座・根津（谷根千レトロ散策）", area: "日暮里・千駄木（駅徒歩5分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "nihonbashi", name: "日本橋・老舗街レトロ建築散策", area: "日本橋（日本橋駅・三越前駅すぐ）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "takaosan", name: "高尾山ハイキング", area: "高尾（高尾山口駅徒歩すぐ）", themes: ["自然・ハイキング", "景色"] },
-        { id: "mitakesan", name: "御岳山・御岳渓谷トレッキング", area: "青梅（御嶽駅・ケーブルカー）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
-        { id: "ueno_park", name: "上野恩賜公園（桜並木・不忍池）", area: "上野（上野駅徒歩2分）", themes: ["花・季節の絶景"] },
-        { id: "shinjuku_gyoen", name: "新宿御苑（桜・紅葉の名所）", area: "新宿（新宿御苑前駅徒歩5分）", themes: ["花・季節の絶景"] },
-        { id: "showa_kinen", name: "国営昭和記念公園（チューリップ・コスモス・銀杏）", area: "立川（西立川駅徒歩2分）", themes: ["花・季節の絶景"] },
-        { id: "ueno_museums", name: "上野の博物館・美術館・上野動物園", area: "上野（上野駅徒歩5分）", themes: ["博物館・美術館めぐり"] },
-        { id: "ghibli_museum", name: "三鷹の森ジブリ美術館", area: "三鷹（三鷹駅・吉祥寺駅徒歩圏）", themes: ["博物館・美術館めぐり"] },
-        { id: "miraikan", name: "日本科学未来館", area: "お台場（テレコムセンター駅徒歩4分）", themes: ["博物館・美術館めぐり"] }
+        { name: "浅草寺・仲見世通り", theme: "寺社仏閣", access: "浅草駅徒歩3分", note: "雷門から続く下町散策の定番スポット" },
+        { name: "築地場外市場", theme: "グルメ", access: "築地駅・築地市場駅すぐ", note: "海鮮丼や食べ歩きグルメが充実" },
+        { name: "高尾山（ケーブルカー・山頂）", theme: "自然・ハイキング", access: "高尾山口駅すぐ", note: "初心者でも登りやすい整備された登山道" },
+        { name: "上野恩賜公園・東京国立博物館", theme: "博物館・美術館めぐり", access: "上野駅徒歩5分", note: "美術館・博物館が集まる文化エリア" },
+        { name: "谷中銀座・根津神社", theme: "レトロ街歩き・歴史散策", access: "日暮里駅・根津駅徒歩5分", note: "昭和の商店街とつつじの名所" },
+        { name: "お台場海浜公園・レインボーブリッジ", theme: "景色", access: "お台場海浜公園駅徒歩3分", note: "東京湾の夜景と海風を楽しめるエリア" },
+        { name: "日本橋老舗街・アンテナショップ巡り", theme: "お土産・直売", access: "日本橋駅・三越前駅すぐ", note: "各地の特産品や伝統和菓子が揃う" },
+        { name: "澤乃井園（小澤酒造）", theme: "酒蔵・ワイナリー", access: "沢井駅徒歩5分", note: "多摩川渓谷を眺めながら利き酒体験" },
+        { name: "都電荒川線（東京さくらトラム）沿線", theme: "鉄道・乗り物体験", access: "三ノ輪橋〜早稲田間", note: "下町を走る路面電車の旅" },
+        { name: "昭和記念公園", theme: "花・季節の絶景", access: "西立川駅徒歩2分", note: "チューリップやコスモスなど四季の花畑" }
       ],
       "神奈川県": [
-        { id: "kamakura_hachiman", name: "鎌倉・鶴岡八幡宮", area: "鎌倉（鎌倉駅徒歩10分）", themes: ["寺社仏閣"] },
-        { id: "kawasaki_daishi", name: "川崎大師（平間寺）", area: "川崎（川崎大師駅徒歩8分）", themes: ["寺社仏閣", "お土産・直売"] },
-        { id: "enoshima_jinja", name: "江島神社・江の島サムエル・コッキング苑", area: "藤沢（片瀬江ノ島駅・江ノ島駅徒歩圏）", themes: ["寺社仏閣", "景色"] },
-        { id: "oyama_afuri", name: "大山・阿夫利神社", area: "伊勢原（大山ケーブル駅経由）", themes: ["寺社仏閣", "自然・ハイキング"] },
-        { id: "misaki_maguro", name: "三崎港・まぐろグルメエリア", area: "三浦（三崎口駅からバス）", themes: ["グルメ"] },
-        { id: "yokohama_chinatown", name: "横浜中華街・山下公園食べ歩きエリア", area: "横浜（元町・中華街駅すぐ）", themes: ["グルメ"] },
-        { id: "komachi_gourmet", name: "鎌倉・小町通り食べ歩きエリア", area: "鎌倉（鎌倉駅徒歩1分）", themes: ["グルメ"] },
-        { id: "hakone_onsen", name: "箱根湯本温泉街", area: "箱根（箱根湯本駅徒歩圏）", themes: ["温泉"] },
-        { id: "iiyama_onsen", name: "飯山温泉郷", area: "厚木（本厚木駅からバス）", themes: ["温泉"] },
-        { id: "yugawara_onsen", name: "湯河原温泉郷", area: "湯河原（湯河原駅からバス）", themes: ["温泉"] },
-        { id: "owakudani", name: "大涌谷・噴煙地展望", area: "箱根（大涌谷駅すぐ）", themes: ["景色"] },
-        { id: "ashinoko", name: "芦ノ湖・箱根神社（平和の鳥居）", area: "箱根（元箱根港・箱根町港すぐ）", themes: ["景色", "寺社仏閣"] },
-        { id: "minatomirai_view", name: "みなとみらい・大さん橋国際客船ターミナル", area: "横浜（日本大通り駅・みなとみらい駅徒歩圏）", themes: ["景色"] },
-        { id: "shichirigahama", name: "七里ヶ浜・鎌倉高校前駅周辺（海沿い絶景）", area: "鎌倉（鎌倉高校前駅・七里ヶ浜駅すぐ）", themes: ["景色"] },
-        { id: "urari_marche", name: "三崎港うらりマルシェ（産直センター）", area: "三浦（三崎港バス停すぐ）", themes: ["お土産・直売"] },
-        { id: "kamakura_sweets_500m", name: "鎌倉駅周辺・小町通り銘菓＆直売店", area: "鎌倉（鎌倉駅徒歩500m以内）", themes: ["お土産・直売"] },
-        { id: "yokohama_nanbu_market", name: "ブランチ横浜南部市場（食の専門店街）", area: "横浜（南部市場駅徒歩1分・500m以内）", themes: ["お土産・直売", "グルメ"] },
-        { id: "kumazawa_brewery", name: "熊澤酒造（天青・湘南ビール直売＆レストラン）", area: "茅ヶ崎（香川駅徒歩6分）", themes: ["酒蔵・ワイナリー"] },
-        { id: "hakone_ropeway_ship", name: "箱根ロープウェイ・箱根海賊船", area: "箱根（早雲山〜桃源台〜箱根町港）", themes: ["鉄道・乗り物体験", "景色"] },
-        { id: "oyama_cable", name: "大山ケーブルカー・大山寺", area: "伊勢原（大山ケーブル駅）", themes: ["鉄道・乗り物体験"] },
-        { id: "enoden_ride", name: "江ノ島電鉄（路面区間・海沿い車窓体験）", area: "藤沢〜鎌倉", themes: ["鉄道・乗り物体験"] },
-        { id: "yokohama_redbrick", name: "横浜赤レンガ倉庫・馬車道（日本初ガス灯発祥の地）", area: "横浜（馬車道駅・日本大通り駅徒歩圏）", themes: ["レトロ街歩き・歴史散策", "お土産・直売"] },
-        { id: "motomachi_yamate", name: "元町・山手西洋館レトロ散策", area: "横浜（元町・中華街駅・石川町駅徒歩圏）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "jiyugaoka_futako", name: "自由が丘・二子玉川カフェ＆雑貨街歩き", area: "目黒・世田谷（自由が丘駅・二子玉川駅すぐ）", themes: ["レトロ街歩き・歴史散策", "グルメ"] },
-        { id: "yabitsu_tanzawa", name: "ヤビツ峠・丹沢ハイキング", area: "秦野（秦野駅からバス）", themes: ["自然・ハイキング"] },
-        { id: "kamakura_alps", name: "鎌倉アルプス（天園ハイキングコース）", area: "鎌倉（北鎌倉駅〜瑞泉寺）", themes: ["自然・ハイキング"] },
-        { id: "hasedera", name: "長谷寺・鎌倉大仏（紫陽花の名所）", area: "長谷（長谷駅徒歩5分）", themes: ["花・季節の絶景", "寺社仏閣"] },
-        { id: "meigetsuin", name: "明月院（北鎌倉・紫陽花と丸窓）", area: "北鎌倉（北鎌倉駅徒歩10分）", themes: ["花・季節の絶景"] },
-        { id: "gora_sengokuhara", name: "箱根強羅公園・仙石原すすき草原", area: "箱根（強羅駅徒歩5分・仙石原）", themes: ["花・季節の絶景"] },
-        { id: "hakone_museums", name: "彫刻の森美術館・ポーラ美術館", area: "箱根（彫刻の森駅徒歩2分ほか）", themes: ["博物館・美術館めぐり"] },
-        { id: "yokohama_museums", name: "横浜美術館・カップヌードルミュージアム", area: "横浜（みなとみらい駅徒歩圏）", themes: ["博物館・美術館めぐり"] },
-        { id: "yokohama_zoo", name: "よこはま動物園ズーラシア・野毛山動物園", area: "横浜（桜木町駅・鶴ヶ峰駅ほか）", themes: ["博物館・美術館めぐり"] }
+        { name: "鶴岡八幡宮・小町通り", theme: "寺社仏閣", access: "鎌倉駅徒歩10分", note: "古都鎌倉のシンボルと食べ歩き通り" },
+        { name: "横浜中華街・元町", theme: "グルメ", access: "元町・中華街駅徒歩1分", note: "点心食べ歩きから本格中華まで" },
+        { name: "箱根湯本温泉・強羅温泉", theme: "温泉", access: "箱根湯本駅・強羅駅周辺", note: "日帰り入浴から老舗旅館まで豊富" },
+        { name: "江の島シーキャンドル・稚児ヶ淵", theme: "景色", access: "片瀬江ノ島駅徒歩15分", note: "相模湾と富士山を望む絶景スポット" },
+        { name: "うらりマルシェ（三崎港）", theme: "お土産・直売", access: "三崎口駅からバス約15分", note: "三崎マグロや三浦野菜の産直センター" },
+        { name: "江ノ島電鉄（鎌倉高校前〜稲村ヶ崎）", theme: "鉄道・乗り物体験", access: "江ノ電各駅", note: "海沿いと民家の間を走る人気ローカル線" },
+        { name: "横浜赤レンガ倉庫・山下公園", theme: "レトロ街歩き・歴史散策", access: "馬車道駅・日本大通り駅徒歩6分", note: "港町ヨコハマの近代建築めぐり" },
+        { name: "大山阿夫利神社・大山ケーブル", theme: "自然・ハイキング", access: "伊勢原駅からバス＋ケーブル", note: "ミシュラン掲載の眺望と参道ハイク" },
+        { name: "長谷寺（あじさい・紅葉）", theme: "花・季節の絶景", access: "長谷駅徒歩5分", note: "四季折々の花と由比ヶ浜の眺望" },
+        { name: "彫刻の森美術館・ポーラ美術館", theme: "博物館・美術館めぐり", access: "彫刻の森駅・強羅駅周辺", note: "箱根の自然とアートを同時に満喫" }
       ],
       "千葉県": [
-        { id: "naritasan", name: "成田山新勝寺・表参道", area: "成田（成田駅・京成成田駅徒歩10分）", themes: ["寺社仏閣", "グルメ"] },
-        { id: "choshi_seafood", name: "銚子港・新鮮海鮮グルメエリア", area: "銚子（銚子駅・観音駅圏内）", themes: ["グルメ"] },
-        { id: "katsuura_gourmet", name: "勝浦タンタンメン・港町グルメエリア", area: "勝浦（勝浦駅徒歩圏）", themes: ["グルメ"] },
-        { id: "yoro_onsen", name: "養老渓谷温泉郷", area: "市原・大多喜（養老渓谷駅圏内）", themes: ["温泉"] },
-        { id: "kamogawa_onsen", name: "小湊・鴨川温泉郷", area: "鴨川（安房鴨川駅・安房小湊駅圏内）", themes: ["温泉"] },
-        { id: "inubosaki", name: "犬吠埼灯台・君ヶ浜しおさい公園", area: "銚子（犬吠駅徒歩7分・1km圏内）", themes: ["景色"] },
-        { id: "kanaya_ferry_view", name: "金谷港・東京湾フェリー展望エリア", area: "富津（浜金谷駅徒歩8分・1km圏内）", themes: ["景色", "鉄道・乗り物体験"] },
-        { id: "katsuura_asaichi", name: "勝浦朝市（日本三大朝市・直売通り）", area: "勝浦（勝浦駅徒歩500m以内）", themes: ["お土産・直売"] },
-        { id: "tateyama_ekimae_market", name: "館山駅周辺・南房総ご当地銘菓＆海産直売", area: "館山（館山駅徒歩500m以内）", themes: ["お土産・直売"] },
-        { id: "iinuma_honke", name: "飯沼本家（甲子正宗・酒々井まがり家直売＆カフェ）", area: "酒々井（南酒々井駅・酒々井駅圏内）", themes: ["酒蔵・ワイナリー"] },
-        { id: "tokun_brewery", name: "東薫酒造（两人娘・佐原の老舗酒蔵見学＆直売）", area: "香取・佐原（佐原駅徒歩圏）", themes: ["酒蔵・ワイナリー"] },
-        { id: "kominato_trolley", name: "小湊鐵道・房総里山トロッコ列車", area: "五井〜上総中野", themes: ["鉄道・乗り物体験"] },
-        { id: "isumi_railway", name: "いすみ鉄道（ローカル気動車・菜の花沿線）", area: "大原〜上総中野", themes: ["鉄道・乗り物体験"] },
-        { id: "choshi_dentetsu", name: "銚子電気鉄道（レトロ電車＆ぬれ煎餅）", area: "銚子〜外川", themes: ["鉄道・乗り物体験", "お土産・直売"] },
-        { id: "sawara_koedo", name: "佐原の町並み・小江戸散策（水郷の小京都）", area: "香取（佐原駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "nokogiri_hike", name: "鋸山・日本寺（地獄のぞきハイキング）", area: "富津（浜金谷駅・保田駅圏内）", themes: ["自然・ハイキング", "景色"] },
-        { id: "yoro_waterfall", name: "養老渓谷・粟又の滝ハイキング", area: "大多喜（養老渓谷駅からバス）", themes: ["自然・ハイキング"] },
-        { id: "motherfarm", name: "マザー牧場（菜の花・桃色吐息の絶景）", area: "富津（君津駅・佐貫町駅からバス）", themes: ["花・季節の絶景", "博物館・美術館めぐり"] },
-        { id: "sakura_furusato", name: "佐倉ふるさと広場（オランダ風車とチューリップ・ひまわり）", area: "佐倉（京成臼井駅・京成佐倉駅圏内）", themes: ["花・季節の絶景"] },
-        { id: "kamogawa_seaworld", name: "鴨川シーワールド", area: "鴨川（安房鴨川駅から無料送迎バス）", themes: ["博物館・美術館めぐり"] },
-        { id: "rekihaku", name: "国立歴史民俗博物館（佐倉城址公園）", area: "佐倉（京成佐倉駅徒歩15分）", themes: ["博物館・美術館めぐり"] },
-        { id: "chiba_science_museum", name: "千葉県立現代産業科学館", area: "市川（本八幡駅・下総中山駅徒歩圏）", themes: ["博物館・美術館めぐり"] }
+        { name: "成田山新勝寺・表参道", theme: "寺社仏閣", access: "成田駅・京成成田駅徒歩10分", note: "うなぎ料理が並ぶ参道歩きも人気" },
+        { name: "銚子港・ウォッセ21", theme: "グルメ", access: "銚子駅からバス・銚子電鉄", note: "水揚げ日本一クラスの旬の地魚料理" },
+        { name: "養老渓谷温泉郷", theme: "温泉", access: "小湊鉄道 養老渓谷駅", note: "黒湯の天然温泉と渓谷散策" },
+        { name: "鋸山（地獄のぞき）", theme: "景色", access: "浜金谷駅徒歩＋ロープウェー", note: "東京湾を一望するスリル満点の展望台" },
+        { name: "道の駅 保田小学校・とみうら枇杷倶楽部", theme: "お土産・直売", access: "保田駅・富浦駅徒歩圏", note: "房総のびわ製品や新鮮野菜が充実" },
+        { name: "いすみ鉄道・小湊鐵道・銚子電鉄", theme: "鉄道・乗り物体験", access: "大原駅・五井駅・銚子駅", note: "レトロ気動車とローカル線の聖地" },
+        { name: "佐原の町並み（小野川沿い）", theme: "レトロ街歩き・歴史散策", access: "佐原駅徒歩10分", note: "江戸情緒が残る水郷の重要伝統的建造物群" },
+        { name: "寺田本家・飯沼本家（酒々井）", theme: "酒蔵・ワイナリー", access: "神崎駅・南酒々井駅", note: "自然酒蔵や酒蔵カフェでの試飲体験" },
+        { name: "マザー牧場・東京ドイツ村", theme: "花・季節の絶景", access: "君津駅・袖ケ浦駅からバス", note: "春の菜の花やネモフィラが一面に広がる" }
       ],
       "埼玉県": [
-        { id: "hikawa_jinja", name: "武蔵一宮 氷川神社・大宮公園", area: "大宮（大宮駅徒歩15分）", themes: ["寺社仏閣", "花・季節の絶景"] },
-        { id: "chichibu_jinja", name: "秩父神社・番場通り", area: "秩父（秩父駅徒歩3分・西武秩父駅徒歩15分）", themes: ["寺社仏閣", "レトロ街歩き・歴史散策"] },
-        { id: "kawagoe_kashiya", name: "川越・菓子屋横丁食べ歩きエリア", area: "川越（本川越駅徒歩12分）", themes: ["グルメ"] },
-        { id: "matsurinoyu_gourmet", name: "西武秩父駅前・祭の湯フードコート（わらじかつ・みそポテト）", area: "秩父（西武秩父駅すぐ）", themes: ["グルメ"] },
-        { id: "chichibu_onsen", name: "秩父温泉郷（西武秩父駅前温泉 祭の湯ほか）", area: "秩父（西武秩父駅直結）", themes: ["温泉"] },
-        { id: "nagatoro_iwadatami", name: "長瀞・岩畳（荒川ライン下り・渓谷絶景）", area: "長瀞（長瀞駅徒歩5分・1km圏内）", themes: ["景色", "鉄道・乗り物体験"] },
-        { id: "chichibu_jibasan", name: "秩父地場産センター（物産館・地酒＆銘菓直売）", area: "秩父（秩父駅すぐ・西武秩父駅500m圏）", themes: ["お土産・直売"] },
-        { id: "honkawagoe_shopping", name: "本川越駅周辺・クレアモール＆蔵造り銘菓街", area: "川越（本川越駅徒歩500m以内）", themes: ["お土産・直売"] },
-        { id: "buko_brewery", name: "武甲酒造（武甲正宗・柳田総本店直売）", area: "秩父（御花畑駅徒歩5分・西武秩父駅徒歩8分）", themes: ["酒蔵・ワイナリー"] },
-        { id: "kagamiyama_brewery", name: "小江戸鏡山酒造（鏡山・川越唯一の地酒蔵直売）", area: "川越（本川越駅徒歩10分）", themes: ["酒蔵・ワイナリー"] },
-        { id: "sl_paleo", name: "秩父鉄道 SLパレオエクスプレス", area: "熊谷〜秩父〜三峰口", themes: ["鉄道・乗り物体験"] },
-        { id: "kawagoe_koedo", name: "川越・蔵造りの町並み（小江戸歴史散策）", area: "川越（本川越駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "nagatoro_hodosan", name: "長瀞アルプス・宝登山ハイキング", area: "長瀞（長瀞駅・宝登山ロープウェイ）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
-        { id: "mitsumine_hike", name: "秩父・三峯神社〜奥宮トレッキング", area: "秩父（西武秩父駅から急行バス）", themes: ["自然・ハイキング", "寺社仏閣"] },
-        { id: "hitsujiyama", name: "羊山公園（芝桜の丘）", area: "秩父（西武秩父駅・横瀬駅徒歩20分）", themes: ["花・季節の絶景"] },
-        { id: "gongendo", name: "幸手権現堂桜堤（桜と菜の花の絶景）", area: "幸手（幸手駅からバス）", themes: ["花・季節の絶景"] },
-        { id: "kinchakuda", name: "巾着田曼珠沙華公園（彼岸花群生地）", area: "日高（高麗駅徒歩15分）", themes: ["花・季節の絶景"] },
-        { id: "railway_museum", name: "鉄道博物館（てっぱく）", area: "大宮（鉄道博物館駅すぐ）", themes: ["博物館・美術館めぐり"] },
-        { id: "saitama_nature_museum", name: "埼玉県立自然の博物館", area: "長瀞（上長瀞駅徒歩5分）", themes: ["博物館・美術館めぐり"] },
-        { id: "tobu_zoo", name: "東武動物公園", area: "宮代（東武動物公園駅徒歩10分）", themes: ["博物館・美術館めぐり"] }
-      ],
-      "群馬県": [
-        { id: "takasaki_gourmet", name: "高崎駅周辺・高崎パスタ＆駅ナカグルメエリア", area: "高崎（高崎駅すぐ）", themes: ["グルメ"] },
-        { id: "ikaho_udon", name: "伊香保温泉・石段街＆水沢うどんエリア", area: "渋川（渋川駅からバス）", themes: ["グルメ", "温泉"] },
-        { id: "ikaho_onsen", name: "伊香保温泉・石段街", area: "渋川（渋川駅からバス）", themes: ["温泉", "レトロ街歩き・歴史散策"] },
-        { id: "kusatsu_onsen", name: "草津温泉（湯畑・西の河原温泉）", area: "草津（長野原草津口駅からバス）", themes: ["温泉"] },
-        { id: "minakami_onsen", name: "水上温泉郷（みなかみ18湯）", area: "みなかみ（水上駅徒歩圏）", themes: ["温泉"] },
-        { id: "takasaki_esite", name: "高崎駅イーサイト・群馬いろは（地場産品・銘菓直売）", area: "高崎（高崎駅直結・500m以内）", themes: ["お土産・直売"] },
-        { id: "asama_brewery", name: "浅間酒造観光センター（秘幻・直売＆食事処）", area: "長野原（長野原草津口駅圏内）", themes: ["酒蔵・ワイナリー"] },
-        { id: "tsuchida_brewery", name: "土田酒造（誉国光・直売＆蔵カフェ）", area: "川場（沼田駅からバス）", themes: ["酒蔵・ワイナリー"] },
-        { id: "watarase_trolley", name: "わたらせ渓谷鐵道・トロッコわたらせ渓谷号", area: "桐生〜間藤", themes: ["鉄道・乗り物体験", "景色"] },
-        { id: "usui_trolley", name: "碓氷峠鉄道文化むら・トロッコ列車シェルパくん", area: "安中（横川駅徒歩1分）", themes: ["鉄道・乗り物体験", "博物館・美術館めぐり"] },
-        { id: "tomioka_obata", name: "富岡製糸場・城下町小幡（甘楽の小京都）", area: "富岡・甘楽（上州富岡駅・上州福島駅圏内）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "kiryu_nokogiri", name: "桐生・重伝建ののこぎり屋根街並み散策", area: "桐生（桐生駅・西桐生駅徒歩圏）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "oze_hike", name: "尾瀬国立公園ハイキング", area: "片品（沼田駅からバス）", themes: ["自然・ハイキング"] },
-        { id: "haruna_hike", name: "榛名山・榛名湖トレッキング＆ロープウェイ", area: "高崎（高崎駅からバス）", themes: ["自然・ハイキング", "景色"] },
-        { id: "akagi_sakura", name: "赤城南面千本桜", area: "前橋（大胡駅からバス）", themes: ["花・季節の絶景"] },
-        { id: "tsutsujigaoka", name: "館林・つつじが岡公園", area: "館林（館林駅からバス・徒歩圏）", themes: ["花・季節の絶景"] },
-        { id: "gunma_nature_museum", name: "群馬県立自然史博物館", area: "富岡（上州一ノ宮駅徒歩15分）", themes: ["博物館・美術館めぐり"] },
-        { id: "hara_museum_arc", name: "ハラ ミュージアム アーク（現代美術）", area: "渋川（渋川駅からバス）", themes: ["博物館・美術館めぐり"] }
-      ],
-      "栃木県": [
-        { id: "nikko_toshogu", name: "日光東照宮・二荒山神社・輪王寺", area: "日光（東武日光駅からバス）", themes: ["寺社仏閣"] },
-        { id: "sano_yakuyoke", name: "佐野厄除け大師（惣宗寺）", area: "佐野（佐野駅徒歩15分）", themes: ["寺社仏閣"] },
-        { id: "utsunomiya_gyoza", name: "宇都宮駅周辺・宇都宮餃子通り食べ歩きエリア", area: "宇都宮（宇都宮駅徒歩圏）", themes: ["グルメ"] },
-        { id: "nikko_monzen_gourmet", name: "日光門前町ゆば・食べ歩きエリア", area: "日光（東武日光駅すぐ）", themes: ["グルメ"] },
-        { id: "kinugawa_onsen", name: "鬼怒川温泉郷", area: "日光（鬼怒川温泉駅すぐ）", themes: ["温泉"] },
-        { id: "yunishigawa_onsen", name: "湯西川温泉郷", area: "日光（湯西川温泉駅からバス）", themes: ["温泉"] },
-        { id: "okunikko_onsen", name: "奥日光湯元温泉", area: "奥日光（東武日光駅からバス）", themes: ["温泉"] },
-        { id: "lakechuzenji_kegon", name: "中禅寺湖・華厳の滝", area: "奥日光（東武日光駅からバス）", themes: ["景色"] },
-        { id: "tobu_nikko_souvenir", name: "東武日光駅周辺・日光銘菓＆ゆば直売街", area: "日光（東武日光駅徒歩500m以内）", themes: ["お土産・直売"] },
-        { id: "daiichi_brewery", name: "第一酒造（開華・佐野の老舗酒蔵直売）", area: "佐野（田島駅徒歩5分・佐野駅圏内）", themes: ["酒蔵・ワイナリー"] },
-        { id: "sl_taiju", name: "東武鉄道 SL大樹（下今市〜鬼怒川温泉）", area: "下今市〜鬼怒川温泉", themes: ["鉄道・乗り物体験"] },
-        { id: "akechidaira_ropeway", name: "明智平ロープウェイ（男体山・華厳の滝パノラマ）", area: "日光（明智平バス停すぐ）", themes: ["鉄道・乗り物体験", "景色"] },
-        { id: "tochigi_kuranomachi", name: "栃木市・蔵の街（巴波川沿いの小京都）", area: "栃木（栃木駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "ashikaga_bannaji", name: "史跡足利学校・鑁阿寺（東国の小京都）", area: "足利（足利駅・足利市駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "senjogahara_hike", name: "戦場ヶ原・湯滝ハイキング（奥日光自然研究路）", area: "奥日光（赤沼・湯滝入口バス停）", themes: ["自然・ハイキング"] },
-        { id: "nasudake_hike", name: "那須岳・茶臼岳トレッキング（那須ロープウェイ）", area: "那須（黒磯駅・那須塩原駅からバス）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
-        { id: "ashikaga_flower", name: "あしかがフラワーパーク（大藤・季節の花絶景）", area: "足利（あしかがフラワーパーク駅徒歩3分）", themes: ["花・季節の絶景"] },
-        { id: "irohazaka_autumn", name: "いろは坂・中禅寺湖畔の紅葉絶景", area: "日光（東武日光駅からバス）", themes: ["花・季節の絶景", "景色"] },
-        { id: "edowonder_world", name: "東武ワールドスクウェア・日光江戸村", area: "鬼怒川（東武ワールドスクウェア駅徒歩1分）", themes: ["博物館・美術館めぐり"] },
-        { id: "nasu_animal", name: "那須どうぶつ王国", area: "那須（那須塩原駅からシャトルバス）", themes: ["博物館・美術館めぐり"] },
-        { id: "tochigi_museum", name: "栃木県立博物館・栃木県立美術館", area: "宇都宮（宇都宮駅からバス）", themes: ["博物館・美術館めぐり"] }
+        { name: "秩父神社・三峯神社・宝登山神社", theme: "寺社仏閣", access: "西武秩父駅・長瀞駅周辺", note: "秩父三社めぐりのパワースポット" },
+        { name: "わらじかつ丼・みそポテト（秩父）", theme: "グルメ", access: "西武秩父駅・御花畑駅周辺", note: "ボリューム満点の秩父名物ご当地グルメ" },
+        { name: "西武秩父駅前温泉 祭の湯", theme: "温泉", access: "西武秩父駅直結", note: "電車に乗る直前まで楽しめる駅ナカ温泉" },
+        { name: "小江戸川越（時の鐘・蔵造りの町並み）", theme: "レトロ街歩き・歴史散策", access: "本川越駅・川越駅徒歩圏", note: "江戸の面影を残す蔵造りと菓子屋横丁" },
+        { name: "長瀞渓谷・岩畳ラインくだり", theme: "自然・ハイキング", access: "長瀞駅徒歩5分", note: "荒川の清流と天然記念物の岩畳" },
+        { name: "羊山公園（芝桜の丘）", theme: "花・季節の絶景", access: "西武秩父駅徒歩20分", note: "4月中旬〜5月上旬の芝桜の絨毯が圧巻" },
+        { name: "武甲酒造・秩父麦酒・兎田ワイナリー", theme: "酒蔵・ワイナリー", access: "秩父駅・西武秩父駅周辺", note: "秩父の湧水で仕込む地酒・クラフトビール" },
+        { name: "鉄道博物館（大宮）", theme: "博物館・美術館めぐり", access: "鉄道博物館駅すぐ", note: "実物車両展示とシミュレータが大人気" }
       ],
       "茨城県": [
-        { id: "kashima_jingu", name: "鹿島神宮（東国三社）", area: "鹿嶋（鹿島神宮駅徒歩10分）", themes: ["寺社仏閣"] },
-        { id: "kasama_inari", name: "笠間稲荷神社（日本三大稲荷）", area: "笠間（笠間駅徒歩20分・バス）", themes: ["寺社仏閣"] },
-        { id: "nakaminato_gourmet", name: "那珂湊おさかな市場（海鮮グルメ＆直売）", area: "ひたちなか（那珂湊駅徒歩10分・500m圏）", themes: ["グルメ", "お土産・直売"] },
-        { id: "daigo_fukuroda_onsen", name: "大子温泉・袋田温泉郷", area: "大子（常陸大子駅・袋田駅圏内）", themes: ["温泉"] },
-        { id: "oarai_coast", name: "大洗磯前神社（神磯の鳥居）・大洗海岸", area: "大洗（大洗駅からバス・徒歩圏）", themes: ["景色", "寺社仏閣"] },
-        { id: "meiri_shurui", name: "明利酒類（別春館・副将軍＆梅酒直売・試飲）", area: "水戸（水戸駅圏内）", themes: ["酒蔵・ワイナリー"] },
-        { id: "sudo_honke", name: "須藤本家（郷乃譽・日本最古級の酒蔵）", area: "笠間（笠間エリア）", themes: ["酒蔵・ワイナリー"] },
-        { id: "hitachinaka_rail", name: "ひたちなか海浜鉄道湊線（レトロ気動車＆駅名標アート）", area: "勝田〜阿字ヶ浦", themes: ["鉄道・乗り物体験"] },
-        { id: "koga_koedo", name: "古河・城下町歴史散策（下総の小京都）", area: "古河（古河駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "yuki_tsumugi", name: "結城・蔵造りの街並み＆結城紬散策", area: "結城（結城駅徒歩10分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "tsukubasan_hike", name: "筑波山ハイキング（ケーブルカー・ロープウェイ）", area: "つくば（つくば駅からシャトルバス）", themes: ["自然・ハイキング", "鉄道・乗り物体験"] },
-        { id: "fukuroda_waterfall", name: "袋田の滝・生瀬富士トレッキング", area: "大子（袋田駅からバス）", themes: ["自然・ハイキング", "景色"] },
-        { id: "kairakuen", name: "偕楽園（日本三名園・梅の名所）", area: "水戸（偕楽園臨時駅すぐ・水戸駅からバス）", themes: ["花・季節の絶景"] },
-        { id: "hitachi_seaside", name: "国営ひたち海浜公園（ネモフィラ・コキアの絶景）", area: "ひたちなか（勝田駅・阿字ヶ浦駅からバス）", themes: ["花・季節の絶景"] },
-        { id: "jaxa_tsukuba", name: "JAXA筑波宇宙センター", area: "つくば（つくば駅からバス）", themes: ["博物館・美術館めぐり"] },
-        { id: "aquaworld_oarai", name: "アクアワールド茨城県大洗水族館", area: "大洗（大洗駅からバス）", themes: ["博物館・美術館めぐり"] },
-        { id: "ibaraki_modern_art", name: "茨城県近代美術館（千波湖畔）", area: "水戸（水戸駅からバス）", themes: ["博物館・美術館めぐり"] }
+        { name: "鹿島神宮・笠間稲荷神社", theme: "寺社仏閣", access: "鹿島神宮駅・笠間駅徒歩圏", note: "関東屈指の古社と日本三大稲荷" },
+        { name: "那珂湊おさかな市場", theme: "グルメ", access: "ひたちなか海浜鉄道 那珂湊駅徒歩10分", note: "新鮮な海の幸と回転寿司・浜焼き" },
+        { name: "大洗磯前神社（神磯の鳥居）", theme: "景色", access: "大洗駅からバス・レンタサイクル", note: "太平洋の荒波に立つ絶景の鳥居" },
+        { name: "ひたちなか海浜鉄道 湊線", theme: "鉄道・乗り物体験", access: "勝田駅〜阿字ヶ浦駅", note: "ユニークな駅名標と地元愛あふれるローカル線" },
+        { name: "国営ひたち海浜公園", theme: "花・季節の絶景", access: "勝田駅・阿字ヶ浦駅からバス", note: "春のネモフィラ・秋のコキアの絶景の丘" },
+        { name: "須藤本家・木内酒造（常陸野ネスト）", theme: "酒蔵・ワイナリー", access: "笠間駅・常陸鴻巣駅周辺", note: "日本最古級の酒蔵やクラフトビール醸造所" },
+        { name: "JAXA筑波宇宙センター・茨城県陶芸美術館", theme: "博物館・美術館めぐり", access: "つくば駅・笠間駅からバス", note: "実物大ロケット展示や笠間焼アート" }
+      ],
+      "栃木県": [
+        { name: "日光東照宮・二荒山神社・輪王寺", theme: "寺社仏閣", access: "東武日光駅からバス約10分", note: "世界遺産「日光の社寺」の豪華絢爛な建築" },
+        { name: "日光ゆば料理・揚げゆばまんじゅう", theme: "グルメ", access: "東武日光駅〜神橋周辺", note: "日光名物の引き上げゆばと門前スイーツ" },
+        { name: "鬼怒川温泉・湯元温泉", theme: "温泉", access: "鬼怒川温泉駅・湯元温泉バス停", note: "渓谷沿いの大型温泉街と硫黄泉の秘湯" },
+        { name: "華厳の滝・中禅寺湖・明智平", theme: "景色", access: "東武日光駅からバス約45分", note: "日本三名瀑のひとつと奥日光の湖畔絶景" },
+        { name: "東武ワールドスクウェア・日光江戸村", theme: "レトロ街歩き・歴史散策", access: "東武ワールドスクウェア駅すぐ", note: "精巧なミニチュア建築や江戸の町並み体験" },
+        { name: "戦場ヶ原・小田代ヶ原ハイキング", theme: "自然・ハイキング", access: "赤沼バス停すぐ", note: "木道が整備された湿原の爽快トレッキング" }
+      ],
+      "群馬県": [
+        { name: "草津温泉（湯畑）・伊香保温泉（石段街）", theme: "温泉", access: "長野原草津口駅・渋川駅からバス", note: "日本三名泉と365段の風情ある石段街" },
+        { name: "水沢うどん・高崎パスタ・焼きまんじゅう", theme: "グルメ", access: "高崎駅・渋川駅周辺", note: "日本三大うどんのひとつと群馬粉もの文化" },
+        { name: "富岡製糸場（世界遺産）", theme: "レトロ街歩き・歴史散策", access: "上信電鉄 上州富岡駅徒歩15分", note: "明治期のレンガ造り倉庫群が残る産業遺産" },
+        { name: "わたらせ渓谷鐵道（トロッコ列車）", theme: "鉄道・乗り物体験", access: "桐生駅〜間藤駅", note: "渡良瀬川の渓谷美を走る開放感抜群のトロッコ" },
+        { name: "尾瀬ヶ原・谷川岳ロープウェイ", theme: "自然・ハイキング", access: "沼田駅・水上駅からバス", note: "ミズバショウの湿原や雄大な山岳パノラマ" },
+        { name: "永井酒造（水芭蕉）・土田酒造", theme: "酒蔵・ワイナリー", access: "沼田駅・後閑駅からバス", note: "武尊山の伏流水で醸す群馬の地酒蔵" }
       ],
       "山梨県": [
-        { id: "kitaguchi_sengen", name: "北口本宮冨士浅間神社", area: "富士吉田（富士山駅からバス・徒歩圏）", themes: ["寺社仏閣"] },
-        { id: "takeda_jinja", name: "武田神社", area: "甲府（甲府駅からバス）", themes: ["寺社仏閣"] },
-        { id: "minobusan_kuonji", name: "身延山久遠寺（日蓮宗総本山・ロープウェイ）", area: "身延（身延駅からバス）", themes: ["寺社仏閣", "鉄道・乗り物体験"] },
-        { id: "yoshida_udon_gourmet", name: "下吉田・本町通り周辺（吉田のうどん食べ歩きエリア）", area: "富士吉田（下吉田駅・富士山駅徒歩圏）", themes: ["グルメ"] },
-        { id: "kofu_houtou_gourmet", name: "甲府駅周辺・ほうとう＆鳥もつ煮グルメエリア", area: "甲府（甲府駅徒歩圏）", themes: ["グルメ"] },
-        { id: "isawa_onsen", name: "石和温泉郷", area: "笛吹（石和温泉駅徒歩圏）", themes: ["温泉"] },
-        { id: "shimobe_onsen", name: "下部温泉郷（信玄の隠し湯）", area: "身延（下部温泉駅徒歩圏）", themes: ["温泉"] },
-        { id: "kawaguchiko_onsen", name: "富士河口湖温泉郷", area: "富士河口湖（河口湖駅徒歩圏）", themes: ["温泉"] },
-        { id: "kawaguchiko_oishi", name: "河口湖・大石公園（富士山＆湖畔絶景）", area: "富士河口湖（河口湖周遊バス）", themes: ["景色", "花・季節の絶景"] },
-        { id: "arakurayama", name: "新倉山浅間公園（忠霊塔・五重塔と富士山）", area: "富士吉田（下吉田駅徒歩10分・1km圏内）", themes: ["景色", "花・季節の絶景"] },
-        { id: "shosenkyo", name: "御岳昇仙峡（渓谷絶景トレッキング）", area: "甲府（甲府駅からバス）", themes: ["景色", "自然・ハイキング"] },
-        { id: "fujisan_qsta", name: "富士山駅直結「Q-STA」・富士吉田地場産直売", area: "富士吉田（富士山駅直結・500m以内）", themes: ["お土産・直売"] },
-        { id: "katsunuma_wineries", name: "勝沼ぶどうの丘・勝沼ワイナリー群（試飲＆直売）", area: "甲州市（勝沼ぶどう郷駅徒歩1.5km圏内）", themes: ["酒蔵・ワイナリー"] },
-        { id: "sasaichi_brewery", name: "笹一酒造（旦・笹一酒遊館直売＆蔵元カフェ）", area: "大月（笹子駅徒歩5分）", themes: ["酒蔵・ワイナリー"] },
-        { id: "kawaguchiko_ropeway_ship", name: "富士山パノラマロープウェイ・河口湖遊覧船「天晴」", area: "富士河口湖（河口湖畔）", themes: ["鉄道・乗り物体験", "景色"] },
-        { id: "yamanakako_ship", name: "山中湖遊覧船「白鳥の湖号」・花の都公園", area: "山中湖（ふじっ湖号）", themes: ["鉄道・乗り物体験", "花・季節の絶景"] },
-        { id: "fujisan_view_express", name: "富士山ビュー特急・フジサン特急（車窓体験）", area: "大月〜河口湖", themes: ["鉄道・乗り物体験"] },
-        { id: "honcho_retro", name: "下吉田・本町通り（昭和レトロ商店街＆富士山ビュー）", area: "富士吉田（下吉田駅徒歩5分）", themes: ["レトロ街歩き・歴史散策"] },
-        { id: "koshu_yumekoji", name: "甲州夢小路（甲府駅北口の明治・大正レトロ街並み）", area: "甲府（甲府駅徒歩1分）", themes: ["レトロ街歩き・歴史散策", "お土産・直売"] },
-        { id: "kiyosato_hike", name: "清里高原・萌木の村〜吐竜の滝ハイキング", area: "北杜（清里駅徒歩圏）", themes: ["自然・ハイキング"] },
-        { id: "mitsutoge_hike", name: "三つ峠山ハイキング（富士山展望の名峰）", area: "西桂・富士河口湖（三つ峠駅徒歩圏）", themes: ["自然・ハイキング", "景色"] },
-        { id: "fuji_shibazakura", name: "富士本栖湖リゾート（富士芝桜まつり）", area: "富士河口湖（河口湖駅からバス）", themes: ["花・季節の絶景"] },
-        { id: "kawaguchiko_momiji", name: "河口湖もみじ回廊（紅葉絶景）", area: "富士河口湖（河口湖周遊バス）", themes: ["花・季節の絶景"] },
-        { id: "kawaguchiko_museums", name: "河口湖美術館・久保田一竹美術館", area: "富士河口湖（河口湖周遊バス）", themes: ["博物館・美術館めぐり"] },
-        { id: "yamanashi_pref_museums", name: "山梨県立美術館・山梨県立文学館（芸術の森公園）", area: "甲府（甲府駅からバス）", themes: ["博物館・美術館めぐり"] },
-        { id: "yamanashi_science", name: "山梨県立科学館（愛宕山こどもの国）", area: "甲府（甲府駅北口からバス・徒歩圏）", themes: ["博物館・美術館めぐり"] },
-        { id: "fujiq", name: "富士急ハイランド・リサとガスパール タウン", area: "富士吉田（富士急ハイランド駅すぐ）", themes: ["博物館・美術館めぐり", "グルメ"] }
+        { name: "北口本宮冨士浅間神社・武田神社", theme: "寺社仏閣", access: "富士山駅・甲府駅からバス", note: "富士山信仰の起点と戦国名将ゆかりの社" },
+        { name: "吉田のうどん・甲州ほうとう", theme: "グルメ", access: "下吉田駅・河口湖駅・甲府駅周辺", note: "コシの強い極太うどんと野菜たっぷりほうとう" },
+        { name: "ほったらかし温泉・下部温泉", theme: "温泉", access: "山梨市駅タクシー・下部温泉駅", note: "富士山を望む絶景露天と武田信玄の隠し湯" },
+        { name: "新倉山浅間公園（忠霊塔）・大石公園", theme: "景色", access: "下吉田駅徒歩20分・河口湖周遊バス", note: "五重塔と富士山、湖越しの逆さ富士スポット" },
+        { name: "勝沼ぶどう郷ワイナリーめぐり", theme: "酒蔵・ワイナリー", access: "勝沼ぶどう郷駅徒歩圏", note: "日本ワイン発祥の地でテイスティング" },
+        { name: "富士山パノラマロープウェイ・遊覧船天晴", theme: "鉄道・乗り物体験", access: "河口湖駅徒歩15分", note: "湖上と山頂から富士山を立体的に体感" },
+        { name: "忍野八海・山中湖花の都公園", theme: "花・季節の絶景", access: "ふじっ湖号バス停すぐ", note: "富士の湧水池と季節の花畑のコラボレーション" },
+        { name: "久保田一竹美術館・河口湖美術館", theme: "博物館・美術館めぐり", access: "河口湖周遊バス停すぐ", note: "富士北麓の自然と調和した美術館群" }
       ]
     };
 
-    function isJrCentralHolidayPassValid(startDate, duration) {
-      if (!startDate) return true;
-      const [y, m, d] = startDate.split("-").map(Number);
-      for (let i = 0; i < duration; i++) {
-        const date = new Date(y, m - 1, d + i);
-        const month = date.getMonth() + 1;
-        const day = date.getDate();
-        const weekday = date.getDay();
-        const isHoliday = Boolean(getJapaneseHolidayName(date));
-        const inNewYear = (month === 12 && day >= 30) || (month === 1 && day <= 3);
-        if (!(weekday === 0 || weekday === 6 || isHoliday || inNewYear)) return false;
-      }
-      return true;
-    }
-
-    function isHolidayOdekakePassValid(startDate, duration) {
-      if (!startDate) return true;
-      const [y, m, d] = startDate.split("-").map(Number);
-      for (let i = 0; i < duration; i++) {
-        const date = new Date(y, m - 1, d + i);
-        const month = date.getMonth() + 1;
-        const day = date.getDate();
-        const weekday = date.getDay();
-        const inSpring = (month === 4 && day >= 29) || (month === 5 && day <= 5);
-        const inSummer = (month === 7 && day >= 20) || month === 8;
-        const inWinter = (month === 12 && day >= 29) || (month === 1 && day <= 3);
-        if (!(weekday === 0 || weekday === 6 || inSpring || inSummer || inWinter)) return false;
-      }
-      return true;
-    }
-
-    function isWithinTicketPeriod(ticket, startDate, duration) {
-      const periods = ticket.dynamicSeasonSchedule ? getSanqChibaSchedule().periods : ticket.availablePeriods;
-      if (!periods || !startDate) return true;
-      const [y, m, d] = startDate.split("-").map(Number);
-      const last = new Date(y, m - 1, d + duration - 1);
-      const lastISO = `${last.getFullYear()}-${String(last.getMonth() + 1).padStart(2, "0")}-${String(last.getDate()).padStart(2, "0")}`;
-      return periods.some((period) => startDate >= period.start && lastISO <= period.end);
-    }
-
-    function toggleModelPlanner(ticketId) {
-      activePlannerTicketId = activePlannerTicketId === ticketId ? null : ticketId;
-      if (!selectedPlacesByTicket[ticketId]) selectedPlacesByTicket[ticketId] = [];
-      runDiagnosis();
-    }
-
-    function toggleDestination(ticketId, placeId) {
-      const selected = selectedPlacesByTicket[ticketId] || (selectedPlacesByTicket[ticketId] = []);
-      const index = selected.indexOf(placeId);
-      if (index >= 0) selected.splice(index, 1);
-      else selected.push(placeId);
-      runDiagnosis();
-    }
-
-    function clearDestinations(ticketId) {
-      selectedPlacesByTicket[ticketId] = [];
-      runDiagnosis();
-    }
-
-    // Q3で選択したテーマに連動して「行きたい場所をピックアップ」パネルを描画
-    function renderModelPlanner(ticket) {
-      if (activePlannerTicketId !== ticket.id) return "";
-      const selectedIds = selectedPlacesByTicket[ticket.id] || [];
-      const plannerPrefectures = currentFilters.area.length > 0
-        ? ticket.prefectures.filter((pref) => currentFilters.area.includes(pref))
-        : ticket.prefectures;
-
-      // 対象都道府県の全スポットを取得
-      const allPlacesInArea = plannerPrefectures.flatMap((pref) => destinationCatalog[pref] || []);
-
-      // Q3でテーマが選択されている場合は、いずれかのテーマに一致するスポットのみ（OR条件）に絞り込み
-      const activeThemes = currentFilters.style || [];
-      const filteredPlaces = activeThemes.length > 0
-        ? allPlacesInArea.filter((place) =>
-            Array.isArray(place.themes) && place.themes.some((t) => activeThemes.includes(t))
-          )
-        : allPlacesInArea;
-
-      // ピックアップ済みリストは全対象スポットから解決（テーマ切替時も選択状態を保持）
-      const selected = selectedIds
-        .map((id) => allPlacesInArea.find((place) => place.id === id))
-        .filter(Boolean);
-
-      const optionsHtml = filteredPlaces.map((place) => {
-        const isSelected = selectedIds.includes(place.id);
-        const themeTagsHtml = (place.themes || [])
-          .map((t) => `<span class="inline-block bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded">${escapeHtml(t)}</span>`)
+    // ==========================================
+    // 6. フィルターUI描画＆操作ハンドラ
+    // ==========================================
+    function renderFilterPills() {
+      // Q1: 都道府県
+      const areaContainer = document.getElementById("filter-area");
+      if (areaContainer) {
+        areaContainer.innerHTML = filterOptions.area
+          .map((pref) => {
+            const isSelected = currentFilters.area.includes(pref);
+            return `
+              <button
+                type="button"
+                onclick="toggleAreaFilter('${pref}')"
+                class="text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
+                  isSelected ? "pill-selected" : "pill-unselected"
+                }"
+              >
+                ${escapeHtml(pref)}
+              </button>
+            `;
+          })
           .join("");
-        return `
-          <button type="button" aria-pressed="${isSelected}" onclick="toggleDestination(${ticket.id}, '${place.id}')"
-            class="text-left rounded-xl border p-3 transition-all cursor-pointer ${isSelected
-              ? 'theme-soft-box font-semibold shadow-2xs'
-              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}">
-            <span class="flex items-start gap-2">
-              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded ${isSelected ? 'theme-badge-primary' : 'border border-slate-300 bg-white text-transparent'}">${isSelected ? '✓' : ''}</span>
-              <span class="min-w-0">
-                <strong class="block text-xs text-slate-900">${escapeHtml(place.name)}</strong>
-                <span class="block text-[11px] text-slate-500 mt-0.5">${escapeHtml(place.area)}</span>
-                <span class="flex flex-wrap gap-1 mt-1.5">${themeTagsHtml}</span>
-              </span>
-            </span>
-          </button>`;
-      }).join("");
+      }
 
-      const emptyMessage = activeThemes.length > 0
-        ? "選択テーマに該当する候補はありません"
-        : "この切符に対応する観光地候補はありません。";
+      // Q2: フリー切符を使いたい日数
+      const durationContainer = document.getElementById("filter-duration");
+      if (durationContainer) {
+        durationContainer.innerHTML = filterOptions.duration
+          .map((opt) => {
+            const isSelected = currentFilters.duration === opt.value;
+            return `
+              <button
+                type="button"
+                onclick="selectDurationFilter('${opt.value}')"
+                class="text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
+                  isSelected ? "pill-selected" : "pill-unselected"
+                }"
+              >
+                ${escapeHtml(opt.label)}
+              </button>
+            `;
+          })
+          .join("");
+      }
 
-      const themeFilterLabel = activeThemes.length > 0
-        ? activeThemes.map(escapeHtml).join("・")
-        : "指定なし（すべてのテーマを表示）";
-
-      const selectedHtml = selected.length
-        ? selected.map((place) => `
-            <span class="inline-flex items-center gap-1.5 rounded-full border theme-soft-box px-3 py-1.5 text-xs font-semibold">
-              ${escapeHtml(place.name)}
-              <button type="button" aria-label="${escapeHtml(place.name)}を選択解除" onclick="toggleDestination(${ticket.id}, '${place.id}')" class="rounded-full px-1 hover:opacity-75 cursor-pointer">×</button>
-            </span>`).join("")
-        : '<p class="text-xs text-slate-500">まだ選択されていません。気になる場所をクリックしてピックアップしましょう。</p>';
-
-      return `
-        <section class="mx-5 sm:mx-6 mb-5 rounded-xl border theme-soft-box p-4 sm:p-5 animate-fade-in">
-          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h5 class="font-bold text-slate-800 text-sm">行きたい場所をピックアップ</h5>
-            <span class="rounded-full theme-badge-primary px-3 py-1 text-xs font-bold">${selected.length}か所選択中</span>
-          </div>
-          <p class="mb-2 text-xs text-slate-600">気になる観光地をクリックして選択してください。複数選択でき、もう一度クリックすると解除できます。</p>
-          <div class="mb-3 space-y-0.5 text-[11px] text-slate-600 bg-white/70 rounded-lg px-3 py-2 border border-slate-200/70">
-            <p><strong>対象エリア：</strong>${plannerPrefectures.map(escapeHtml).join("・") || "該当する行き先がありません"}</p>
-            <p><strong>絞り込みテーマ（Q3）：</strong>${themeFilterLabel}</p>
-          </div>
-          ${filteredPlaces.length > 0
-            ? `<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">${optionsHtml}</div>`
-            : `<div class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-xs sm:text-sm font-medium text-slate-600">${emptyMessage}</div>`
-          }
-          <div class="mt-4 rounded-xl border border-slate-200 bg-white p-3">
-            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <strong class="text-xs text-slate-800">ピックアップした場所</strong>
-              ${selected.length ? `<button type="button" onclick="clearDestinations(${ticket.id})" class="text-[11px] font-medium text-slate-500 underline hover:text-rose-600 cursor-pointer">すべて解除</button>` : ''}
-            </div>
-            <div class="flex flex-wrap gap-2">${selectedHtml}</div>
-          </div>
-        </section>`;
+      // Q3: 11テーマ（複数選択OR）
+      const styleContainer = document.getElementById("filter-style");
+      if (styleContainer) {
+        styleContainer.innerHTML = filterOptions.style
+          .map((theme) => {
+            const isSelected = currentFilters.style.includes(theme);
+            return `
+              <button
+                type="button"
+                onclick="toggleStyleFilter('${theme}')"
+                class="text-xs px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
+                  isSelected ? "pill-selected" : "pill-unselected"
+                }"
+              >
+                ${escapeHtml(theme)}
+              </button>
+            `;
+          })
+          .join("");
+      }
     }
 
-    // ==========================================
-    // 初期化・スクロール制御
-    // ==========================================
-    window.addEventListener("DOMContentLoaded", () => {
-      try {
-        initAutoColorTheme();
-
-        const todayISO = getTodayISO();
-        const dateInput = document.getElementById("start-date-input");
-        if (dateInput) {
-          dateInput.value = todayISO;
-        }
-        currentFilters.startDate = todayISO;
-        currentFilters.duration = 1;
-
-        renderFilterButtons();
-        handleDateOrDurationChange();
-        handleScroll();
-      } catch (err) {
-        console.error("初期化エラー:", err);
-      }
-    });
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    function handleScroll() {
-      const btn = document.getElementById("scroll-top-floating-btn");
-      if (!btn) return;
-      if (window.scrollY > 300) {
-        btn.classList.remove("hidden");
+    function toggleAreaFilter(pref) {
+      const idx = currentFilters.area.indexOf(pref);
+      if (idx >= 0) {
+        currentFilters.area.splice(idx, 1);
       } else {
-        btn.classList.add("hidden");
+        currentFilters.area.push(pref);
+      }
+      renderFilterPills();
+      runDiagnosis();
+    }
+
+    function selectDurationFilter(val) {
+      currentFilters.duration = val;
+      renderFilterPills();
+      runDiagnosis();
+    }
+
+    function toggleStyleFilter(theme) {
+      const idx = currentFilters.style.indexOf(theme);
+      if (idx >= 0) {
+        currentFilters.style.splice(idx, 1);
+      } else {
+        currentFilters.style.push(theme);
+      }
+      renderFilterPills();
+      runDiagnosis();
+    }
+
+    function handleDateOrDurationChange() {
+      const dateInput = document.getElementById("start-date-input");
+      if (dateInput) {
+        currentFilters.startDate = dateInput.value;
+      }
+      runDiagnosis();
+    }
+
+    function resetFilters() {
+      currentFilters.area = [];
+      currentFilters.startDate = getTodayDateString();
+      currentFilters.duration = "any";
+      currentFilters.style = [];
+
+      const dateInput = document.getElementById("start-date-input");
+      if (dateInput) dateInput.value = currentFilters.startDate;
+
+      const excludedToggle = document.getElementById("show-excluded-toggle");
+      if (excludedToggle) excludedToggle.checked = false;
+
+      renderFilterPills();
+      runDiagnosis();
+      showToast("検索条件をリセットしました");
+    }
+
+    function scrollToResults() {
+      const el = document.getElementById("results-section");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
@@ -1643,111 +1412,33 @@
     }
 
     // ==========================================
-    // フィルターUIの描画と操作（Q1・Q3は複数選択対応）
+    // 7. 診断ロジック＆厳密な並び順優先度（1 → 2 → 3 → 4 → 5）
+    // 第1優先：利用条件の適合（日程・曜日・日数条件に合う切符を最優先）
+    // 第2優先：対象都道府県の少なさ（1県のみ ＞ 2県 ＞ … ＞ 8都県）
+    // 第3優先：特定日・期間限定切符の優先（9月のサンキュー♥ちばフリーパスや土日祝限定切符を通年より先頭へ）
+    // 第4優先：有効期間の短さ（durationSortValue: 1 → 1.5 → 2 → 4 の昇順）
+    // 第5優先：切符ID順（id 昇順）
     // ==========================================
-    function renderFilterButtons() {
-      Object.keys(filterOptions).forEach((key) => {
-        const container = document.getElementById(`filter-${key}`);
-        if (!container) return;
-        container.innerHTML = "";
-
-        if (key === "area" || key === "style") {
-          const noneBtn = document.createElement("button");
-          noneBtn.type = "button";
-          noneBtn.textContent = "指定なし（すべて）";
-          const noneSelected = currentFilters[key].length === 0;
-          noneBtn.className = `px-3.5 py-1.5 rounded-full border text-xs sm:text-sm transition-all cursor-pointer ${
-            noneSelected ? "pill-selected" : "pill-unselected"
-          }`;
-          noneBtn.setAttribute("aria-pressed", String(noneSelected));
-          noneBtn.onclick = () => {
-            currentFilters[key] = [];
-            renderFilterButtons();
-            runDiagnosis();
-          };
-          container.appendChild(noneBtn);
-
-          filterOptions[key].forEach((option) => {
-            const isSelected = currentFilters[key].includes(option);
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.textContent = `${isSelected ? "✓ " : ""}${option}`;
-            btn.className = `px-3.5 py-1.5 rounded-full border text-xs sm:text-sm transition-all cursor-pointer ${
-              isSelected ? "pill-selected" : "pill-unselected"
-            }`;
-            btn.setAttribute("aria-pressed", String(isSelected));
-            btn.onclick = () => {
-              if (isSelected) {
-                currentFilters[key] = currentFilters[key].filter((item) => item !== option);
-              } else {
-                currentFilters[key] = [...currentFilters[key], option];
-              }
-              renderFilterButtons();
-              runDiagnosis();
-            };
-            container.appendChild(btn);
-          });
-          return;
-        }
-
-        filterOptions[key].forEach((option) => {
-          const isSelected = currentFilters[key] === option;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = option;
-          btn.className = `px-3.5 py-1.5 rounded-full border text-xs sm:text-sm transition-all cursor-pointer ${
-            isSelected ? "pill-selected" : "pill-unselected"
-          }`;
-          btn.onclick = () => {
-            currentFilters[key] = option;
-            renderFilterButtons();
-            runDiagnosis();
-          };
-          container.appendChild(btn);
-        });
-      });
+    function isSpecialDayOrSeasonalTicket(ticket) {
+      return ["seasonal", "weekend_only", "weekend_or_designated", "jr_central_holiday", "weekday_only"].includes(
+        ticket.dayCondition
+      );
     }
 
-    function handleDateOrDurationChange() {
-      const dateInput = document.getElementById("start-date-input");
-      const durationSelect = document.getElementById("duration-select");
-      const startDate = dateInput ? dateInput.value : "";
-      const duration = durationSelect ? Number(durationSelect.value) : 1;
-      currentFilters.startDate = startDate;
-      currentFilters.duration = duration;
-
-      runDiagnosis();
-    }
-
-    function resetFilters() {
-      const todayISO = getTodayISO();
-      const dateInput = document.getElementById("start-date-input");
-      const durationSelect = document.getElementById("duration-select");
-      const excludedToggle = document.getElementById("show-excluded-toggle");
-      if (dateInput) dateInput.value = todayISO;
-      if (durationSelect) durationSelect.value = "1";
-      if (excludedToggle) excludedToggle.checked = false;
-
-      currentFilters = {
-        area: [],
-        startDate: todayISO,
-        duration: 1,
-        style: [],
-        level: "すべて"
+    function getPrefectureBadgeClass(pref) {
+      const map = {
+        "東京都": "bg-sky-50 text-sky-800 border-sky-200",
+        "神奈川県": "bg-blue-50 text-blue-800 border-blue-200",
+        "千葉県": "bg-amber-50 text-amber-800 border-amber-200",
+        "埼玉県": "bg-emerald-50 text-emerald-800 border-emerald-200",
+        "茨城県": "bg-teal-50 text-teal-800 border-teal-200",
+        "栃木県": "bg-orange-50 text-orange-800 border-orange-200",
+        "群馬県": "bg-purple-50 text-purple-800 border-purple-200",
+        "山梨県": "bg-indigo-50 text-indigo-800 border-indigo-200"
       };
-
-      renderFilterButtons();
-      handleDateOrDurationChange();
-      showToast("条件をリセットしました");
+      return map[pref] || "bg-slate-100 text-slate-700 border-slate-200";
     }
 
-    function scrollToResults() {
-      document.getElementById("results-section").scrollIntoView({ behavior: "smooth" });
-    }
-
-    // ==========================================
-    // 診断ロジック＆マッチングスコア計算
-    // ==========================================
     function runDiagnosis() {
       const container = document.getElementById("ticket-cards-container");
       const countBtn = document.getElementById("result-count-btn");
@@ -1757,86 +1448,90 @@
 
       const schedule = analyzeSchedule(currentFilters.startDate, currentFilters.duration);
 
-      let activeCriteriaCount = 0;
-      if (currentFilters.area.length > 0) activeCriteriaCount++;
-      activeCriteriaCount++;
-      if (currentFilters.style.length > 0) activeCriteriaCount++;
-      if (currentFilters.level !== "すべて") activeCriteriaCount++;
-
       const evaluatedTickets = ticketsData.map((ticket) => {
-        let matchedCount = 0;
         let areaMismatch = false;
-        let dateExcludedReason = null;
+        let themeMismatch = false;
+        let conditionExcludedReason = null;
 
+        // 1. 日程・曜日・期間条件の判定
         if (schedule.valid) {
           if (!isWithinTicketPeriod(ticket, currentFilters.startDate, currentFilters.duration)) {
-            const periods = ticket.dynamicSeasonSchedule ? getSanqChibaSchedule().periods : (ticket.availablePeriods || []);
-            dateExcludedReason = `利用期間外です。利用可能期間：${periods.map((p) => `${p.start}〜${p.end}`).join("・")}`;
+            const periods = ticket.dynamicSeasonSchedule
+              ? getSanqChibaSchedule(currentFilters.startDate).periods
+              : ticket.availablePeriods || [];
+            conditionExcludedReason = `利用期間外です。利用可能期間：${periods.map((p) => `${p.start}〜${p.end}`).join("・")}`;
           } else if (ticket.dayCondition === "weekend_only" && schedule.hasWeekday) {
-            dateExcludedReason = "選択した日程に「平日」が含まれているため、土日祝・特定日限定のこの切符は利用できません。";
+            conditionExcludedReason = "選択した日程に「平日」が含まれているため、土日祝・特定日限定のこの切符は利用できません。";
           } else if (ticket.dayCondition === "jr_central_holiday" && !isJrCentralHolidayPassValid(currentFilters.startDate, currentFilters.duration)) {
-            dateExcludedReason = "選択した日程に利用対象外の日（平日・12/29など）が含まれているため、土休日および年末年始（12/30〜1/3）限定のこの切符は利用できません。";
+            conditionExcludedReason = "選択した日程に利用対象外の日が含まれているため、土休日および年末年始（12/30〜1/3）限定のこの切符は利用できません。";
           } else if (ticket.dayCondition === "weekend_or_designated" && !isHolidayOdekakePassValid(currentFilters.startDate, currentFilters.duration)) {
-            dateExcludedReason = `${ticket.name}は土休日および指定期間（年末年始・長期休み等）に利用できます。`;
+            conditionExcludedReason = `${ticket.name}は土休日および指定期間（年末年始・GW・夏休み等）に利用できます。`;
           } else if (ticket.dayCondition === "weekday_only" && schedule.hasWeekendOrHoliday) {
-            dateExcludedReason = "選択した日程に「土日祝」が含まれているため、平日限定のこの切符は利用できません。";
+            conditionExcludedReason = "選択した日程に「土日祝」が含まれているため、平日限定のこの切符は利用できません。";
           }
         }
 
+        // 2. Q2：フリー切符を使いたい日数との適合判定（1.5は1日だけ・連続2日間の両方で適合）
+        if (!conditionExcludedReason) {
+          const durationReason = getDurationMismatchReason(ticket, currentFilters.duration);
+          if (durationReason) {
+            conditionExcludedReason = durationReason;
+          }
+        }
+
+        // 3. Q1：都道府県（選択した県をすべて含む）
         if (currentFilters.area.length > 0) {
           const includesAllSelectedAreas = currentFilters.area.every((area) => ticket.prefectures.includes(area));
-          if (includesAllSelectedAreas) {
-            matchedCount++;
-          } else {
+          if (!includesAllSelectedAreas) {
             areaMismatch = true;
           }
         }
 
-        const fitDurations = ticket.fitDurations || [1];
-        if (fitDurations.includes(currentFilters.duration)) {
-          matchedCount++;
-        }
-
-        // Q3：複数選択（OR判定）で1つ以上一致すればマッチ達成＋一致テーマ数も算出
-        let matchedThemeCount = 0;
+        // 4. Q3：旅のテーマ・気分（複数選択時はOR条件で1つ以上一致）
         if (currentFilters.style.length > 0) {
-          matchedThemeCount = currentFilters.style.filter((theme) => ticket.style.includes(theme)).length;
-          if (matchedThemeCount > 0) {
-            matchedCount++;
+          const hasAnySelectedTheme = currentFilters.style.some((theme) => ticket.style.includes(theme));
+          if (!hasAnySelectedTheme) {
+            themeMismatch = true;
           }
         }
 
-        if (currentFilters.level !== "すべて" && ticket.level === currentFilters.level) {
-          matchedCount++;
-        }
-
-        const matchPercent = Math.round((matchedCount / activeCriteriaCount) * 100);
-
         return {
           ...ticket,
-          matchedCount,
-          matchedThemeCount,
-          matchPercent,
           areaMismatch,
-          dateExcludedReason
+          themeMismatch,
+          conditionExcludedReason
         };
       });
 
       const filtered = evaluatedTickets.filter((t) => {
-        if (t.areaMismatch) return false;
-        if (t.dateExcludedReason && !showExcluded) return false;
+        if (t.areaMismatch || t.themeMismatch) return false;
+        if (t.conditionExcludedReason && !showExcluded) return false;
         return true;
       });
 
+      // 厳密な並び順ソート（1 → 2 → 3 → 4 → 5）
       filtered.sort((a, b) => {
-        const aExcluded = a.dateExcludedReason ? 1 : 0;
-        const bExcluded = b.dateExcludedReason ? 1 : 0;
+        // 1. 利用条件の適合（適合＝0、対象外＝1）
+        const aExcluded = a.conditionExcludedReason ? 1 : 0;
+        const bExcluded = b.conditionExcludedReason ? 1 : 0;
         if (aExcluded !== bExcluded) return aExcluded - bExcluded;
-        if (b.matchPercent !== a.matchPercent) return b.matchPercent - a.matchPercent;
-        if (b.matchedThemeCount !== a.matchedThemeCount) return b.matchedThemeCount - a.matchedThemeCount;
+
+        // 2. 対象都道府県の少なさ（1県のみ ＞ 2県 ＞ … ＞ 8都県）
         if (a.prefectures.length !== b.prefectures.length) {
           return a.prefectures.length - b.prefectures.length;
         }
+
+        // 3. 特定日・期間限定切符の優先（限定系＝0、通年毎日＝1）
+        const aSpecial = isSpecialDayOrSeasonalTicket(a) ? 0 : 1;
+        const bSpecial = isSpecialDayOrSeasonalTicket(b) ? 0 : 1;
+        if (aSpecial !== bSpecial) return aSpecial - bSpecial;
+
+        // 4. 有効期間の短さ（durationSortValue: 1 → 1.5 → 2 → 3 → 4 の昇順）
+        const aDur = typeof a.durationSortValue === "number" ? a.durationSortValue : 99;
+        const bDur = typeof b.durationSortValue === "number" ? b.durationSortValue : 99;
+        if (aDur !== bDur) return aDur - bDur;
+
+        // 5. 切符ID順（id 昇順）
         return a.id - b.id;
       });
 
@@ -1847,12 +1542,10 @@
         container.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3 shadow-xs">
             <div class="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
+              <i class="fa-regular fa-face-thinking text-xl"></i>
             </div>
             <h4 class="font-bold text-slate-800">条件にぴったりの切符が見つかりませんでした</h4>
-            <p class="text-xs sm:text-sm text-slate-500">「日程条件に合わない切符も参考として表示する」にチェックを入れるか、条件をリセットしてみてください。</p>
+            <p class="text-xs sm:text-sm text-slate-500">「日程・日数条件に合わない切符も参考表示する」にチェックを入れるか、条件をリセットしてみてください。</p>
             <button type="button" onclick="resetFilters()" class="mt-2 theme-btn-primary text-xs font-bold px-5 py-2.5 rounded-xl cursor-pointer">
               すべての条件をリセット
             </button>
@@ -1863,16 +1556,11 @@
 
       container.innerHTML = filtered
         .map((ticket) => {
-          const isExcluded = Boolean(ticket.dateExcludedReason);
+          const isExcluded = Boolean(ticket.conditionExcludedReason);
 
-          let matchBadgeHtml = "";
-          if (isExcluded) {
-            matchBadgeHtml = `<span class="bg-slate-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">日程条件対象外</span>`;
-          } else if (ticket.matchPercent === 100) {
-            matchBadgeHtml = `<span class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-bold px-3 py-0.5 rounded-full shadow-2xs flex items-center gap-1">★ マッチ度 100%</span>`;
-          } else {
-            matchBadgeHtml = `<span class="theme-badge-primary text-xs font-bold px-2.5 py-0.5 rounded-full">マッチ度 ${ticket.matchPercent}%</span>`;
-          }
+          const excludedStatusBadgeHtml = isExcluded
+            ? `<span class="bg-slate-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-md">条件対象外（参考）</span>`
+            : "";
 
           const dayCondBadge = getDayConditionBadgeHtml(ticket.dayCondition);
 
@@ -1891,16 +1579,14 @@
           const excludedBannerHtml = isExcluded
             ? `
               <div class="bg-rose-50 border-b border-rose-200 px-5 py-2.5 flex items-center gap-2 text-xs sm:text-sm text-rose-800 font-medium">
-                <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>${escapeHtml(ticket.dateExcludedReason)}</span>
+                <i class="fa-solid fa-circle-exclamation text-rose-600 shrink-0"></i>
+                <span>${escapeHtml(ticket.conditionExcludedReason)}</span>
               </div>
             `
             : "";
 
           const seasonBadgeText = ticket.dynamicSeasonSchedule
-            ? getSanqChibaSchedule().badgeText
+            ? getSanqChibaSchedule(currentFilters.startDate).badgeText
             : ticket.seasonBadgeText;
 
           const seasonBadgeHtml = seasonBadgeText
@@ -1911,26 +1597,20 @@
 
           return `
             <article class="bg-white rounded-2xl shadow-sm border ${
-              isExcluded
-                ? "border-slate-300 opacity-85"
-                : ticket.matchPercent === 100
-                ? "border-emerald-300 ring-2 ring-emerald-500/10"
-                : "border-slate-200/90"
+              isExcluded ? "border-slate-300 opacity-85" : "border-slate-200/90"
             } overflow-hidden transition-all hover:shadow-md animate-fade-in">
 
               <div class="theme-card-top-bar"></div>
               ${excludedBannerHtml}
 
               <div class="p-5 sm:p-6 pb-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    ${matchBadgeHtml}
-                    ${prefBadgesHtml}
-                    ${dayCondBadge}
-                    <span class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.validDurationLabel)}</span>
-                    ${seasonBadgeHtml}
-                    <span class="border ${levelBadgeClass} text-xs font-semibold px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.level)}</span>
-                  </div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                  ${excludedStatusBadgeHtml}
+                  ${dayCondBadge}
+                  <span class="bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.validDurationLabel)}</span>
+                  <span class="border ${levelBadgeClass} text-xs font-bold px-2.5 py-0.5 rounded-md">${escapeHtml(ticket.level)}</span>
+                  ${prefBadgesHtml}
+                  ${seasonBadgeHtml}
                 </div>
 
                 <div class="mt-2">
@@ -1939,10 +1619,8 @@
                   </h4>
                 </div>
 
-                <div class="mt-2.5 flex items-start sm:items-center gap-1.5 text-xs sm:text-sm text-slate-700 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80">
-                  <svg class="w-4 h-4 theme-icon-color shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-8 4h8m-6 4h4M7 3h10a2 2 0 012 2v11a3 3 0 01-3 3H8a3 3 0 01-3-3V5a2 2 0 012-2zm1 16l-2 2m10-2l2 2"></path>
-                  </svg>
+                <div class="mt-2.5 flex items-start sm:items-center gap-2 text-xs sm:text-sm text-slate-700 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80">
+                  <i class="fa-solid fa-train-subway theme-icon-color shrink-0 mt-0.5 sm:mt-0"></i>
                   <span><strong class="text-slate-900">利用可能路線：</strong>${escapeHtml(ticket.railways)}</span>
                 </div>
 
@@ -1955,38 +1633,36 @@
                   <div class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed whitespace-pre-line">
                     ${formattedPriceHtml}
                   </div>
-                  ${ticket.fareVariants ? `
+                  ${
+                    ticket.fareVariants
+                      ? `
                     <p class="mt-1.5 text-[11px] text-slate-600">※発駅・券種・利用条件によって変わる場合があります。詳細を開いて確認できます。</p>
                     <button type="button" onclick="toggleFareDetails(${ticket.id})" aria-expanded="${activeFareDetailsTicketId === ticket.id}" class="mt-2.5 w-full rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 p-3 text-left flex items-center justify-between gap-3 transition-colors shadow-2xs cursor-pointer">
                       <span><strong class="block text-sm theme-icon-color">券種・料金を詳しく確認</strong><span class="block text-xs text-slate-500 mt-0.5">発駅を入力・候補から選択して料金を確認できます</span></span>
-                      <span class="text-lg font-bold theme-icon-color">${activeFareDetailsTicketId === ticket.id ? '−' : '＋'}</span>
+                      <span class="text-lg font-bold theme-icon-color">${activeFareDetailsTicketId === ticket.id ? "−" : "＋"}</span>
                     </button>
                     ${renderFareDetails(ticket)}
-                  ` : ""}
+                  `
+                      : ""
+                  }
                 </div>
 
                 <div class="flex flex-wrap gap-1.5 mt-3">
                   ${ticket.style
-                    .map(
-                      (s) => {
-                        const isMatchedTheme = currentFilters.style.includes(s);
-                        return `<span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${
-                          isMatchedTheme
-                            ? "theme-soft-box border font-bold"
-                            : "text-slate-600 bg-slate-100"
-                        }"># ${escapeHtml(s)}</span>`;
-                      }
-                    )
+                    .map((s) => {
+                      const isMatchedTheme = currentFilters.style.includes(s);
+                      return `<span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${
+                        isMatchedTheme ? "theme-soft-box border font-bold" : "text-slate-600 bg-slate-100"
+                      }"># ${escapeHtml(s)}</span>`;
+                    })
                     .join("")}
                 </div>
               </div>
 
               <div class="px-5 sm:px-6 pb-5 sm:pb-6 space-y-3">
-                <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5">
+                <div class="bg-emerald-50/85 border border-emerald-200 rounded-xl p-3.5">
                   <div class="flex items-center gap-1.5 text-emerald-800 font-bold text-xs sm:text-sm mb-1">
-                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
+                    <i class="fa-solid fa-circle-check text-emerald-600 shrink-0"></i>
                     初心者安心ポイント
                   </div>
                   <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -1996,9 +1672,7 @@
 
                 <div class="bg-amber-50/90 border border-amber-300/80 rounded-xl p-3.5">
                   <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs sm:text-sm mb-1">
-                    <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                    </svg>
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 shrink-0"></i>
                     ここだけ注意！（罠の回避）
                   </div>
                   <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
@@ -2007,7 +1681,14 @@
                 </div>
 
                 <button type="button" onclick="toggleModelPlanner(${ticket.id})" aria-expanded="${activePlannerTicketId === ticket.id}" class="w-full rounded-xl border theme-soft-box hover:opacity-95 p-3.5 text-left transition-all flex items-center justify-between gap-3 cursor-pointer">
-                  <span><strong class="block text-sm">${activePlannerTicketId === ticket.id ? '行きたい場所の選択を閉じる' : '行きたい場所をピックアップ'}</strong><span class="block text-xs opacity-80 mt-0.5">${currentFilters.style.length > 0 ? 'Q3で選択中のテーマに合う観光スポットを表示します' : '気になる観光スポットを複数選択して保存できます'}</span></span><span class="text-xl font-bold">${activePlannerTicketId === ticket.id ? '−' : '＋'}</span>
+                  <span>
+                    <strong class="block text-sm flex items-center gap-1.5">
+                      <i class="fa-solid fa-map-location-dot"></i>
+                      <span>${activePlannerTicketId === ticket.id ? "行きたい場所の選択を閉じる" : "行きたい場所をピックアップ"}</span>
+                    </strong>
+                    <span class="block text-xs opacity-80 mt-0.5">Q3で選んだテーマに合う観光スポットを表示・メモ保存できます</span>
+                  </span>
+                  <span class="text-xl font-bold">${activePlannerTicketId === ticket.id ? "−" : "＋"}</span>
                 </button>
               </div>
               ${renderModelPlanner(ticket)}
@@ -2017,7 +1698,163 @@
         .join("");
     }
 
-    // 券種・発駅別料金の詳細表示状態
+    // ==========================================
+    // 8. 行きたい場所ピックアップ＆旅メモコピー機能
+    // ==========================================
+    let activePlannerTicketId = null;
+    const selectedSpotsByTicket = {};
+
+    function toggleModelPlanner(ticketId) {
+      activePlannerTicketId = activePlannerTicketId === ticketId ? null : ticketId;
+      runDiagnosis();
+    }
+
+    function toggleSpotSelection(ticketId, spotName) {
+      if (!selectedSpotsByTicket[ticketId]) {
+        selectedSpotsByTicket[ticketId] = [];
+      }
+      const list = selectedSpotsByTicket[ticketId];
+      const idx = list.indexOf(spotName);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.push(spotName);
+      }
+      runDiagnosis();
+    }
+
+    function getRecommendedSpotsForTicket(ticket) {
+      const targetPrefs =
+        currentFilters.area.length > 0
+          ? ticket.prefectures.filter((p) => currentFilters.area.includes(p))
+          : ticket.prefectures;
+
+      const activeThemes = currentFilters.style.length > 0 ? currentFilters.style : ticket.style;
+
+      const results = [];
+      targetPrefs.forEach((pref) => {
+        const list = spotsByPrefecture[pref] || [];
+        list.forEach((spot) => {
+          if (activeThemes.includes(spot.theme)) {
+            results.push({ ...spot, pref });
+          }
+        });
+      });
+
+      return results.slice(0, 12);
+    }
+
+    function copyTripPlanMemo(ticketId) {
+      const ticket = ticketsData.find((t) => t.id === ticketId);
+      if (!ticket) return;
+
+      const picked = selectedSpotsByTicket[ticketId] || [];
+      const lines = [
+        `【フリー切符旅メモ】${ticket.name}`,
+        `・利用路線：${ticket.railways}`,
+        `・有効期間：${ticket.validDurationLabel}`,
+        `・料金目安：${ticket.price.replace(/\n/g, " / ")}`
+      ];
+
+      if (picked.length > 0) {
+        lines.push(`・行きたい場所リスト：`);
+        picked.forEach((s, i) => lines.push(`  ${i + 1}. ${s}`));
+      } else {
+        lines.push(`・モデルコース例：${ticket.model_course}`);
+      }
+
+      const text = lines.join("\n");
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("旅メモをクリップボードにコピーしました！");
+      } catch (e) {
+        showToast("コピーに失敗しました");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function renderModelPlanner(ticket) {
+      if (activePlannerTicketId !== ticket.id) return "";
+
+      const spots = getRecommendedSpotsForTicket(ticket);
+      const picked = selectedSpotsByTicket[ticket.id] || [];
+
+      const spotsHtml =
+        spots.length > 0
+          ? spots
+              .map((spot) => {
+                const isChecked = picked.includes(spot.name);
+                return `
+                  <button
+                    type="button"
+                    onclick="toggleSpotSelection(${ticket.id}, '${escapeHtml(spot.name)}')"
+                    class="w-full text-left p-3 rounded-xl border transition-all flex items-start justify-between gap-2.5 cursor-pointer ${
+                      isChecked
+                        ? "theme-soft-box font-semibold shadow-2xs"
+                        : "bg-white border-slate-200 hover:bg-slate-50"
+                    }"
+                  >
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200/80 text-slate-700">${escapeHtml(spot.pref)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded theme-soft-box border">${escapeHtml(spot.theme)}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(spot.name)}</p>
+                      <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(spot.note)}（${escapeHtml(spot.access)}）</p>
+                    </div>
+                    <span class="shrink-0 mt-1 text-base ${isChecked ? "theme-icon-color" : "text-slate-300"}">
+                      <i class="fa-solid ${isChecked ? "fa-square-check" : "fa-square"}"></i>
+                    </span>
+                  </button>
+                `;
+              })
+              .join("")
+          : `<p class="text-xs text-slate-500 bg-white p-3 rounded-xl border border-slate-200">該当エリアのスポット候補を表示中です。</p>`;
+
+      return `
+        <div class="border-t border-slate-200 bg-slate-50/90 p-5 sm:p-6 space-y-4 animate-fade-in">
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="text-xs font-bold theme-icon-color mb-1 flex items-center gap-1.5">
+              <i class="fa-solid fa-route"></i>
+              <span>王道モデルコース例</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(ticket.model_course)}</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h5 class="text-xs sm:text-sm font-bold text-slate-800">
+                テーマに合う周辺スポット（クリックで選択：${picked.length}件選択中）
+              </h5>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${spotsHtml}
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="copyTripPlanMemo(${ticket.id})"
+              class="theme-btn-primary text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>選んだスポットと切符情報をコピー</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 9. 券種・発駅別料金の詳細表示
+    // ==========================================
     let activeFareDetailsTicketId = null;
     const selectedFareVariantByTicket = {};
     const selectedFareStationByTicket = {};
@@ -2051,42 +1888,72 @@
       const stations = ticket.fareStations || [];
       const selectedStation = selectedFareStationByTicket[ticket.id] || "";
       const showList = Boolean(fareListVisibleByTicket[ticket.id]);
-      const variantButtons = variants.map((v) => `
-        <button type="button" onclick="selectFareVariant(${ticket.id}, '${escapeHtml(v.id)}')" class="rounded-xl border px-3 py-3 text-left transition-colors cursor-pointer ${v.id === selected.id ? 'theme-soft-box font-semibold shadow-2xs' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+
+      const variantButtons = variants
+        .map(
+          (v) => `
+        <button type="button" onclick="selectFareVariant(${ticket.id}, '${escapeHtml(v.id)}')" class="rounded-xl border px-3 py-3 text-left transition-colors cursor-pointer ${
+            v.id === selected.id ? "theme-soft-box font-semibold shadow-2xs" : "border-slate-200 bg-white hover:bg-slate-50"
+          }">
           <span class="block text-sm font-bold text-slate-900">${escapeHtml(v.name)}</span>
-          <span class="block text-xs text-slate-500 mt-1">${escapeHtml(v.summary || '')}</span>
+          <span class="block text-xs text-slate-500 mt-1">${escapeHtml(v.summary || "")}</span>
         </button>
-      `).join("");
+      `
+        )
+        .join("");
+
       const stationControl = `
         <label class="block text-xs font-bold text-slate-800 mb-1" for="fare-station-${ticket.id}">料金計算上の発駅</label>
         <input id="fare-station-${ticket.id}" type="text" list="fare-stations-${ticket.id}" value="${escapeHtml(selectedStation)}" onchange="selectFareStation(${ticket.id}, this.value)" placeholder="駅名を入力、または候補から選択" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white text-sm" autocomplete="off" />
         <datalist id="fare-stations-${ticket.id}">${stations.map((st) => `<option value="${escapeHtml(st.name)}"></option>`).join("")}</datalist>
         <p class="mt-1 text-[11px] text-slate-500">発駅は料金を決める項目です。旅行の出発駅と同じである必要はありません。候補にない駅名も入力できます。</p>
       `;
+
       const stationPrice = stations.find((st) => st.name === selectedStation)?.prices?.[selected.id];
-      const pricePanel = stationPrice ? `
+      const pricePanel = stationPrice
+        ? `
         <div class="grid grid-cols-2 gap-3 mt-3">
           <div class="bg-white rounded-xl border border-slate-200 p-3"><p class="text-xs text-slate-500">大人</p><p class="text-lg font-bold text-slate-900">${escapeHtml(String(stationPrice.adult))}円</p></div>
           <div class="bg-white rounded-xl border border-slate-200 p-3"><p class="text-xs text-slate-500">小児</p><p class="text-lg font-bold text-slate-900">${escapeHtml(String(stationPrice.child))}円</p></div>
         </div>
-      ` : `
+      `
+        : `
         <div class="mt-3 rounded-xl border border-dashed border-slate-300 bg-white p-3 text-xs text-slate-500">この発駅・券種の料金データはまだ登録されていません。正式な料金を登録するとここに大人・小児料金が表示されます。</div>
       `;
-      const listHtml = showList ? (stations.length ? `
-        <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white"><table class="w-full text-xs text-left whitespace-nowrap"><thead class="bg-slate-100"><tr><th class="p-2">発駅</th>${variants.map((v) => `<th class="p-2" colspan="2">${escapeHtml(v.name)}</th>`).join('')}</tr><tr><th class="p-2"></th>${variants.map(() => '<th class="p-2">大人</th><th class="p-2">小児</th>').join('')}</tr></thead><tbody>${stations.map((st) => `<tr class="border-t border-slate-100"><td class="p-2 font-medium">${escapeHtml(st.name)}</td>${variants.map((v) => { const pr = st.prices?.[v.id]; return `<td class="p-2">${pr ? escapeHtml(String(pr.adult)) + '円' : '—'}</td><td class="p-2">${pr ? escapeHtml(String(pr.child)) + '円' : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
-      ` : `<p class="mt-3 text-xs text-slate-500">発駅別の料金データはまだ登録されていません。</p>`) : "";
-      const sourceHtml = ticket.fareSource ? `<p class="text-[11px] text-slate-500">料金出典：<a href="${ticket.fareSource}" target="_blank" rel="noopener noreferrer" class="theme-icon-color underline">公式サイトの料金情報を確認</a></p>` : '';
+
+      const listHtml = showList
+        ? stations.length
+          ? `
+        <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white"><table class="w-full text-xs text-left whitespace-nowrap"><thead class="bg-slate-100"><tr><th class="p-2">発駅</th>${variants.map((v) => `<th class="p-2" colspan="2">${escapeHtml(v.name)}</th>`).join("")}</tr><tr><th class="p-2"></th>${variants.map(() => '<th class="p-2">大人</th><th class="p-2">小児</th>').join("")}</tr></thead><tbody>${stations
+            .map(
+              (st) =>
+                `<tr class="border-t border-slate-100"><td class="p-2 font-medium">${escapeHtml(st.name)}</td>${variants
+                  .map((v) => {
+                    const pr = st.prices?.[v.id];
+                    return `<td class="p-2">${pr ? escapeHtml(String(pr.adult)) + "円" : "—"}</td><td class="p-2">${pr ? escapeHtml(String(pr.child)) + "円" : "—"}</td>`;
+                  })
+                  .join("")}</tr>`
+            )
+            .join("")}</tbody></table></div>
+      `
+          : `<p class="mt-3 text-xs text-slate-500">発駅別の料金データはまだ登録されていません。</p>`
+        : "";
+
+      const sourceHtml = ticket.fareSource
+        ? `<p class="text-[11px] text-slate-500">料金出典：<a href="${ticket.fareSource}" target="_blank" rel="noopener noreferrer" class="theme-icon-color underline">公式サイトの料金情報を確認</a></p>`
+        : "";
+
       return `
         <section class="mt-3 rounded-xl border border-slate-200 bg-white/95 p-4 space-y-3 text-left animate-fade-in">
           <div><h5 class="text-sm font-bold text-slate-800">券種を選択</h5><p class="text-xs text-slate-500 mt-1">料金だけでなく、利用できる範囲・特典も確認して選びましょう。</p></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${variantButtons}</div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
             <h6 class="text-sm font-bold text-slate-800">${escapeHtml(selected.name)}の内容</h6>
-            <div><p class="text-xs font-bold text-slate-500">利用できるエリア・区間</p><p class="text-xs sm:text-sm text-slate-700 mt-1">${escapeHtml(selected.area || '')}</p></div>
-            <div><p class="text-xs font-bold text-slate-500">特典・含まれるサービス</p><ul class="list-disc pl-5 mt-1 text-xs sm:text-sm text-slate-700">${(selected.benefits || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul></div>
+            <div><p class="text-xs font-bold text-slate-500">利用できるエリア・区間</p><p class="text-xs sm:text-sm text-slate-700 mt-1">${escapeHtml(selected.area || "")}</p></div>
+            <div><p class="text-xs font-bold text-slate-500">特典・含まれるサービス</p><ul class="list-disc pl-5 mt-1 text-xs sm:text-sm text-slate-700">${(selected.benefits || []).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul></div>
           </div>
           <div><h6 class="text-sm font-bold text-slate-800 mb-2">発駅別の料金</h6>${stationControl}${pricePanel}</div>
-          <button type="button" onclick="toggleFareList(${ticket.id})" class="text-xs font-bold theme-icon-color underline underline-offset-2 cursor-pointer">${showList ? '発駅別一覧を閉じる' : '発駅別料金を一覧で見る'}</button>
+          <button type="button" onclick="toggleFareList(${ticket.id})" class="text-xs font-bold theme-icon-color underline underline-offset-2 cursor-pointer">${showList ? "発駅別一覧を閉じる" : "発駅別料金を一覧で見る"}</button>
           ${listHtml}
           ${sourceHtml}
           <p class="text-[11px] leading-relaxed text-slate-500">※発駅は販売価格を決めるための条件です。旅行者が実際に乗車を始める駅を指定するものではありません。旅行の出発駅が発駅と異なる場合でも、利用条件を満たせば候補になります。購入前に公式の発売条件をご確認ください。</p>
@@ -2111,7 +1978,7 @@
     }
 
     // ==========================================
-    // ユーティリティ
+    // 10. ユーティリティ＆初期化
     // ==========================================
     function showToast(message) {
       const toast = document.getElementById("toast-message");
@@ -2134,6 +2001,26 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
     }
+
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("scroll-top-floating-btn");
+      if (!btn) return;
+      if (window.scrollY > 360) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const dateInput = document.getElementById("start-date-input");
+      if (dateInput) {
+        dateInput.value = currentFilters.startDate;
+      }
+      applyColorTheme("ocean");
+      renderFilterPills();
+      runDiagnosis();
+    });
   </script>
 </body>
 </html>
