@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
+<script type="text/javascript" nonce="990c326cd6764adb84c069e8c91" src="//injections.adguard.org?ts=1797603572546&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjA3MzUyM2E3NTdlMDdiZTIzMDAwNjYyZTk1ZGMxZjRiNzA3MzRlMzc2YmQzNGNhOTYSCxIHEP_EqILjGBgB%26filename%3Dfreepass_navi_v1.25-v2.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="990c326cd6764adb84c069e8c91" src="//injections.adguard.org?ts=1797603572546&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.CSWKew3FNgyQGFSbfD3tjA&amp;type=user-script"></script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -10,7 +10,7 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>フリー切符ナビ（関東1都6県＋山梨県対応版）</title>
+  <title>フリー切符ナビ（関東1都6県＋山梨・福島・宮城対応版）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -141,7 +141,7 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-4">
       <div class="flex items-center justify-between gap-2 min-w-0">
         <span class="bg-white/20 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full tracking-wide whitespace-nowrap shrink-0">
-          関東1都6県＋山梨県対応版
+          関東1都6県＋山梨・福島・宮城対応版
         </span>
         <span id="active-theme-label" class="text-white/95 text-[10px] sm:text-[11px] font-medium whitespace-nowrap truncate">
           テーマ：海と空
@@ -431,7 +431,7 @@
     // 2. フィルター選択肢・現在の状態（Q1〜Q3の3問構成）
     // ==========================================
     const filterOptions = {
-      area: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県", "山梨県"],
+      area: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県", "山梨県", "福島県", "宮城県"],
       duration: [
         { value: "any", label: "指定なし" },
         { value: "1", label: "1日だけ" },
@@ -604,6 +604,24 @@
       });
     }
 
+    function isSmallTravelHolidayPassValid(startDateStr, durationChoice) {
+      const dates = getTripDates(startDateStr, durationChoice);
+      if (dates.length === 0) return true;
+      return dates.every((dt) => {
+        const dow = dt.getDay();
+        if (dow === 0 || dow === 6 || isJapaneseHoliday(dt)) return true;
+        const m = dt.getMonth() + 1;
+        const d = dt.getDate();
+        if (m === 4 && d >= 29) return true;
+        if (m === 5 && d <= 5) return true;
+        if (m === 7 && d >= 20) return true;
+        if (m === 8) return true;
+        if (m === 12 && d >= 23) return true;
+        if (m === 1 && d <= 7) return true;
+        return false;
+      });
+    }
+
     // Q2日数適合判定（「1.5」は1日だけ・連続2日間の両方で適合）
     function matchesRequestedDuration(ticket, durationChoice) {
       if (durationChoice === "any") return true;
@@ -635,7 +653,7 @@
     }
 
     // ==========================================
-    // 4. マスターデータ（関東1都6県＋山梨県のフリー切符24件）
+    // 4. マスターデータ（関東1都6県＋山梨・福島・宮城のフリー切符31件）
     // durationSortValue: 1（1日・24時間）/ 1.5（1〜2日）/ 2（2日）/ 3（3日）/ 4（4日）
     // ==========================================
     const ticketsData = [
@@ -1214,11 +1232,132 @@
         good_point: "山梨県内のJR身延線（甲府〜十島間）全線に加え、静岡・神奈川方面の東海道線・御殿場線も1日乗り放題。特急券を買い足せば特急「ふじかわ」にも乗れます。",
         caution: "土休日および年末年始（12/30〜1/3）限定。JR東日本の中央本線（甲府〜大月・新宿方面）には乗車できません。",
         model_course: "09:00 甲府駅・武田神社 → 11:30 昇仙峡（路線バス別途） → 15:00 下部温泉・身延線車窓旅"
+      },
+      {
+        id: 25,
+        name: "会津ぐるっとカード",
+        railways: "JR東日本（会津エリア）・会津鉄道・磐梯東都バス・会津バス・まちなか周遊バス",
+        coveredLines: ["JR磐越西線（会津）", "JR只見線", "会津鉄道", "会津バス（市内・喜多方）", "磐梯東都バス"],
+        prefectures: ["福島県"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        durationSortValue: 2,
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "博物館・美術館めぐり"],
+        level: "慣れてきた人向け",
+        price: "大人 3,040円 小児 1,520円",
+        catchcopy: "会津若松・喜多方・大内宿・裏磐梯を2日間で巡る定番パス",
+        good_point: "JR線に加えて会津鉄道や路線バス・周遊バスまでカバー。引換券の期限など公式条件を確認のうえ使うと便利です。",
+        caution: "引換券の有効期限や対象外バス路線があるため、購入・利用前に公式案内をご確認ください。",
+        model_course: "1日目：会津若松・鶴ヶ城 → 七日町通り・酒蔵 → 湯野上温泉・大内宿 / 2日目：喜多方ラーメン → 猪苗代・五色沼"
+      },
+      {
+        id: 26,
+        name: "福島交通 飯坂線 1日フリーきっぷ",
+        railways: "福島交通（飯坂線全線：福島〜飯坂温泉）",
+        coveredLines: ["福島交通飯坂線"],
+        prefectures: ["福島県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        durationSortValue: 1,
+        style: ["温泉", "鉄道・乗り物体験", "花・季節の絶景"],
+        level: "超初心者向け",
+        price: "1,000円（家族等セット表記あり・券種要確認）",
+        catchcopy: "福島駅〜飯坂温泉駅が1日乗り降り自由のローカル線パス",
+        good_point: "飯坂温泉の共同浴場や街歩きと相性が良いローカル線フリーきっぷ。入浴券付きプランなど別券種も確認可能。",
+        caution: "セット券・対象人数条件や最新料金は発売窓口・公式サイトで必ずご確認ください。",
+        model_course: "福島駅 → 飯坂温泉駅 → 鯖湖湯・旧堀切邸 → 足湯めぐり → 福島駅"
+      },
+      {
+        id: 27,
+        name: "阿武隈急行（阿武急の日 フリー乗車券）",
+        railways: "阿武隈急行（福島〜槻木全線）",
+        coveredLines: ["阿武隈急行"],
+        prefectures: ["福島県", "宮城県"],
+        dayCondition: "specific_days",
+        validDurationLabel: "1日間有効",
+        durationSortValue: 1,
+        seasonBadgeText: "特定日限定（第1日曜・元日・鉄道の日など）",
+        style: ["鉄道・乗り物体験", "花・季節の絶景", "レトロ街歩き・歴史散策"],
+        level: "慣れてきた人向け",
+        price: "大人 600円 小児 300円",
+        catchcopy: "福島〜宮城を結ぶローカル線「阿武急」の特定日フリー券",
+        good_point: "ワンコイン台でローカル線の旅を楽しめる企画乗車券。桜シーズンや沿線散策と好相性。",
+        caution: "毎日利用できる切符ではありません。設定日（毎月第1日曜・元日・鉄道の日等）を事前確認してください。",
+        model_course: "福島駅 → 保原・梁川エリア → 角田・槻木方面へローカル線乗車"
+      },
+      {
+        id: 28,
+        name: "仙台まるごとパス",
+        railways: "JR東日本（仙台エリア）・仙台市地下鉄・仙台空港鉄道・阿武隈急行（槻木〜角田）・るーぷる仙台ほか",
+        coveredLines: ["JR東北本線（仙台）", "JR仙石線", "JR仙山線", "仙台市地下鉄", "仙台空港鉄道", "阿武隈急行", "るーぷる仙台"],
+        prefectures: ["宮城県"],
+        dayCondition: "daily",
+        validDurationLabel: "2日間有効",
+        durationSortValue: 2,
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "お土産・直売", "酒蔵・ワイナリー", "鉄道・乗り物体験", "レトロ街歩き・歴史散策", "自然・ハイキング", "花・季節の絶景", "博物館・美術館めぐり"],
+        level: "超初心者向け",
+        price: "大人 2,930円 小児 1,470円",
+        catchcopy: "仙台市内＋松島＋秋保・作並＋仙台空港まで2日間網羅",
+        good_point: "JR・地下鉄・空港アクセス線・観光バスまで1枚でカバーでき、初めての宮城旅行でもルートを組みやすいです。",
+        caution: "デジタル版は購入から使用開始操作までの期限条件があるため、事前に注意事項をご確認ください。",
+        model_course: "1日目：仙台駅・牛たん → るーぷる仙台で瑞鳳殿・仙台城跡 → 松島海岸 / 2日目：仙山線で宮城峡・作並温泉"
+      },
+      {
+        id: 29,
+        name: "仙台市地下鉄 一日乗車券",
+        railways: "仙台市地下鉄（南北線・東西線全線）",
+        coveredLines: ["仙台市地下鉄"],
+        prefectures: ["宮城県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        durationSortValue: 1,
+        style: ["グルメ", "お土産・直売", "博物館・美術館めぐり", "レトロ街歩き・歴史散策"],
+        level: "超初心者向け",
+        price: "全日用：大人 840円 小児 420円\n土日祝・年末年始用：大人 620円 小児 310円",
+        catchcopy: "仙台市内のグルメ・美術館・街歩きを地下鉄でテンポ良く周遊",
+        good_point: "土日祝・年末年始用の割引設定があり、仙台駅周辺のショッピングや国際センター・博物館めぐりに便利。",
+        caution: "JR線や「るーぷる仙台」バスには乗車できません。",
+        model_course: "仙台駅 → 勾当台公園・定禅寺通 → 国際センター（仙台市博物館） → 荒井・卸町エリア"
+      },
+      {
+        id: 30,
+        name: "るーぷる仙台 一日乗車券",
+        railways: "仙台市交通局（観光シティループバス るーぷる仙台）",
+        coveredLines: ["るーぷる仙台"],
+        prefectures: ["宮城県"],
+        dayCondition: "daily",
+        validDurationLabel: "1日間有効",
+        durationSortValue: 1,
+        style: ["寺社仏閣", "レトロ街歩き・歴史散策", "博物館・美術館めぐり"],
+        level: "超初心者向け",
+        price: "大人 700円 小児 350円（※改定案内・資料表記差あり要確認）",
+        catchcopy: "瑞鳳殿・仙台城跡・大崎八幡宮をぐるっと回る観光バス券",
+        good_point: "乗り換えに迷いやすい仙台の歴史スポットを循環バスで効率よく巡れます。",
+        caution: "運賃改定の案内と資料で表記差が確認されているため、購入前に最新の公式案内をご確認ください。",
+        model_course: "仙台駅前 → 瑞鳳殿 → 仙台城跡 → 仙台市博物館 → 大崎八幡宮 → 仙台駅前"
+      },
+      {
+        id: 31,
+        name: "小さな旅ホリデー・パス",
+        railways: "JR東日本（南東北・福島・宮城などのフリーエリア普通・快速列車）",
+        coveredLines: ["JR磐越西線（会津）", "JR只見線", "JR東北本線（仙台）", "JR仙石線", "JR仙山線"],
+        prefectures: ["福島県", "宮城県"],
+        dayCondition: "small_travel_holiday",
+        validDurationLabel: "1日間有効",
+        durationSortValue: 1,
+        seasonBadgeText: "土・休日／4/29〜5/5・7/20〜8/31・12/23〜1/7",
+        style: ["寺社仏閣", "グルメ", "温泉", "景色", "鉄道・乗り物体験", "自然・ハイキング", "花・季節の絶景"],
+        level: "慣れてきた人向け",
+        price: "大人 2,850円 小児 1,420円",
+        catchcopy: "南東北のJR普通・快速が1日乗り放題のホリデーパス",
+        good_point: "福島・宮城エリアのJR線を広めに移動したい土休日・大型連休に使いやすい1日券。",
+        caution: "フリーエリア外へ出る場合は別途運賃が必要。新幹線・特急は別途特急券等が必要です。",
+        model_course: "仙台駅 → 松島海岸・塩竈 → 福島方面へJR線で周遊"
       }
     ];
 
     // ==========================================
-    // 5. 観光スポットデータ（関東1都6県＋山梨県 × 11テーマ）
+    // 5. 観光スポットデータ（関東1都6県＋山梨・福島・宮城 × 11テーマ）
     // ==========================================
     const spotsByPrefecture = {
       "東京都": [
@@ -1312,6 +1451,34 @@
         { name: "富士山パノラマロープウェイ・遊覧船天晴", theme: "鉄道・乗り物体験", lines: ["河口湖・西湖・本栖湖周遊バス"], access: "河口湖周遊バス 遊覧船・ロープウェイ入口", note: "湖上と山頂から富士山を立体的に体感" },
         { name: "忍野八海・山中湖花の都公園", theme: "花・季節の絶景", lines: ["ふじっ湖号（忍野・山中湖）"], access: "ふじっ湖号バス停すぐ", note: "富士の湧水池と季節の花畑のコラボレーション" },
         { name: "久保田一竹美術館・河口湖美術館", theme: "博物館・美術館めぐり", lines: ["河口湖・西湖・本栖湖周遊バス"], access: "河口湖周遊バス停すぐ", note: "富士北麓の自然と調和した美術館群" }
+      ],
+      "福島県": [
+        { name: "鶴ヶ城（若松城）・七日町通り", theme: "レトロ街歩き・歴史散策", lines: ["JR磐越西線（会津）", "会津鉄道", "会津バス（市内・喜多方）"], access: "会津若松駅から周遊バス", note: "赤瓦の天守と大正ロマンの街並み" },
+        { name: "喜多方ラーメン食べ歩き", theme: "グルメ", lines: ["JR磐越西線（会津）", "会津バス（市内・喜多方）"], access: "喜多方駅徒歩圏", note: "朝から楽しめる日本三大ラーメンの街" },
+        { name: "大内宿（茅葺き屋根の宿場町）", theme: "レトロ街歩き・歴史散策", lines: ["会津鉄道"], access: "湯野上温泉駅からバス", note: "名物ねぎそばと江戸時代の宿場風景" },
+        { name: "飯坂温泉（鯖湖湯・旧堀切邸）", theme: "温泉", lines: ["福島交通飯坂線"], access: "飯坂温泉駅徒歩圏", note: "歴史ある共同浴場と足湯めぐり" },
+        { name: "五色沼湖沼群（裏磐梯）", theme: "自然・ハイキング", lines: ["磐梯東都バス"], access: "猪苗代駅からバス", note: "エメラルドグリーンの神秘的な沼めぐり" },
+        { name: "塔のへつり・芦ノ牧温泉", theme: "景色", lines: ["会津鉄道"], access: "塔のへつり駅・芦ノ牧温泉駅", note: "奇岩の渓谷美と温泉" },
+        { name: "末廣酒造（嘉永蔵）・ほまれ酒造", theme: "酒蔵・ワイナリー", lines: ["JR磐越西線（会津）", "会津バス（市内・喜多方）"], access: "会津若松・喜多方", note: "酒蔵見学と会津地酒の試飲体験" },
+        { name: "野口英世記念館・猪苗代湖", theme: "博物館・美術館めぐり", lines: ["JR磐越西線（会津）", "磐梯東都バス"], access: "猪苗代駅からバス", note: "偉人の生涯展示と湖畔散策" },
+        { name: "JR只見線（第一只見川橋梁ビューポイント）", theme: "鉄道・乗り物体験", lines: ["JR只見線", "会津鉄道"], access: "会津川口・会津宮下方面", note: "絶景ローカル線の象徴" },
+        { name: "花見山公園", theme: "花・季節の絶景", lines: ["福島交通飯坂線", "阿武隈急行"], access: "福島駅発着バス（桜の時期）", note: "桃源郷と呼ばれる花の名所" },
+        { name: "道の駅 猪苗代・会津物産館", theme: "お土産・直売", lines: ["JR磐越西線（会津）", "磐梯東都バス"], access: "猪苗代・会津若松周辺", note: "赤べこ・地酒・会津の郷土土産が揃う" },
+        { name: "あぶくま洞・梁川エリア散策", theme: "寺社仏閣", lines: ["阿武隈急行"], access: "阿武隈急行沿線", note: "ローカル線沿線の歴史散策と名所" }
+      ],
+      "宮城県": [
+        { name: "瑞巌寺・五大堂（松島）", theme: "寺社仏閣", lines: ["JR仙石線", "JR東北本線（仙台）"], access: "松島海岸駅徒歩5分", note: "日本三景・松島の国宝寺院" },
+        { name: "牛たん通り・松島かき小屋", theme: "グルメ", lines: ["JR東北本線（仙台）", "JR仙石線", "仙台市地下鉄"], access: "仙台駅構内・松島海岸駅周辺", note: "名物牛たんと三陸の牡蠣" },
+        { name: "秋保温泉・作並温泉", theme: "温泉", lines: ["JR仙山線", "仙台市地下鉄"], access: "愛子駅・作並駅・仙台駅からバス", note: "仙台の奥座敷" },
+        { name: "松島湾島めぐり遊覧船・西行戻しの松公園", theme: "景色", lines: ["JR仙石線"], access: "松島海岸駅徒歩圏", note: "260余りの島々と海を望む絶景" },
+        { name: "仙台朝市・S-PAL仙台（お土産）", theme: "お土産・直売", lines: ["JR東北本線（仙台）", "仙台市地下鉄"], access: "仙台駅徒歩圏", note: "ずんだ餅・笹かまぼこ・萩の月" },
+        { name: "ニッカウヰスキー宮城峡蒸溜所", theme: "酒蔵・ワイナリー", lines: ["JR仙山線"], access: "作並駅からバス", note: "緑に囲まれた蒸溜所見学とテイスティング" },
+        { name: "仙台城跡（青葉城址）・瑞鳳殿", theme: "レトロ街歩き・歴史散策", lines: ["るーぷる仙台", "仙台市地下鉄"], access: "るーぷる仙台バス停すぐ", note: "伊達政宗公ゆかりの地と市街地一望" },
+        { name: "仙台市博物館・宮城県美術館", theme: "博物館・美術館めぐり", lines: ["仙台市地下鉄", "るーぷる仙台"], access: "国際センター駅・るーぷる仙台沿線", note: "伊達家ゆかりの資料とアート鑑賞" },
+        { name: "仙台空港アクセス線・空港展望デッキ", theme: "鉄道・乗り物体験", lines: ["仙台空港鉄道"], access: "仙台空港駅直結", note: "飛行機の離着陸と空港グルメ" },
+        { name: "大崎八幡宮・鹽竈神社", theme: "寺社仏閣", lines: ["るーぷる仙台", "JR仙石線"], access: "るーぷる仙台・本塩釜駅周辺", note: "国宝の社殿と港町塩竈の古社" },
+        { name: "一目千本桜（船岡城址公園）", theme: "花・季節の絶景", lines: ["JR東北本線（仙台）", "阿武隈急行"], access: "大河原駅・船岡駅・槻木駅", note: "残雪の蔵王と桜並木" },
+        { name: "秋保大滝・磊々峡（らいらいきょう）", theme: "自然・ハイキング", lines: ["JR東北本線（仙台）"], access: "仙台駅からバス（秋保方面）", note: "日本三名瀑のひとつと渓谷" }
       ]
     };
 
@@ -1456,7 +1623,7 @@
     // 第5優先：切符ID順（id 昇順）
     // ==========================================
     function isSpecialDayOrSeasonalTicket(ticket) {
-      return ["seasonal", "weekend_only", "weekend_or_designated", "jr_central_holiday", "weekday_only"].includes(
+      return ["seasonal", "weekend_only", "weekend_or_designated", "jr_central_holiday", "small_travel_holiday", "specific_days", "weekday_only"].includes(
         ticket.dayCondition
       );
     }
@@ -1470,7 +1637,9 @@
         "茨城県": "bg-teal-50 text-teal-800 border-teal-200",
         "栃木県": "bg-orange-50 text-orange-800 border-orange-200",
         "群馬県": "bg-purple-50 text-purple-800 border-purple-200",
-        "山梨県": "bg-indigo-50 text-indigo-800 border-indigo-200"
+        "山梨県": "bg-indigo-50 text-indigo-800 border-indigo-200",
+        "福島県": "bg-rose-50 text-rose-800 border-rose-200",
+        "宮城県": "bg-cyan-50 text-cyan-800 border-cyan-200"
       };
       return map[pref] || "bg-slate-100 text-slate-700 border-slate-200";
     }
@@ -1502,6 +1671,10 @@
             conditionExcludedReason = "選択した日程に利用対象外の日が含まれているため、土休日および年末年始（12/30〜1/3）限定のこの切符は利用できません。";
           } else if (ticket.dayCondition === "weekend_or_designated" && !isHolidayOdekakePassValid(currentFilters.startDate, currentFilters.duration)) {
             conditionExcludedReason = `${ticket.name}は土休日および指定期間（年末年始・GW・夏休み等）に利用できます。`;
+          } else if (ticket.dayCondition === "small_travel_holiday" && !isSmallTravelHolidayPassValid(currentFilters.startDate, currentFilters.duration)) {
+            conditionExcludedReason = "土・休日および指定期間（4/29〜5/5、7/20〜8/31、12/23〜1/7）に利用できます。";
+          } else if (ticket.dayCondition === "specific_days" && schedule.hasWeekday) {
+            conditionExcludedReason = "特定日（毎月第1日曜・元日・鉄道の日など）限定のため、平日を含む日程では利用できません。";
           } else if (ticket.dayCondition === "weekday_only" && schedule.hasWeekendOrHoliday) {
             conditionExcludedReason = "選択した日程に「土日祝」が含まれているため、平日限定のこの切符は利用できません。";
           }
@@ -2011,8 +2184,11 @@
       if (dayCondition === "weekday_only") {
         return `<span class="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold px-2.5 py-0.5 rounded-md">平日限定</span>`;
       }
-      if (dayCondition === "weekend_or_designated" || dayCondition === "jr_central_holiday") {
+      if (dayCondition === "weekend_or_designated" || dayCondition === "jr_central_holiday" || dayCondition === "small_travel_holiday") {
         return `<span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-0.5 rounded-md">土休日・指定期間</span>`;
+      }
+      if (dayCondition === "specific_days") {
+        return `<span class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-0.5 rounded-md">特定日限定</span>`;
       }
       if (dayCondition === "seasonal") {
         return `<span class="bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">期間限定</span>`;
