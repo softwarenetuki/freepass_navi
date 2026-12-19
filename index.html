@@ -5,7 +5,7 @@
 <meta property="og:description" content="旅行初心者〜中級者のためのお得な「フリー切符」検索サイト" />
 <meta property="og:type" content="website" />
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
+</script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -244,7 +244,7 @@
               <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                 Q3. 旅のテーマ・気分は？（複数選択可）
               </label>
-              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">選んだテーマのいずれかに合う切符を表示し、カード内の「行きたい場所」欄にも連動します。</p>
+              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">切符自体は除外せず、各カード内の「行きたい場所」に表示する観光スポットをテーマで絞り込みます。</p>
               <div id="filter-style" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
             </div>
           </div>
@@ -1667,13 +1667,7 @@
           }
         }
 
-        // 4. Q3：旅のテーマ・気分（複数選択時はOR条件で1つ以上一致）
-        if (currentFilters.style.length > 0) {
-          const hasAnySelectedTheme = currentFilters.style.some((theme) => ticket.style.includes(theme));
-          if (!hasAnySelectedTheme) {
-            themeMismatch = true;
-          }
-        }
+        // 4. Q3：旅のテーマ・気分は切符の除外には使わず、「行きたい場所」スポットの絞り込みにのみ使用
 
         return {
           ...ticket,
@@ -1866,7 +1860,7 @@
                       <i class="fa-solid fa-map-location-dot"></i>
                       <span>${activePlannerTicketId === ticket.id ? "行きたい場所の選択を閉じる" : "行きたい場所をピックアップ"}</span>
                     </strong>
-                    <span class="block text-xs opacity-80 mt-0.5">この切符の対象路線で行ける＆Q3のテーマに合う観光スポットを表示・メモ保存できます</span>
+                    <span class="block text-xs opacity-80 mt-0.5">この切符の対象路線で行ける観光スポットを表示（Q3選択時はテーマで絞り込み）・メモ保存できます</span>
                   </span>
                   <span class="text-xl font-bold">${activePlannerTicketId === ticket.id ? "−" : "＋"}</span>
                 </button>
