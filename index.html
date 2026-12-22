@@ -5,7 +5,7 @@
 <meta property="og:description" content="旅行初心者〜中級者のためのお得な「フリー切符」検索サイト" />
 <meta property="og:type" content="website" />
 <!-- Google Tag Manager -->
-</script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -247,6 +247,41 @@
               <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">切符自体は除外せず、各カード内の「行きたい場所」に表示する観光スポットをテーマで絞り込みます。</p>
               <div id="filter-style" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
             </div>
+
+            <!-- 行きたい場所（観光スポット）から検索 -->
+            <div class="border border-slate-200 bg-slate-50/80 rounded-xl p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="spot-search-input" class="block text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-magnifying-glass theme-icon-color"></i>
+                  <span>行きたい場所から切符を探す（任意）</span>
+                </label>
+                <button
+                  type="button"
+                  id="spot-search-clear-btn"
+                  onclick="clearSpotSearch()"
+                  class="hidden text-[11px] font-medium text-slate-500 hover:text-slate-800 underline cursor-pointer shrink-0"
+                >
+                  クリア
+                </button>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">
+                スポット名・エリア・駅名などを入力すると、その場所へ行けるフリー切符に絞り込みます。
+              </p>
+              <div class="relative">
+                <input
+                  type="text"
+                  id="spot-search-input"
+                  list="all-spots-datalist"
+                  oninput="handleSpotSearchInput(this.value)"
+                  placeholder="例：浅草寺、箱根、喜多方ラーメン、松島..."
+                  autocomplete="off"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+                />
+                <datalist id="all-spots-datalist"></datalist>
+              </div>
+              <div id="spot-search-status" class="hidden mt-2 text-[11px] text-slate-700 leading-relaxed"></div>
+              <div id="missing-spots-panel" class="hidden mt-3 pt-3 border-t border-slate-200/80 space-y-2"></div>
+            </div>
           </div>
 
           <!-- アクションバー -->
@@ -459,7 +494,8 @@
       area: [],
       startDate: getTodayDateString(),
       duration: "any",
-      style: []
+      style: [],
+      spotQuery: ""
     };
 
     function getTodayDateString() {
@@ -1456,6 +1492,161 @@
     // ==========================================
     // 6. フィルターUI描画＆操作ハンドラ
     // ==========================================
+    function getAllSpotsList() {
+      const list = [];
+      Object.entries(spotsByPrefecture).forEach(([pref, spots]) => {
+        spots.forEach((spot) => {
+          list.push({ ...spot, pref });
+        });
+      });
+      return list;
+    }
+
+    function populateSpotsDatalist() {
+      const datalist = document.getElementById("all-spots-datalist");
+      if (!datalist) return;
+      datalist.innerHTML = getAllSpotsList()
+        .map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.pref)} / ${escapeHtml(s.theme)}</option>`)
+        .join("");
+    }
+
+    function getMatchingSpotsForQuery(query) {
+      const normalized = (query || "").trim().toLowerCase();
+      if (!normalized) return [];
+      const terms = normalized.split(/[\s　]+/).filter(Boolean);
+      return getAllSpotsList().filter((spot) => {
+        const target = [
+          spot.name,
+          spot.pref,
+          spot.theme,
+          spot.access || "",
+          spot.note || "",
+          ...(spot.lines || [])
+        ].join(" ").toLowerCase();
+        return terms.every((t) => target.includes(t));
+      });
+    }
+
+    function getMatchedSpotsForTicketByQuery(ticket, matchingSpots) {
+      return matchingSpots.filter(
+        (spot) =>
+          ticket.prefectures.includes(spot.pref) &&
+          isSpotReachableByTicket(spot, ticket)
+      );
+    }
+
+    function handleSpotSearchInput(val) {
+      currentFilters.spotQuery = val;
+      runDiagnosis();
+    }
+
+    function clearSpotSearch() {
+      currentFilters.spotQuery = "";
+      const input = document.getElementById("spot-search-input");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      runDiagnosis();
+    }
+
+    function updateSpotSearchUI(matchedSpotCount, matchedTicketCount) {
+      const clearBtn = document.getElementById("spot-search-clear-btn");
+      const statusEl = document.getElementById("spot-search-status");
+      const hasQuery = Boolean((currentFilters.spotQuery || "").trim());
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !hasQuery);
+      }
+      if (!statusEl) return;
+
+      if (!hasQuery) {
+        statusEl.classList.add("hidden");
+        statusEl.innerHTML = "";
+        return;
+      }
+
+      statusEl.classList.remove("hidden");
+      const trimmedQuery = currentFilters.spotQuery.trim();
+      if (matchedSpotCount === 0) {
+        const alreadySaved = isSpotAlreadySaved(trimmedQuery);
+        statusEl.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-2.5">
+            <p class="text-rose-800 font-medium leading-relaxed">
+              <i class="fa-solid fa-circle-info mr-1"></i>「${escapeHtml(trimmedQuery)}」に一致する登録スポットが見つかりませんでした。
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="saveMissingSpotLocal(${JSON.stringify(trimmedQuery)})"
+                class="text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+                  alreadySaved
+                    ? "bg-emerald-600 text-white border-emerald-600"
+                    : "bg-slate-900 text-white border-slate-900 hover:bg-slate-800"
+                }"
+              >
+                <i class="fa-solid ${alreadySaved ? "fa-check" : "fa-bookmark"} mr-1"></i>
+                ${alreadySaved ? "保存済み（もう一度押すと回数+1）" : "追加候補として保存・記録"}
+              </button>
+              <a
+                href="${REQUEST_FORM_URL}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center text-[11px] font-bold px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
+              >
+                <i class="fa-solid fa-paper-plane mr-1 theme-icon-color"></i>
+                管理者に追加リクエスト
+              </a>
+            </div>
+          </div>
+        `;
+      } else {
+        statusEl.innerHTML = `<span class="theme-icon-color font-bold"><i class="fa-solid fa-location-dot mr-1"></i>${matchedSpotCount}件のスポットがヒット</span>（利用可能な切符：<strong class="text-slate-900">${matchedTicketCount}件</strong>）`;
+      }
+      renderMissingSpotsPanel();
+    }
+
+    function renderMissingSpotsPanel() {
+      const panel = document.getElementById("missing-spots-panel");
+      if (!panel) return;
+
+      const list = loadMissingSpots();
+      if (list.length === 0) {
+        panel.classList.add("hidden");
+        panel.innerHTML = "";
+        return;
+      }
+
+      panel.classList.remove("hidden");
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-slate-700">
+            <i class="fa-solid fa-list-check mr-1 theme-icon-color"></i>
+            保存した未登録ワード（${list.length}件）
+          </span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="copyMissingSpotsList()" class="text-[10px] font-bold theme-icon-color hover:underline cursor-pointer">
+              コピー
+            </button>
+            <button type="button" onclick="clearMissingSpots()" class="text-[10px] font-medium text-slate-500 hover:text-slate-800 hover:underline cursor-pointer">
+              全削除
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${list
+            .map(
+              (item) =>
+                `<span class="inline-flex items-center gap-1 bg-white border border-slate-200 text-slate-700 text-[10px] font-medium px-2 py-0.5 rounded-full">
+                  ${escapeHtml(item.query)}
+                  ${item.count > 1 ? `<span class="text-slate-400">×${item.count}</span>` : ""}
+                </span>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
     function renderFilterPills() {
       // Q1: 都道府県
       const areaContainer = document.getElementById("filter-area");
@@ -1562,6 +1753,11 @@
       currentFilters.startDate = getTodayDateString();
       currentFilters.duration = "any";
       currentFilters.style = [];
+      currentFilters.spotQuery = "";
+
+      const spotInput = document.getElementById("spot-search-input");
+      if (spotInput) spotInput.value = "";
+      updateSpotSearchUI(0, 0);
 
       const dateInput = document.getElementById("start-date-input");
       if (dateInput) dateInput.value = currentFilters.startDate;
@@ -1623,6 +1819,8 @@
       const showExcluded = excludedToggle ? excludedToggle.checked : false;
 
       const schedule = analyzeSchedule(currentFilters.startDate, currentFilters.duration);
+      const hasSpotQuery = Boolean((currentFilters.spotQuery || "").trim());
+      const matchingSpots = hasSpotQuery ? getMatchingSpotsForQuery(currentFilters.spotQuery) : [];
 
       const evaluatedTickets = ticketsData.map((ticket) => {
         let areaMismatch = false;
@@ -1669,16 +1867,27 @@
 
         // 4. Q3：旅のテーマ・気分は切符の除外には使わず、「行きたい場所」スポットの絞り込みにのみ使用
 
+        let spotMismatch = false;
+        let matchedSpotsByQuery = [];
+        if (hasSpotQuery) {
+          matchedSpotsByQuery = getMatchedSpotsForTicketByQuery(ticket, matchingSpots);
+          if (matchedSpotsByQuery.length === 0) {
+            spotMismatch = true;
+          }
+        }
+
         return {
           ...ticket,
           areaMismatch,
           themeMismatch,
+          spotMismatch,
+          matchedSpotsByQuery,
           conditionExcludedReason
         };
       });
 
       const filtered = evaluatedTickets.filter((t) => {
-        if (t.areaMismatch || t.themeMismatch) return false;
+        if (t.areaMismatch || t.themeMismatch || t.spotMismatch) return false;
         if (t.conditionExcludedReason && !showExcluded) return false;
         return true;
       });
@@ -1711,6 +1920,7 @@
 
       if (countBtn) countBtn.textContent = filtered.length;
       if (badgeCount) badgeCount.textContent = `${filtered.length}件`;
+      updateSpotSearchUI(matchingSpots.length, filtered.length);
 
       if (filtered.length === 0) {
         container.innerHTML = `
@@ -1792,6 +2002,17 @@
                     ${escapeHtml(ticket.name)}
                   </h4>
                 </div>
+
+                ${
+                  hasSpotQuery && ticket.matchedSpotsByQuery && ticket.matchedSpotsByQuery.length > 0
+                    ? `
+                <div class="mt-2.5 flex items-start gap-2 text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-2 rounded-xl">
+                  <i class="fa-solid fa-location-dot text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong class="text-emerald-950">検索した場所に行けます：</strong>${ticket.matchedSpotsByQuery.map((s) => escapeHtml(s.name)).join("・")}</span>
+                </div>
+                `
+                    : ""
+                }
 
                 <div class="mt-2.5 flex items-start sm:items-center gap-2 text-xs sm:text-sm text-slate-700 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80">
                   <i class="fa-solid fa-train-subway theme-icon-color shrink-0 mt-0.5 sm:mt-0"></i>
@@ -2154,6 +2375,105 @@
     // ==========================================
     // 10. ユーティリティ＆初期化
     // ==========================================
+    // ==========================================
+    // 未登録スポットの保存・通知（GTM / ブラウザ保存 / リクエスト案内）
+    // ==========================================
+    const MISSING_SPOTS_STORAGE_KEY = "pastabi_missing_spots_v1";
+    const REQUEST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdFjHN4Ds-3JG6enXpsb0WAUagEZeE5h0fm_OVKZfxEaz1EeQ/viewform?usp=dialog";
+
+    function loadMissingSpots() {
+      try {
+        const raw = localStorage.getItem(MISSING_SPOTS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMissingSpotLocal(queryText) {
+      const q = (queryText || "").trim();
+      if (!q) return false;
+
+      const list = loadMissingSpots();
+      const existing = list.find((item) => item.query.toLowerCase() === q.toLowerCase());
+      const nowStr = new Date().toISOString();
+
+      if (existing) {
+        existing.count = (existing.count || 1) + 1;
+        existing.lastSearchedAt = nowStr;
+      } else {
+        list.unshift({
+          query: q,
+          count: 1,
+          lastSearchedAt: nowStr
+        });
+      }
+
+      // 最大100件まで保持
+      const trimmed = list.slice(0, 100);
+      try {
+        localStorage.setItem(MISSING_SPOTS_STORAGE_KEY, JSON.stringify(trimmed));
+      } catch (e) {
+        showToast("ブラウザへの保存に失敗しました");
+        return false;
+      }
+
+      // GTM (dataLayer) にもイベント送信（GA4等で集計可能）
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({
+          event: "missing_spot_reported",
+          search_term: q
+        });
+      }
+
+      showToast(`「${q}」を未登録候補として保存しました`);
+      runDiagnosis();
+      return true;
+    }
+
+    function isSpotAlreadySaved(queryText) {
+      const q = (queryText || "").trim().toLowerCase();
+      if (!q) return false;
+      return loadMissingSpots().some((item) => item.query.toLowerCase() === q);
+    }
+
+    function clearMissingSpots() {
+      try {
+        localStorage.removeItem(MISSING_SPOTS_STORAGE_KEY);
+        showToast("保存した未登録スポット一覧をクリアしました");
+        runDiagnosis();
+      } catch (e) {
+        showToast("クリアに失敗しました");
+      }
+    }
+
+    function copyMissingSpotsList() {
+      const list = loadMissingSpots();
+      if (list.length === 0) {
+        showToast("保存されている検索ワードはありません");
+        return;
+      }
+      const text = [
+        "【ぱすたび 未登録スポット検索ログ】",
+        ...list.map((item, i) => `${i + 1}. ${item.query}（${item.count || 1}回）`)
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("未登録リストをコピーしました（メモやスプレッドシートに貼り付けできます）");
+      } catch (e) {
+        showToast("コピーに失敗しました");
+      }
+      document.body.removeChild(textarea);
+    }
+
     function showToast(message) {
       const toast = document.getElementById("toast-message");
       const text = document.getElementById("toast-text");
@@ -2192,7 +2512,9 @@
         dateInput.value = currentFilters.startDate;
       }
       applyColorTheme("ocean");
+      populateSpotsDatalist();
       renderFilterPills();
+      renderMissingSpotsPanel();
       runDiagnosis();
     });
   </script>
