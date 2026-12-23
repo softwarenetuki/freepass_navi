@@ -1,0 +1,94 @@
+[
+  {
+    "id": "enoshima_sea_candle",
+    "name": "江の島シーキャンドル",
+    "prefId": "kanagawa",
+    "themes": [
+      "景色",
+      "絶景"
+    ],
+    "access": [
+      {
+        "lineId": "odakyu_enoshima",
+        "zoneIds": [
+          "fujisawa_enoshima"
+        ]
+      },
+      {
+        "lineId": "enoden",
+        "zoneIds": [
+          "enoden_all"
+        ]
+      }
+    ],
+    "note": "相模湾と富士山を望む展望灯台。片瀬江ノ島駅・江ノ島駅からアクセス可能。"
+  },
+  {
+    "id": "kugenuma_beach",
+    "name": "鵠沼海岸（藤沢〜片瀬江ノ島の間）",
+    "prefId": "kanagawa",
+    "themes": [
+      "景色",
+      "海"
+    ],
+    "access": [
+      {
+        "lineId": "odakyu_enoshima",
+        "zoneIds": [
+          "fujisawa_enoshima"
+        ]
+      }
+    ],
+    "note": "途中駅（鵠沼海岸駅）にあるため、fujisawa_enoshima のゾーンで一致します。"
+  },
+  {
+    "id": "kakuda_space_tower",
+    "name": "角田スペースタワー・コスモハウス",
+    "prefId": "miyagi",
+    "themes": [
+      "科学",
+      "歴史"
+    ],
+    "access": [
+      {
+        "lineId": "abukuma",
+        "zoneIds": [
+          "kakuda"
+        ]
+      }
+    ],
+    "note": "阿武隈急行（槻木〜角田）の区間内にあるスポット。"
+  },
+  {
+    "id": "fukushima_hanamiyama",
+    "name": "花見山・福島駅周辺エリア（誤爆テスト用）",
+    "prefId": "fukushima",
+    "themes": [
+      "自然"
+    ],
+    "access": [
+      {
+        "lineId": "abukuma",
+        "zoneIds": [
+          "fukushima"
+        ]
+      }
+    ],
+    "note": "同じ阿武隈急行沿線でも、zoneIdが異なるため仙台まるごとパスでは弾かれます。"
+  },
+  {
+    "id": "kegon_falls",
+    "name": "華厳の滝",
+    "prefId": "tochigi",
+    "themes": [
+      "自然",
+      "絶景"
+    ],
+    "access": [
+      {
+        "lineId": "tobu_bus_nikko"
+      }
+    ],
+    "note": "東武バス（日光エリア）でアクセス可能。"
+  }
+]
