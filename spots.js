@@ -177,8 +177,37 @@ function handleSpotSearchInput(val) {
   runDiagnosis();
 }
 
+function submitSpotSearch(shouldScroll = true) {
+  const input = document.getElementById("spot-search-input");
+  const val = input ? input.value : currentFilters.spotQuery;
+  currentFilters.spotQuery = val || "";
+
+  if (gtmMissingSpotTimer) {
+    clearTimeout(gtmMissingSpotTimer);
+    gtmMissingSpotTimer = null;
+  }
+
+  runDiagnosis();
+
+  const trimmedQuery = (currentFilters.spotQuery || "").trim();
+  if (trimmedQuery.length >= 2) {
+    const matchingSpots = getMatchingSpotsForQuery(trimmedQuery);
+    if (matchingSpots.length === 0) {
+      pushMissingSpotToDataLayer(trimmedQuery);
+    }
+  }
+
+  if (shouldScroll) {
+    scrollToResults();
+  }
+}
+
 function clearSpotSearch() {
   currentFilters.spotQuery = "";
+  if (gtmMissingSpotTimer) {
+    clearTimeout(gtmMissingSpotTimer);
+    gtmMissingSpotTimer = null;
+  }
   const input = document.getElementById("spot-search-input");
   if (input) {
     input.value = "";
@@ -206,13 +235,8 @@ function updateSpotSearchUI(matchedSpotCount, matchedTicketCount) {
   statusEl.classList.remove("hidden");
   const trimmedQuery = currentFilters.spotQuery.trim();
   if (matchedSpotCount === 0) {
-    scheduleGtmMissingSpotEvent(trimmedQuery);
     statusEl.innerHTML = `<span class="text-rose-700 font-medium"><i class="fa-solid fa-circle-info mr-1"></i>「${escapeHtml(trimmedQuery)}」に一致する登録スポットが見つかりませんでした。別の地名やキーワードでお試しください。</span>`;
   } else {
-    if (gtmMissingSpotTimer) {
-      clearTimeout(gtmMissingSpotTimer);
-      gtmMissingSpotTimer = null;
-    }
     statusEl.innerHTML = `<span class="theme-icon-color font-bold"><i class="fa-solid fa-location-dot mr-1"></i>${matchedSpotCount}件のスポットがヒット</span>（利用可能な切符：<strong class="text-slate-900">${matchedTicketCount}件</strong>）`;
   }
 }
