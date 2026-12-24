@@ -604,10 +604,12 @@ const ticketsData = [
   }
 ];
 
-// カードごとの詳細料金選択状態（ticketId -> { stationIndex, variantId, open }）
+// カードごとの詳細料金選択状態（ticketId -> { stationName, variantId, open, showTable }）
 const fareDetailState = {};
 // カードごとの「行きたい場所」開閉状態（ticketId -> boolean）
 const spotsPanelState = {};
+// カードごとの選択済みスポット名リスト（ticketId -> string[]）
+const selectedSpotsByTicket = {};
 
 // ==========================================
 // 2. フィルター描画・操作
@@ -795,25 +797,17 @@ function runDiagnosis() {
 }
 
 // ==========================================
-// 4. カード描画・詳細料金・券種連動・メモコピー
+// 4. カード描画・詳細料金・券種連動・スポット選択・メモコピー
 // ==========================================
 function ensureFareState(ticket) {
   if (fareDetailState[ticket.id]) return fareDetailState[ticket.id];
 
-  const stations = ticket.fareStations || [];
   const variants = ticket.fareVariants || [];
-  let defaultVariantId = variants[0]?.id || "";
-
-  if (stations.length > 0 && variants.length > 0) {
-    const firstStation = stations[0];
-    const matched = variants.find((v) => Boolean(firstStation.prices?.[v.id]));
-    if (matched) defaultVariantId = matched.id;
-  }
-
   fareDetailState[ticket.id] = {
-    stationIndex: 0,
-    variantId: defaultVariantId,
-    open: false
+    stationName: "",
+    variantId: variants[0]?.id || "",
+    open: false,
+    showTable: false
   };
   return fareDetailState[ticket.id];
 }
@@ -823,10 +817,25 @@ function toggleSpotsPanel(ticketId) {
   runDiagnosis();
 }
 
-function getOfficialSearchUrl(ticket) {
-  if (ticket.fareSource) return ticket.fareSource;
-  const q = encodeURIComponent(`${ticket.name} 料金 公式サイト`);
-  return `https://www.google.com/search?q=${q}`;
+function toggleSpotSelection(ticketId, spotName) {
+  if (!selectedSpotsByTicket[ticketId]) {
+    selectedSpotsByTicket[ticketId] = [];
+  }
+  const list = selectedSpotsByTicket[ticketId];
+  const idx = list.indexOf(spotName);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.push(spotName);
+  }
+  runDiagnosis();
+}
+
+function hasDetailedFareData(ticket) {
+  return (
+    (Array.isArray(ticket.fareStations) && ticket.fareStations.length > 0) ||
+    (Array.isArray(ticket.fareVariants) && ticket.fareVariants.length > 0)
+  );
 }
 
 function buildFareDetailHtml(ticket) {
@@ -834,151 +843,221 @@ function buildFareDetailHtml(ticket) {
   const stations = Array.isArray(ticket.fareStations) ? ticket.fareStations : [];
   const variants = Array.isArray(ticket.fareVariants) ? ticket.fareVariants : [];
 
-  if (stations.length === 0) {
-    const coveredList = (ticket.coveredLines || []).join("・");
-    return `
-      <div class="space-y-2">
-        <div class="font-bold text-slate-800">料金・利用条件の補足</div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-700 space-y-1">
-          <p><span class="font-semibold text-slate-900">目安：</span>${escapeHtml(ticket.price.replace(/\n/g, " / "))}</p>
-          <p><span class="font-semibold text-slate-900">有効期間：</span>${escapeHtml(ticket.validDurationLabel)}</p>
-          ${coveredList ? `<p><span class="font-semibold text-slate-900">対象路線：</span>${escapeHtml(coveredList)}</p>` : ""}
-          <p class="text-[11px] text-amber-800">※発駅・利用日・運賃改定やキャンペーン期間によって料金や発売状況が変わる場合があります。</p>
-        </div>
-        <div>
-          <a href="${escapeHtml(getOfficialSearchUrl(ticket))}" target="_blank" rel="noopener noreferrer" class="underline theme-icon-color font-semibold">
-            公式サイト・最新案内を検索して確認
-          </a>
-        </div>
-      </div>
-    `;
-  }
+  const activeVariant = variants.find((v) => v.id === state.variantId) || variants[0] || null;
+  const typedName = (state.stationName || "").trim();
+  const matchedStation = typedName
+    ? stations.find(
+        (st) =>
+          st.name === typedName ||
+          st.name.replace(/\s+/g, "").toLowerCase() === typedName.replace(/\s+/g, "").toLowerCase()
+      )
+    : null;
+  const activePrice =
+    matchedStation && activeVariant ? matchedStation.prices?.[activeVariant.id] : null;
 
-  const station = stations[state.stationIndex] || stations[0];
-  const availableVariants = variants.filter((v) => Boolean(station.prices?.[v.id]));
-  const variantList = availableVariants.length > 0 ? availableVariants : variants;
-  const activeVariant =
-    variantList.find((v) => v.id === state.variantId) || variantList[0] || null;
-  const activePrice = activeVariant ? station.prices?.[activeVariant.id] : null;
-
-  const stationOptions = stations
-    .map((st, idx) => `<option value="${idx}" ${idx === state.stationIndex ? "selected" : ""}>${escapeHtml(st.name)}</option>`)
-    .join("");
-
-  const quickStationButtons = stations.length > 1
+  // 2カラムの券種選択カード
+  const variantCardsHtml = variants.length
     ? `
-      <div class="flex flex-wrap gap-1.5">
-        ${stations.slice(0, 6).map((st, idx) => {
-          const active = idx === state.stationIndex;
-          return `
-            <button
-              type="button"
-              onclick="selectFareStation(${ticket.id}, ${idx})"
-              class="text-[11px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
-                active ? "pill-selected" : "pill-unselected"
-              }"
-            >
-              ${escapeHtml(st.name)}発
-            </button>
-          `;
-        }).join("")}
+      <div>
+        <div class="text-sm font-bold text-slate-900">券種を選択</div>
+        <p class="text-xs text-slate-500 mt-0.5 mb-3">料金だけでなく、利用できる範囲・特典も確認して選びましょう。</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${variants
+            .map((v) => {
+              const isSelected = activeVariant && v.id === activeVariant.id;
+              return `
+                <button
+                  type="button"
+                  onclick="selectFareVariant(${ticket.id}, '${escapeHtml(v.id)}')"
+                  class="text-left rounded-xl p-3 border transition-all cursor-pointer ${
+                    isSelected
+                      ? "bg-sky-50 border-sky-300 ring-1 ring-sky-200"
+                      : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                  }"
+                >
+                  <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(v.name)}</div>
+                  <div class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">${escapeHtml(v.summary || "")}</div>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
       </div>
     `
     : "";
 
-  const variantButtons = variantList
-    .map((v) => {
-      const isSelected = activeVariant && v.id === activeVariant.id;
-      return `
-        <button
-          type="button"
-          onclick="selectFareVariant(${ticket.id}, '${escapeHtml(v.id)}')"
-          class="px-2.5 py-1 rounded-full text-[11px] border transition-all cursor-pointer ${
-            isSelected ? "pill-selected" : "pill-unselected"
-          }"
-        >
-          ${escapeHtml(v.name)}
-        </button>
-      `;
-    })
-    .join("");
-
-  const priceSummaryHtml = activePrice
-    ? `<div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2">
-         <div>
-           <div class="text-[11px] text-slate-500">${escapeHtml(station.name)}発 / ${escapeHtml(activeVariant.name)}</div>
-           <div class="text-sm font-bold text-slate-900">
-             大人 ${activePrice.adult.toLocaleString()}円 ／ 小児 ${activePrice.child.toLocaleString()}円
-           </div>
-         </div>
-         <div class="text-[11px] text-slate-600">${escapeHtml(activeVariant.summary || "")}</div>
-       </div>`
-    : `<div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-600">
-         選択した発駅ではこの券種の設定がありません。別の券種または発駅をお選びください。
-       </div>`;
-
-  const variantDetailHtml = activeVariant
-    ? `<div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1.5">
-         ${activeVariant.area ? `<p><span class="font-semibold text-slate-900">対象区間：</span>${escapeHtml(activeVariant.area)}</p>` : ""}
-         ${
-           Array.isArray(activeVariant.benefits) && activeVariant.benefits.length > 0
-             ? `<div>
-                  <div class="font-semibold text-slate-900 mb-0.5">主な特典・含まれるもの：</div>
-                  <ul class="list-disc list-inside text-slate-700 space-y-0.5">
-                    ${activeVariant.benefits.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
-                  </ul>
-                </div>`
-             : ""
-         }
-       </div>`
+  // 選択中の券種の内容ボックス
+  const variantContentHtml = activeVariant
+    ? `
+      <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-3.5 space-y-2 text-xs">
+        <div class="text-sm font-bold text-slate-900">${escapeHtml(activeVariant.name)}の内容</div>
+        ${
+          activeVariant.area
+            ? `<div>
+                 <div class="font-bold text-slate-600 mb-0.5">利用できるエリア・区間</div>
+                 <p class="text-slate-700 leading-relaxed">${escapeHtml(activeVariant.area)}</p>
+               </div>`
+            : ""
+        }
+        ${
+          Array.isArray(activeVariant.benefits) && activeVariant.benefits.length > 0
+            ? `<div>
+                 <div class="font-bold text-slate-600 mb-0.5">特典・含まれるサービス</div>
+                 <ul class="list-disc list-inside text-slate-700 space-y-0.5">
+                   ${activeVariant.benefits.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+                 </ul>
+               </div>`
+            : ""
+        }
+      </div>
+    `
     : "";
 
-  const allVariantOverviewHtml =
-    variants.length > 1
-      ? `<details class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">
-           <summary class="cursor-pointer font-semibold text-slate-800">全券種（${variants.length}種類）の区間・特典を比較</summary>
-           <div class="mt-2 space-y-2 text-[11px] text-slate-700">
-             ${variants
-               .map(
-                 (v) => `
-               <div class="border-t border-slate-200 pt-1.5 first:border-t-0 first:pt-0">
-                 <div class="font-bold text-slate-900">${escapeHtml(v.name)}</div>
-                 ${v.summary ? `<div class="text-slate-600">${escapeHtml(v.summary)}</div>` : ""}
-                 ${v.area ? `<div>区間：${escapeHtml(v.area)}</div>` : ""}
-               </div>
-             `
-               )
-               .join("")}
-           </div>
-         </details>`
+  // 発駅入力の候補リスト
+  const datalistId = `fare-stations-list-${ticket.id}`;
+  const datalistOptions = stations
+    .map((st) => `<option value="${escapeHtml(st.name)}"></option>`)
+    .join("");
+
+  // 発駅のクイック選択ボタン
+  const quickStationsHtml = stations.length
+    ? `
+      <div class="flex flex-wrap gap-1.5 mt-2">
+        ${stations
+          .map((st) => {
+            const isSelected = matchedStation && matchedStation.name === st.name;
+            return `
+              <button
+                type="button"
+                onclick="selectFareStationName(${ticket.id}, '${escapeHtml(st.name)}')"
+                class="text-[11px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+                  isSelected
+                    ? "pill-selected"
+                    : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"
+                }"
+              >
+                ${escapeHtml(st.name)}
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+    `
+    : "";
+
+  // 料金表示ボックス（未入力・未登録時は破線枠）
+  const fareResultHtml = activePrice
+    ? `
+      <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3.5 text-center space-y-1">
+        <div class="text-xs text-slate-600">${escapeHtml(matchedStation.name)}発 / ${escapeHtml(activeVariant.name)}</div>
+        <div class="text-base sm:text-lg font-bold text-slate-900">
+          大人 <span class="theme-icon-color">${activePrice.adult.toLocaleString()}円</span>
+          <span class="mx-2 text-slate-300">|</span>
+          小児 <span class="theme-icon-color">${activePrice.child.toLocaleString()}円</span>
+        </div>
+      </div>
+    `
+    : `
+      <div class="border border-dashed border-slate-300 bg-slate-50/60 rounded-xl p-3.5 text-xs text-slate-500 leading-relaxed">
+        ${
+          typedName
+            ? `「${escapeHtml(typedName)}」のこの券種の料金データはまだ登録されていません。下の「発駅別料金を一覧で見る」または公式サイトでご確認ください。`
+            : `この発駅・券種の料金データはまだ登録されていません。駅名を入力または候補から選ぶと、ここに大人・小児料金が表示されます。`
+        }
+      </div>
+    `;
+
+  // 発駅別料金一覧テーブル（開閉式）
+  const tableHtml =
+    state.showTable && stations.length > 0
+      ? `
+        <div class="overflow-x-auto border border-slate-200 rounded-xl mt-2">
+          <table class="w-full text-[11px] sm:text-xs text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="px-3 py-2 border-b border-slate-200 font-bold whitespace-nowrap">発駅</th>
+                ${variants
+                  .map(
+                    (v) =>
+                      `<th class="px-3 py-2 border-b border-slate-200 font-bold whitespace-nowrap">${escapeHtml(v.name)}</th>`
+                  )
+                  .join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              ${stations
+                .map(
+                  (st) => `
+                  <tr>
+                    <td class="px-3 py-2 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(st.name)}</td>
+                    ${variants
+                      .map((v) => {
+                        const pr = st.prices?.[v.id];
+                        return `<td class="px-3 py-2 text-slate-700 whitespace-nowrap">${
+                          pr
+                            ? `大人 ${pr.adult.toLocaleString()}円 / 小児 ${pr.child.toLocaleString()}円`
+                            : "設定なし"
+                        }</td>`;
+                      })
+                      .join("")}
+                  </tr>
+                `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      `
       : "";
 
-  const sourceLink = ticket.fareSource
-    ? `<a href="${escapeHtml(ticket.fareSource)}" target="_blank" rel="noopener noreferrer" class="underline theme-icon-color font-semibold">公式料金案内を確認</a>`
+  const sourceLinkHtml = ticket.fareSource
+    ? `<div class="text-xs text-slate-500">
+         料金出典：<a href="${escapeHtml(ticket.fareSource)}" target="_blank" rel="noopener noreferrer" class="underline theme-icon-color font-semibold">公式サイトの料金情報を確認</a>
+       </div>`
     : "";
 
   return `
-    <div class="space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="font-bold text-slate-800">発駅・券種別の詳細料金</span>
-        <label class="flex items-center gap-1.5 text-[11px] text-slate-700">
-          <span>発駅：</span>
-          <select
-            onchange="selectFareStation(${ticket.id}, Number(this.value))"
-            class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-medium text-slate-800"
+    <div class="space-y-4">
+      ${variantCardsHtml}
+      ${variantContentHtml}
+
+      <div class="space-y-2.5 pt-1">
+        <div class="text-sm font-bold text-slate-900">発駅別の料金</div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">料金計算上の発駅</label>
+          <input
+            type="text"
+            list="${datalistId}"
+            value="${escapeHtml(state.stationName)}"
+            oninput="handleFareStationInput(${ticket.id}, this.value)"
+            placeholder="駅名を入力、または候補から選択"
+            class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+          />
+          <datalist id="${datalistId}">${datalistOptions}</datalist>
+          <p class="mt-1.5 text-[11px] text-slate-500 leading-relaxed">
+            発駅は料金を決める項目です。旅行の出発駅と同じである必要はありません。候補にない駅名も入力できます。
+          </p>
+          ${quickStationsHtml}
+        </div>
+
+        <div id="fare-result-${ticket.id}">${fareResultHtml}</div>
+
+        <div>
+          <button
+            type="button"
+            onclick="toggleFareTable(${ticket.id})"
+            class="text-xs font-bold theme-icon-color underline cursor-pointer"
           >
-            ${stationOptions}
-          </select>
-        </label>
-      </div>
-      ${quickStationButtons}
-      ${variantButtons ? `<div class="flex flex-wrap gap-1.5">${variantButtons}</div>` : ""}
-      ${priceSummaryHtml}
-      ${variantDetailHtml}
-      ${allVariantOverviewHtml}
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-500">
-        <span>※利用日や改定により変動する場合があります。</span>
-        ${sourceLink}
+            ${state.showTable ? "発駅別料金の一覧を閉じる" : "発駅別料金を一覧で見る"}
+          </button>
+          ${tableHtml}
+        </div>
+
+        ${sourceLinkHtml}
+
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          ※発駅は販売価格を決めるための条件です。旅行者が実際に乗車を始める駅を指定するものではありません。旅行の出発駅が発駅と異なる場合でも、利用条件を満たせば候補になります。購入前に公式の発売条件をご確認ください。
+        </p>
       </div>
     </div>
   `;
@@ -1009,6 +1088,8 @@ function renderTicketCards(items, matchingSpots) {
     .map(({ ticket, eligibility }) => {
       const state = ensureFareState(ticket);
       const isSpotsOpen = Boolean(spotsPanelState[ticket.id]);
+      const selectedSpots = selectedSpotsByTicket[ticket.id] || [];
+      const hasFareDetail = hasDetailedFareData(ticket);
 
       const prefBadges = ticket.prefectures
         .map(
@@ -1034,11 +1115,6 @@ function renderTicketCards(items, matchingSpots) {
           ? getMatchedSpotsForTicketByQuery(ticket, matchingSpots)
           : getRecommendedSpotsForTicket(ticket);
 
-      const hasFareDetail = Array.isArray(ticket.fareStations) && ticket.fareStations.length > 0;
-      const fareSubText = hasFareDetail
-        ? "発駅を入力・候補から選択して料金を確認できます"
-        : "利用条件・対象路線・公式案内を確認できます";
-
       const priceLinesHtml = String(ticket.price || "")
         .split("\n")
         .filter(Boolean)
@@ -1051,34 +1127,96 @@ function renderTicketCards(items, matchingSpots) {
            </div>`
         : "";
 
-      const detailBoxHtml = state.open
-        ? `<div id="fare-detail-${ticket.id}" class="mt-3 bg-white border border-slate-200 rounded-xl p-3.5 text-left text-xs">${buildFareDetailHtml(ticket)}</div>`
-        : `<div id="fare-detail-${ticket.id}" class="hidden"></div>`;
+      const fareDetailSectionHtml = hasFareDetail
+        ? `
+          <p class="mt-2 text-[11px] text-slate-600">
+            ※発駅・券種・利用条件によって変わる場合があります。詳細を開いて確認できます。
+          </p>
+          <button
+            type="button"
+            onclick="toggleFareDetail(${ticket.id})"
+            class="mt-3.5 w-full bg-white border border-slate-200/90 hover:border-slate-300 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-left shadow-2xs transition-colors cursor-pointer"
+          >
+            <div>
+              <div class="text-sm font-bold theme-icon-color">券種・料金を詳しく確認</div>
+              <div class="text-xs text-slate-500 mt-0.5">発駅を入力・候補から選択して料金を確認できます</div>
+            </div>
+            <i class="fa-solid ${state.open ? "fa-minus" : "fa-plus"} theme-icon-color text-base shrink-0"></i>
+          </button>
+          <div id="fare-detail-${ticket.id}" class="${state.open ? "" : "hidden"} mt-3 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 text-left">
+            ${state.open ? buildFareDetailHtml(ticket) : ""}
+          </div>
+        `
+        : "";
 
-      const spotsContentHtml = isSpotsOpen
-        ? `<div class="mt-3 pt-3 border-t border-sky-200/70 space-y-3">
-             ${
-               spots.length > 0
-                 ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      ${spots
-                        .map(
-                          (s) => `
-                        <div class="bg-white border border-slate-200/90 rounded-xl px-3 py-2 text-xs">
-                          <div class="font-bold text-slate-800">${escapeHtml(s.name)}</div>
-                          <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(s.pref)}・${escapeHtml(s.theme)}</div>
-                        </div>`
-                        )
-                        .join("")}
-                    </div>`
-                 : `<p class="text-xs text-slate-600">該当する登録スポットはありません。</p>`
-             }
-             <div class="flex justify-end">
-               <button type="button" onclick="copyTripMemo(${ticket.id})" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 cursor-pointer">
-                 <i class="fa-regular fa-copy"></i>
-                 <span>この切符の旅メモをコピー</span>
-               </button>
-             </div>
-           </div>`
+      const spotsExpandedHtml = isSpotsOpen
+        ? `
+          <div class="mt-4 pt-3 border-t border-slate-200/80 space-y-3">
+            <div class="text-sm font-bold text-slate-900">
+              テーマに合う周辺スポット（クリックで選択：${selectedSpots.length}件選択中）
+            </div>
+            ${
+              spots.length > 0
+                ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                     ${spots
+                       .map((s) => {
+                         const isSelected = selectedSpots.includes(s.name);
+                         const matchedLines = (s.lines || []).filter((ln) =>
+                           (ticket.coveredLines || []).includes(ln)
+                         );
+                         const safeName = escapeHtml(s.name).replace(/'/g, "&#039;");
+                         return `
+                           <button
+                             type="button"
+                             onclick="toggleSpotSelection(${ticket.id}, '${safeName}')"
+                             class="text-left rounded-2xl p-3.5 border transition-all cursor-pointer flex items-start justify-between gap-2.5 ${
+                               isSelected
+                                 ? "bg-sky-50/70 border-sky-400 ring-1 ring-sky-200"
+                                 : "bg-white border-slate-200 hover:border-slate-300"
+                             }"
+                           >
+                             <div class="min-w-0 flex-1 space-y-2">
+                               <div class="flex flex-wrap items-center gap-1.5">
+                                 <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${escapeHtml(s.pref)}</span>
+                                 <span class="text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded-md">${escapeHtml(s.theme)}</span>
+                                 ${matchedLines
+                                   .map(
+                                     (ln) =>
+                                       `<span class="inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md"><i class="fa-solid fa-train text-[10px]"></i>${escapeHtml(ln)}</span>`
+                                   )
+                                   .join("")}
+                               </div>
+                               <div>
+                                 <div class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(s.name)}</div>
+                                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(s.note || "")}${s.access ? `（${escapeHtml(s.access)}）` : ""}</p>
+                               </div>
+                             </div>
+                             <span class="mt-0.5 w-4 h-4 rounded shrink-0 flex items-center justify-center border ${
+                               isSelected
+                                 ? "bg-sky-600 border-sky-600 text-white"
+                                 : "bg-slate-200 border-slate-300"
+                             }">
+                               ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ""}
+                             </span>
+                           </button>
+                         `;
+                       })
+                       .join("")}
+                   </div>`
+                : `<p class="text-xs text-slate-600">該当する登録スポットはありません。</p>`
+            }
+            <div class="flex justify-end pt-1">
+              <button
+                type="button"
+                onclick="copyTripMemo(${ticket.id})"
+                class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full theme-btn-primary cursor-pointer"
+              >
+                <i class="fa-regular fa-copy"></i>
+                <span>選んだスポットと切符情報をコピー</span>
+              </button>
+            </div>
+          </div>
+        `
         : "";
 
       return `
@@ -1115,24 +1253,7 @@ function renderTicketCards(items, matchingSpots) {
               <div class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed space-y-0.5">
                 ${priceLinesHtml}
               </div>
-              <p class="mt-2 text-[11px] text-slate-600">
-                ※発駅・券種・利用条件によって変わる場合があります。詳細を開いて確認できます。
-              </p>
-
-              <!-- 券種・料金を詳しく確認（開閉ボタン） -->
-              <button
-                type="button"
-                onclick="toggleFareDetail(${ticket.id})"
-                class="mt-3.5 w-full bg-white border border-slate-200/90 hover:border-slate-300 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-left shadow-2xs transition-colors cursor-pointer"
-              >
-                <div>
-                  <div class="text-sm font-bold theme-icon-color">券種・料金を詳しく確認</div>
-                  <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(fareSubText)}</div>
-                </div>
-                <i class="fa-solid ${state.open ? "fa-minus" : "fa-plus"} theme-icon-color text-base shrink-0"></i>
-              </button>
-
-              ${detailBoxHtml}
+              ${fareDetailSectionHtml}
             </div>
 
             <!-- 5. テーマタグ -->
@@ -1159,24 +1280,26 @@ function renderTicketCards(items, matchingSpots) {
             </div>
 
             <!-- 8. 行きたい場所をピックアップ（開閉アコーディオン） -->
-            <div class="theme-soft-box border rounded-xl px-4 py-3">
-              <button
-                type="button"
-                onclick="toggleSpotsPanel(${ticket.id})"
-                class="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
-              >
-                <div>
-                  <div class="text-sm font-bold flex items-center gap-1.5">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                    <span>行きたい場所をピックアップ</span>
+            <div>
+              <div class="theme-soft-box border rounded-xl px-4 py-3">
+                <button
+                  type="button"
+                  onclick="toggleSpotsPanel(${ticket.id})"
+                  class="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
+                >
+                  <div>
+                    <div class="text-sm font-bold flex items-center gap-1.5">
+                      <i class="fa-solid fa-map-location-dot"></i>
+                      <span>${isSpotsOpen ? "行きたい場所の選択を閉じる" : "行きたい場所をピックアップ"}</span>
+                    </div>
+                    <div class="text-xs text-slate-600 mt-0.5 leading-snug">
+                      この切符の対象路線で行ける観光スポットを表示（Q3選択時はテーマで絞り込み）・メモ保存できます
+                    </div>
                   </div>
-                  <div class="text-xs text-slate-600 mt-0.5 leading-snug">
-                    この切符の対象路線で行ける観光スポットを表示（Q3選択時はテーマで絞り込み）・メモ保存できます
-                  </div>
-                </div>
-                <i class="fa-solid ${isSpotsOpen ? "fa-minus" : "fa-plus"} text-base shrink-0"></i>
-              </button>
-              ${spotsContentHtml}
+                  <i class="fa-solid ${isSpotsOpen ? "fa-minus" : "fa-plus"} text-base shrink-0"></i>
+                </button>
+              </div>
+              ${spotsExpandedHtml}
             </div>
           </div>
         </article>
@@ -1198,35 +1321,69 @@ function toggleFareDetail(ticketId) {
   if (!ticket) return;
   const state = ensureFareState(ticket);
   state.open = !state.open;
-
-  const box = document.getElementById(`fare-detail-${ticketId}`);
-  if (!box) return;
-
-  if (!state.open) {
-    box.classList.add("hidden");
-    box.innerHTML = "";
-    runDiagnosis();
-    return;
-  }
-
-  refreshFareDetailBox(ticketId);
   runDiagnosis();
 }
 
-function selectFareStation(ticketId, stationIndex) {
+function toggleFareTable(ticketId) {
   const ticket = ticketsData.find((t) => t.id === ticketId);
-  if (!ticket || !Array.isArray(ticket.fareStations)) return;
+  if (!ticket) return;
   const state = ensureFareState(ticket);
-  state.stationIndex = Math.max(0, Math.min(stationIndex, ticket.fareStations.length - 1));
-  state.open = true;
-
-  const station = ticket.fareStations[state.stationIndex];
-  const variants = ticket.fareVariants || [];
-  if (station && variants.length > 0 && !station.prices?.[state.variantId]) {
-    const fallbackVariant = variants.find((v) => Boolean(station.prices?.[v.id]));
-    if (fallbackVariant) state.variantId = fallbackVariant.id;
-  }
+  state.showTable = !state.showTable;
   refreshFareDetailBox(ticketId);
+}
+
+function selectFareStationName(ticketId, stationName) {
+  const ticket = ticketsData.find((t) => t.id === ticketId);
+  if (!ticket) return;
+  const state = ensureFareState(ticket);
+  state.stationName = stationName;
+  state.open = true;
+  refreshFareDetailBox(ticketId);
+}
+
+function handleFareStationInput(ticketId, value) {
+  const ticket = ticketsData.find((t) => t.id === ticketId);
+  if (!ticket) return;
+  const state = ensureFareState(ticket);
+  state.stationName = value;
+
+  const resultBox = document.getElementById(`fare-result-${ticketId}`);
+  if (!resultBox) return;
+
+  const stations = Array.isArray(ticket.fareStations) ? ticket.fareStations : [];
+  const variants = Array.isArray(ticket.fareVariants) ? ticket.fareVariants : [];
+  const activeVariant = variants.find((v) => v.id === state.variantId) || variants[0] || null;
+  const typedName = (value || "").trim();
+  const matchedStation = typedName
+    ? stations.find(
+        (st) =>
+          st.name === typedName ||
+          st.name.replace(/\s+/g, "").toLowerCase() === typedName.replace(/\s+/g, "").toLowerCase()
+      )
+    : null;
+  const activePrice =
+    matchedStation && activeVariant ? matchedStation.prices?.[activeVariant.id] : null;
+
+  resultBox.innerHTML = activePrice
+    ? `
+      <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3.5 text-center space-y-1">
+        <div class="text-xs text-slate-600">${escapeHtml(matchedStation.name)}発 / ${escapeHtml(activeVariant.name)}</div>
+        <div class="text-base sm:text-lg font-bold text-slate-900">
+          大人 <span class="theme-icon-color">${activePrice.adult.toLocaleString()}円</span>
+          <span class="mx-2 text-slate-300">|</span>
+          小児 <span class="theme-icon-color">${activePrice.child.toLocaleString()}円</span>
+        </div>
+      </div>
+    `
+    : `
+      <div class="border border-dashed border-slate-300 bg-slate-50/60 rounded-xl p-3.5 text-xs text-slate-500 leading-relaxed">
+        ${
+          typedName
+            ? `「${escapeHtml(typedName)}」のこの券種の料金データはまだ登録されていません。下の「発駅別料金を一覧で見る」または公式サイトでご確認ください。`
+            : `この発駅・券種の料金データはまだ登録されていません。駅名を入力または候補から選ぶと、ここに大人・小児料金が表示されます。`
+        }
+      </div>
+    `;
 }
 
 function selectFareVariant(ticketId, variantId) {
@@ -1245,18 +1402,23 @@ function copyTripMemo(ticketId) {
   const state = ensureFareState(ticket);
   const stations = ticket.fareStations || [];
   const variants = ticket.fareVariants || [];
+  const selectedSpots = selectedSpotsByTicket[ticket.id] || [];
   let priceLine = `料金目安：${ticket.price.replace(/\n/g, " / ")}`;
   let extraLines = [];
 
-  if (stations.length > 0) {
-    const station = stations[state.stationIndex] || stations[0];
+  if (stations.length > 0 && state.stationName) {
+    const matchedStation = stations.find((st) => st.name === state.stationName.trim());
     const variant = variants.find((v) => v.id === state.variantId) || variants[0];
-    const p = variant ? station.prices?.[variant.id] : null;
+    const p = matchedStation && variant ? matchedStation.prices?.[variant.id] : null;
     if (p) {
-      priceLine = `選択料金（${station.name}発 / ${variant.name}）：大人${p.adult.toLocaleString()}円／小児${p.child.toLocaleString()}円`;
+      priceLine = `選択料金（${matchedStation.name}発 / ${variant.name}）：大人${p.adult.toLocaleString()}円／小児${p.child.toLocaleString()}円`;
     }
     if (variant?.area) extraLines.push(`対象区間：${variant.area}`);
     if (variant?.benefits?.length) extraLines.push(`特典：${variant.benefits.join("、")}`);
+  }
+
+  if (selectedSpots.length > 0) {
+    extraLines.push(`行きたい場所：${selectedSpots.join("、")}`);
   }
 
   const memo = [
@@ -1269,7 +1431,7 @@ function copyTripMemo(ticketId) {
   ].join("\n");
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(memo).then(() => showToast("旅メモをコピーしました"));
+    navigator.clipboard.writeText(memo).then(() => showToast("選んだスポットと切符情報をコピーしました"));
   } else {
     showToast("クリップボード非対応の環境です");
   }
