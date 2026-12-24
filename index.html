@@ -1,274 +1,241 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="ocean">
 <head>
+<meta property="og:title" content="ぱすたび（関東1都6県＋山梨・福島・宮城対応版）" />
+<meta property="og:description" content="旅行初心者〜中級者のためのお得な「フリー切符」検索サイト" />
+<meta property="og:type" content="website" />
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TK4Q64V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>フリー切符ナビ（ID・ゾーン最適化版）</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    .controls {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-      display: grid;
-      gap: 10px;
-    }
-    .pref-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    button.chip {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    button.chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
-    .meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0;
-    }
-    .badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-    .spots {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-    .spots h3 {
-      margin: 0 0 6px;
-      font-size: 0.9rem;
-    }
-    .spots ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.9rem;
-    }
-    .empty {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  </style>
-<script type="text/javascript" nonce="3e8b618f305d4db08c114bece71" src="//injections.adguard.org?ts=1798039369822&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAwYjJlYzdhMDAzN2Y2NGFkMDAwNjYzNGViY2I2ODg5ZjAxYWZhMGZjMDgxZmNmMjcSCxIHEP_EqILjGBgB%26filename%3Dindex.html%26opi%3D103135050&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-dnt"></script><script type="text/javascript" nonce="3e8b618f305d4db08c114bece71" src="//injections.adguard.org?ts=1798039369822&amp;name=AdGuard%20Extra&amp;ust=Y29udHJpYnV0aW9uLnVzZXJjb250ZW50Lmdvb2dsZS5jb20AEp8CkXGVlfiBy2ux9BBAow.BbUg6WyvyWP38iHXB9ARgw&amp;type=user-script"></script></head>
-<body>
-  <header>
-    <h1>フリー切符ナビ（ID・区間ゾーン対応版）</h1>
+  <title>ぱすたび（関東1都6県＋山梨・福島・宮城対応版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="themes.css" />
+</head>
+<body id="top" class="min-h-screen flex flex-col">
+
+  <!-- 1. ヘッダー（最上部・常時表示固定） -->
+  <header class="theme-header-bg text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-4">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <span class="bg-white/20 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full tracking-wide whitespace-nowrap shrink-0">
+          関東1都6県＋山梨・福島・宮城対応版
+        </span>
+        <span id="active-theme-label" class="text-white/95 text-[10px] sm:text-[11px] font-medium whitespace-nowrap truncate">
+          テーマ：海と空
+        </span>
+      </div>
+
+      <h1 class="text-lg sm:text-2xl font-bold text-white mt-1 sm:mt-1.5 flex items-center gap-2 drop-shadow-xs leading-tight">
+        <i class="fa-solid fa-ticket text-white/95 shrink-0"></i>
+        <span class="truncate">ぱすたび</span>
+      </h1>
+
+      <p class="hidden sm:block text-sm text-white/90 mt-1">
+        旅行初心者〜中級者のための「失敗しないお得切符」診断
+      </p>
+    </div>
   </header>
 
-  <main class="container">
-    <section class="controls">
-      <div>
-        <div class="meta">Q1. 都道府県で絞り込み（複数選択可）</div>
-        <div id="prefButtons" class="pref-buttons"></div>
+  <!-- 2. 配色変更バー（海と空 / 高原と温泉 / 夕焼けローカル線 / 夜汽車と街歩き） -->
+  <div class="bg-white/90 backdrop-blur-xs border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+        <i class="fa-solid fa-palette theme-icon-color"></i>
+        <span>配色変更</span>
+      </span>
+      <div id="theme-switcher-bar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+        <!-- JSで4テーマの切替ボタンを生成 -->
       </div>
-      <div>
-        <div class="meta">Q2. 行きたい場所・テーマ・路線で検索</div>
-        <input id="searchInput" type="text" placeholder="例：江の島、鵠沼、角田、自然、阿武隈急行…" />
+    </div>
+  </div>
+
+  <!-- 3. 更新中お知らせバナー -->
+  <div class="bg-amber-50/95 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 text-xs sm:text-sm text-amber-950">
+      <span class="bg-amber-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 shadow-2xs">更新中</span>
+      <span class="leading-snug">切符情報・料金・発売期間などのデータを随時更新中です。ご利用時は公式サイトの最新情報もあわせてご確認ください。</span>
+    </div>
+  </div>
+
+  <!-- 4. メインコンテンツ -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-7">
+
+    <!-- 通知トースト -->
+    <div id="toast-message" class="hidden fixed bottom-20 right-5 z-50 bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition-all">
+      <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+      <span id="toast-text">更新しました</span>
+    </div>
+
+    <!-- かんたん診断画面（PC2カラム / スマホ1カラム） -->
+    <section id="view-diagnosis" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
+
+      <!-- 左カラム：質問パネル（Q1〜Q3の3問構成） -->
+      <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden lg:sticky lg:top-24">
+        <div class="theme-card-top-bar"></div>
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between pb-3.5 mb-5 border-b border-slate-100">
+            <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2.5">
+              <span class="theme-badge-primary w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shadow-2xs">Q</span>
+              旅の条件を選ぶ
+            </h2>
+            <button type="button" onclick="resetFilters()" class="text-xs font-medium text-slate-500 hover:text-slate-800 underline px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
+              条件をリセット
+            </button>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Q1: 都道府県 -->
+            <div>
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                Q1. 何県へ行きたいですか？（複数選択可）
+              </label>
+              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">複数の県を選べます。未選択の場合は全エリアを対象にします。</p>
+              <div id="filter-area" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+            </div>
+
+            <!-- Q2: フリー切符を使いたい日と日数 -->
+            <div class="theme-soft-box border rounded-xl p-4">
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2.5">
+                Q2. フリー切符を使いたい日と日数は？
+              </label>
+              <div class="space-y-3">
+                <div>
+                  <span class="block text-xs font-medium text-slate-700 mb-1">利用開始日（出発日）</span>
+                  <input type="date" id="start-date-input" onchange="handleDateOrDurationChange()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30" />
+                </div>
+                <div>
+                  <span class="block text-xs font-medium text-slate-700 mb-1.5">フリー切符を使いたい日数</span>
+                  <div id="filter-duration" class="flex flex-wrap gap-1.5"></div>
+                  <p class="mt-2 text-[11px] leading-relaxed text-slate-600">
+                    ※2泊3日の旅行のうち、1日だけ使う場合は「1日だけ」を選んでください（1〜2日間有効の切符は「1日だけ」「連続2日間」のどちらでも表示されます）。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q3: テーマ（11テーマ複数選択OR・行きたい場所候補と連動） -->
+            <div>
+              <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                Q3. 旅のテーマ・気分は？（複数選択可）
+              </label>
+              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">切符自体は除外せず、各カード内の「行きたい場所」に表示する観光スポットをテーマで絞り込みます。</p>
+              <div id="filter-style" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+            </div>
+
+            <!-- 行きたい場所（観光スポット）から検索 -->
+            <div class="border border-slate-200 bg-slate-50/80 rounded-xl p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="spot-search-input" class="block text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-magnifying-glass theme-icon-color"></i>
+                  <span>行きたい場所から切符を探す（任意）</span>
+                </label>
+                <button
+                  type="button"
+                  id="spot-search-clear-btn"
+                  onclick="clearSpotSearch()"
+                  class="hidden text-[11px] font-medium text-slate-500 hover:text-slate-800 underline cursor-pointer shrink-0"
+                >
+                  クリア
+                </button>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-500 mb-2.5">
+                スポット名・エリア・駅名などを入力すると、その場所へ行けるフリー切符に絞り込みます。
+              </p>
+              <div class="relative">
+                <input
+                  type="text"
+                  id="spot-search-input"
+                  list="all-spots-datalist"
+                  oninput="handleSpotSearchInput(this.value)"
+                  placeholder="例：浅草寺、箱根、喜多方ラーメン、松島..."
+                  autocomplete="off"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/30"
+                />
+                <datalist id="all-spots-datalist"></datalist>
+              </div>
+              <div id="spot-search-status" class="hidden mt-2 text-[11px] text-slate-700 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- アクションバー -->
+          <div class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="show-excluded-toggle" onchange="runDiagnosis()" class="rounded text-sky-600 focus:ring-sky-500 w-4 h-4" />
+              <span>日程・日数条件に合わない切符も参考表示する</span>
+            </label>
+            <button type="button" onclick="scrollToResults()" class="w-full theme-btn-primary active:scale-[0.99] font-bold text-sm px-5 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+              <span>診断結果を見る（<span id="result-count-btn">24</span>件）</span>
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右カラム：診断結果一覧エリア -->
+      <div id="results-section" class="lg:col-span-7 space-y-4">
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl border border-slate-200/90 px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span>おすすめのフリー切符</span>
+            <span id="result-badge-count" class="theme-badge-primary text-xs font-bold px-3 py-0.5 rounded-full shadow-2xs">24件</span>
+          </h3>
+        </div>
+
+        <div id="ticket-cards-container" class="space-y-5">
+          <!-- JSで動的生成 -->
+        </div>
       </div>
     </section>
-
-    <section id="results"></section>
   </main>
 
-  <script>
-    let MASTERS = null;
-    let TICKETS = [];
-    let SPOTS = [];
-    const selectedPrefs = new Set();
+  <!-- ページ上部へ戻るフローティングボタン -->
+  <button
+    type="button"
+    id="scroll-top-floating-btn"
+    onclick="scrollToTop()"
+    aria-label="サイトの一番上へ移動"
+    class="hidden fixed bottom-5 right-5 z-40 theme-btn-primary text-xs sm:text-sm font-bold px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 cursor-pointer"
+  >
+    <i class="fa-solid fa-arrow-up text-xs"></i>
+    <span>上へ戻る</span>
+  </button>
 
-    // 切符と観光スポットの到達判定（路線ID + 一部区間のzoneIds）
-    function isSpotReachableByTicket(spot, ticket) {
-      if (!ticket.prefIds.includes(spot.prefId)) return false;
+  <!-- フッター -->
+  <footer class="bg-white/95 border-t border-slate-200 py-7 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 space-y-2.5">
+      <div>
+        <button
+          type="button"
+          onclick="scrollToTop()"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-up theme-icon-color"></i>
+          <span>ページの一番上へ戻る</span>
+        </button>
+      </div>
+      <p>※記載の料金・条件は目安です。期間限定発売や発駅による料金変動があるため、購入前には各鉄道会社の公式サイトをご確認ください。</p>
+      <p class="text-slate-600">
+        情報の誤りや掲載内容の修正依頼はこちら：
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdFjHN4Ds-3JG6enXpsb0WAUagEZeE5h0fm_OVKZfxEaz1EeQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="theme-icon-color font-semibold underline hover:opacity-80">
+          お問い合わせフォームを開く
+        </a>
+      </p>
+      <p class="text-slate-400">ぱすたび</p>
+    </div>
+  </footer>
 
-      return spot.access.some((acc) => {
-        const cov = ticket.lineCoverage.find((c) => c.lineId === acc.lineId);
-        if (!cov) return false;
-
-        // 1. 全線対象なら無条件でOK
-        if (cov.all) return true;
-
-        // 2. 一部区間の場合：zoneIdsが共通していればOK
-        if (Array.isArray(cov.zoneIds) && Array.isArray(acc.zoneIds)) {
-          return acc.zoneIds.some((z) => cov.zoneIds.includes(z));
-        }
-
-        // 3. zoneIds未設定の一部区間は誤爆防止のため弾く
-        return false;
-      });
-    }
-
-    function formatLineLabel(cov) {
-      const name = MASTERS.lines[cov.lineId] || cov.lineId;
-      return cov.all ? name : `${name}（${cov.range || "一部区間"}）`;
-    }
-
-    function renderPrefButtons() {
-      const wrap = document.getElementById("prefButtons");
-      wrap.innerHTML = "";
-      Object.entries(MASTERS.prefectures).forEach(([id, label]) => {
-        const btn = document.createElement("button");
-        btn.className = "chip" + (selectedPrefs.has(id) ? " active" : "");
-        btn.textContent = label;
-        btn.addEventListener("click", () => {
-          if (selectedPrefs.has(id)) selectedPrefs.delete(id);
-          else selectedPrefs.add(id);
-          renderPrefButtons();
-          renderResults();
-        });
-        wrap.appendChild(btn);
-      });
-    }
-
-    function renderResults() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const wrap = document.getElementById("results");
-
-      const filtered = TICKETS.filter((ticket) => {
-        // 都道府県フィルタ（選んだ県をすべて含む切符）
-        const prefOk = [...selectedPrefs].every((p) => ticket.prefIds.includes(p));
-        if (!prefOk) return false;
-
-        if (!q) return true;
-
-        const ticketText = [
-          ticket.name,
-          ticket.note || "",
-          ...ticket.prefIds.map((id) => MASTERS.prefectures[id] || ""),
-          ...ticket.lineCoverage.map(formatLineLabel)
-        ].join(" ").toLowerCase();
-
-        if (ticketText.includes(q)) return true;
-
-        // 行ける観光スポット名・テーマでも逆引きヒット
-        const reachableSpots = SPOTS.filter((s) => isSpotReachableByTicket(s, ticket));
-        return reachableSpots.some((s) =>
-          [s.name, s.note || "", ...(s.themes || [])].join(" ").toLowerCase().includes(q)
-        );
-      });
-
-      if (filtered.length === 0) {
-        wrap.innerHTML = '<p class="empty">条件に合う切符が見つかりませんでした。</p>';
-        return;
-      }
-
-      wrap.innerHTML = filtered.map((ticket) => {
-        const spots = SPOTS.filter((s) => isSpotReachableByTicket(s, ticket));
-        const prefText = ticket.prefIds.map((id) => MASTERS.prefectures[id] || id).join(" / ");
-        const badges = ticket.lineCoverage
-          .map((cov) => `<span class="badge">${formatLineLabel(cov)}</span>`)
-          .join("");
-        const spotHtml = spots.length
-          ? `<ul>${spots.map((s) => `<li><strong>${s.name}</strong>（${s.themes.join("・")}）</li>`).join("")}</ul>`
-          : `<p class="empty">該当するスポットはまだ登録されていません。</p>`;
-
-        return `
-          <article class="card">
-            <h2>${ticket.name}</h2>
-            <div class="meta">エリア：${prefText} ｜ 価格目安：${ticket.price}</div>
-            <div class="badges">${badges}</div>
-            <p style="margin:6px 0; font-size:0.9rem;">${ticket.note}</p>
-            <div class="spots">
-              <h3>この切符で行けるスポット（${spots.length}件）</h3>
-              ${spotHtml}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    async function init() {
-      const [mastersRes, ticketsRes, spotsRes] = await Promise.all([
-        fetch("./data/masters.json"),
-        fetch("./data/tickets.json"),
-        fetch("./data/spots.json")
-      ]);
-      MASTERS = await mastersRes.json();
-      TICKETS = await ticketsRes.json();
-      SPOTS = await spotsRes.json();
-
-      renderPrefButtons();
-      renderResults();
-      document.getElementById("searchInput").addEventListener("input", renderResults);
-    }
-
-    init().catch((err) => {
-      document.getElementById("results").innerHTML =
-        '<p class="empty">JSONの読み込みに失敗しました。ローカルサーバー（Live Serverなど）経由で開いてください。</p>';
-      console.error(err);
-    });
-  </script>
+  <script src="masters.js"></script>
+  <script src="spots.js"></script>
+  <script src="tickets.js"></script>
 </body>
 </html>

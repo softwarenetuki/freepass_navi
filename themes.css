@@ -1,0 +1,64 @@
+/* ==========================================
+   ぱすたび 配色テーマ定義（4色・v1.28コントラスト調整版）
+   ========================================== */
+
+:root,
+[data-theme="ocean"] {
+  --theme-bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+  --theme-surface: #ffffff;
+  --theme-border: #bae6fd;
+  --theme-text: #1e293b;
+  --theme-muted: #475569;
+  --theme-primary: #0284c7;
+  --theme-primary-hover: #0369a1;
+  --theme-soft: #e0f2fe;
+  --theme-soft-text: #075985;
+  --theme-gradient-from: #0284c7;
+  --theme-gradient-via: #2563eb;
+  --theme-gradient-to: #4f46e5;
+}
+
+[data-theme="highland"] {
+  --theme-bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f8fafc 100%);
+  --theme-surface: #ffffff;
+  --theme-border: #a7f3d0;
+  --theme-text: #1e293b;
+  --theme-muted: #475569;
+  --theme-primary: #059669;
+  --theme-primary-hover: #047857;
+  --theme-soft: #d1fae5;
+  --theme-soft-text: #065f46;
+  --theme-gradient-from: #059669;
+  --theme-gradient-via: #0d9488;
+  --theme-gradient-to: #0284c7;
+}
+
+[data-theme="sunset"] {
+  --theme-bg-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fffbeb 100%);
+  --theme-surface: #ffffff;
+  --theme-border: #fed7aa;
+  --theme-text: #1e293b;
+  --theme-muted: #475569;
+  --theme-primary: #ea580c;
+  --theme-primary-hover: #c2410c;
+  --theme-soft: #ffedd5;
+  --theme-soft-text: #9a3412;
+  --theme-gradient-from: #ea580c;
+  --theme-gradient-via: #e11d48;
+  --theme-gradient-to: #d97706;
+}
+
+[data-theme="night"] {
+  --theme-bg-gradient: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f1f5f9 100%);
+  --theme-surface: #ffffff;
+  --theme-border: #c7d2fe;
+  --theme-text: #1e293b;
+  --theme-muted: #475569;
+  --theme-primary: #4f46e5;
+  --theme-primary-hover: #3730a3;
+  --theme-soft: #e0e7ff;
+  --theme-soft-text: #3730a3;
+  --theme-gradient-from: #312e81;
+  --theme-gradient-via: #4f46e5;
+  --theme-gradient-to: #6d28d9;
+}
