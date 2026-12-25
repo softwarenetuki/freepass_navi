@@ -70,7 +70,7 @@ function renderThemeSwitcher() {
 // 2. フィルター選択肢・現在の状態（Q1〜Q3の3問構成）
 // ==========================================
 const filterOptions = {
-  area: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県", "山梨県", "福島県", "宮城県"],
+  area: ["東京都", "神奈川県", "千葉県", "埼玉県", "茨城県", "栃木県", "群馬県", "山梨県", "福島県", "宮城県", "岩手県"],
   duration: [
     { value: "any", label: "指定なし" },
     { value: "1", label: "1日だけ" },
@@ -406,3 +406,5 @@ window.addEventListener("scroll", () => {
     btn.classList.add("hidden");
   }
 });
+
+
