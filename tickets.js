@@ -1849,6 +1849,213 @@ const ticketsData = [
       "catchcopy": "宮古駅周辺から浄土ヶ浜・港エリアを身軽に散策",
       "good_point": "海辺の景勝地と海鮮グルメ・立ち寄りスポットを1日でまとめやすいです。",
       "caution": "対象系統や運賃改定の有無を事前にご確認ください。"
+    },
+    {
+      "id": 39,
+      "name": "小さな旅ホリデー・パス",
+      "railways": "JR東日本（山形・宮城・福島・岩手エリアの普通・快速自由席・BRT）",
+      "coveredLines": [
+        "JR奥羽本線（山形線）",
+        "JR仙山線",
+        "JR陸羽西線",
+        "JR東北本線",
+        "JR仙石線"
+      ],
+      "prefectures": [
+        "山形県",
+        "宮城県",
+        "福島県",
+        "岩手県"
+      ],
+      "dayCondition": "weekend_only",
+      "validDurationLabel": "1日間有効",
+      "durationSortValue": 1,
+      "style": [
+        "寺社仏閣",
+        "温泉",
+        "景色",
+        "自然・ハイキング",
+        "グルメ"
+      ],
+      "level": "超初心者向け",
+      "price": "エリアにより変動（別途料金で新幹線・特急も利用可・公式案内要確認）",
+      "catchcopy": "山寺・山形から仙台エリアまで1日で広く巡れる定番ホリデーパス",
+      "good_point": "土・休日や特定日の1日旅行で使いやすく、山形県内の移動と仙台方面の行き来を1枚でカバーできる。",
+      "caution": "東北新幹線は利用不可。山形新幹線（福島〜新庄間）は別途特急券を購入すれば乗車可能。発売額・利用期間は公式案内要確認。",
+      "fareSource": "",
+      "scheduleRules": [
+        {
+          "type": "weekday_holiday",
+          "days": [
+            "土",
+            "日",
+            "祝"
+          ]
+        }
+      ],
+      "scheduleNote": "主に土・休日および設定日のみ利用可能。最新の発売額・エリア境界は公式案内を確認してください。"
+    },
+    {
+      "id": 40,
+      "name": "あきたホリデーパス",
+      "railways": "JR東日本（秋田県内指定区間）・秋田内陸縦貫鉄道（全線）・由利高原鉄道（全線）",
+      "coveredLines": [
+        "JR奥羽本線",
+        "JR羽越本線",
+        "JR田沢湖線",
+        "JR男鹿線",
+        "JR五能線",
+        "JR花輪線",
+        "秋田内陸縦貫鉄道",
+        "由利高原鉄道"
+      ],
+      "prefectures": [
+        "秋田県"
+      ],
+      "dayCondition": "seasonal",
+      "validDurationLabel": "1日間有効",
+      "durationSortValue": 1,
+      "style": [
+        "レトロ街歩き・歴史散策",
+        "温泉",
+        "景色",
+        "自然・ハイキング"
+      ],
+      "level": "超初心者向け",
+      "price": "大人2,870円 / 小児1,430円",
+      "catchcopy": "角館・男鹿・秋田内陸線まで1日乗り放題の冬限定フリーパス",
+      "good_point": "JR線だけでなく秋田内陸縦貫鉄道・由利高原鉄道の全線にも乗れるため、秋田県内の周遊性が非常に高い。紙のきっぷとTOHOKU MaaSのデジタル版あり。",
+      "caution": "2026年11月1日〜2027年2月23日の土・休日（および12月23日〜1月7日は毎日）限定。新幹線・急行もりよし・リゾートしらかみは別途料金が必要。",
+      "fareSource": "",
+      "fareVariants": [
+        {
+          "id": "standard",
+          "name": "通常（紙・デジタル）",
+          "summary": "1日間有効",
+          "area": "秋田県内JR指定区間・秋田内陸縦貫鉄道全線・由利高原鉄道全線",
+          "benefits": []
+        }
+      ],
+      "fareStations": [
+        {
+          "name": "フリーエリア内",
+          "prices": {
+            "standard": {
+              "adult": 2870,
+              "child": 1430
+            }
+          }
+        }
+      ],
+      "scheduleRules": [
+        {
+          "type": "period",
+          "start": "11-01",
+          "end": "02-23",
+          "yearEndNewYear": true
+        },
+        {
+          "type": "weekday_holiday",
+          "days": [
+            "土",
+            "日",
+            "祝"
+          ]
+        },
+        {
+          "type": "exception_range",
+          "mode": "include",
+          "start": "12-23",
+          "end": "01-07"
+        }
+      ],
+      "scheduleNote": "2026年11月1日〜2027年2月23日の土・休日、および2026年12月23日〜2027年1月7日は毎日利用可。"
+    },
+    {
+      "id": 41,
+      "name": "旅せよ平日！JR東日本たびキュン♥早割パス（キュン♥パス）",
+      "railways": "JR東日本全線（新幹線・特急含む）・対象第三セクター線",
+      "coveredLines": [
+        "JR奥羽本線（山形線）",
+        "JR奥羽本線",
+        "JR仙山線",
+        "JR田沢湖線",
+        "JR羽越本線",
+        "JR男鹿線"
+      ],
+      "prefectures": [
+        "山形県",
+        "秋田県",
+        "宮城県",
+        "福島県",
+        "岩手県"
+      ],
+      "dayCondition": "seasonal",
+      "validDurationLabel": "1日間・2日間有効",
+      "durationSortValue": 1,
+      "style": [
+        "温泉",
+        "景色",
+        "グルメ",
+        "寺社仏閣",
+        "レトロ街歩き・歴史散策"
+      ],
+      "level": "慣れてきた人向け",
+      "price": "1日間：大人10,000円\n2日間：大人18,000円",
+      "catchcopy": "平日の山形・秋田へ新幹線で一気に飛べる早割フリーパス",
+      "good_point": "新幹線・特急列車の自由席（指定回数まで指定席も可）に乗り放題のため、遠方の山形・秋田エリアも日帰り・1泊で効率よく巡れる。",
+      "caution": "期間限定（例：2月中旬〜3月中旬の平日など）で早割購入期限あり。小児用設定の有無や対象路線・購入条件は年度ごとに公式案内を確認すること。",
+      "fareSource": "",
+      "fareVariants": [
+        {
+          "id": "1day",
+          "name": "1日間用",
+          "summary": "平日1日間有効",
+          "area": "JR東日本全線・対象三セク",
+          "benefits": []
+        },
+        {
+          "id": "2day",
+          "name": "2日間用",
+          "summary": "連続する平日2日間有効",
+          "area": "JR東日本全線・対象三セク",
+          "benefits": []
+        }
+      ],
+      "fareStations": [
+        {
+          "name": "JR東日本全線",
+          "prices": {
+            "1day": {
+              "adult": 10000,
+              "child": 10000
+            },
+            "2day": {
+              "adult": 18000,
+              "child": 18000
+            }
+          }
+        }
+      ],
+      "scheduleRules": [
+        {
+          "type": "period",
+          "start": "02-12",
+          "end": "03-12",
+          "yearEndNewYear": false
+        },
+        {
+          "type": "weekday_holiday",
+          "days": [
+            "月",
+            "火",
+            "水",
+            "木",
+            "金"
+          ]
+        }
+      ],
+      "scheduleNote": "平日限定・早割購入必須。設定期間は年度により変動するため公式案内を要確認。"
     }
   ];
 
