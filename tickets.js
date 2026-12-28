@@ -15,16 +15,16 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "24時間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
-        "グルメ",
         "お土産・直売",
+        "グルメ",
         "レトロ街歩き・歴史散策",
-        "博物館・美術館めぐり"
+        "博物館・美術館めぐり",
+        "寺社仏閣"
       ],
       "level": "超初心者向け",
-      "price": "大人 700円 小児 350円",
+      "price": "大人 700円 小児 350円（24時間）",
       "catchcopy": "4回乗れば元が取れる都内観光の最強パス",
       "good_point": "券売機やQRコードですぐ買えて、使用開始から24時間使えるので1泊2日にも便利。",
       "caution": "都営地下鉄（大江戸線・浅草線など）やJR山手線には乗れません。"
@@ -46,21 +46,22 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
-        "グルメ",
-        "景色",
         "お土産・直売",
+        "グルメ",
         "レトロ街歩き・歴史散策",
-        "花・季節の絶景",
-        "博物館・美術館めぐり"
+        "博物館・美術館めぐり",
+        "寺社仏閣",
+        "景色",
+        "花・季節の絶景"
       ],
       "level": "超初心者向け",
       "price": "大人 1,720円 小児 860円",
       "catchcopy": "路線図が読めなくても安心！23区内の電車・地下鉄・バスが全部乗れる",
       "good_point": "JRも地下鉄も都バスも網羅。乗り換え検索で出てきた路線にそのまま乗れるので改札で迷いません。",
-      "caution": "1日あたり5〜6回以上乗り降りしないと元が取りにくい少し高めな価格設定。"
+      "caution": "1日あたり5〜6回以上乗り降りしないと元が取りにくい少し高めな価格設定。",
+      "fareSource": "https://www.kotsu.metro.tokyo.jp/pickup_information/tokyo_free.html"
     },
     {
       "id": 3,
@@ -91,22 +92,23 @@ const ticketsData = [
       ],
       "dayCondition": "weekend_only",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
         "グルメ",
-        "景色",
-        "酒蔵・ワイナリー",
-        "鉄道・乗り物体験",
         "レトロ街歩き・歴史散策",
+        "寺社仏閣",
+        "景色",
         "自然・ハイキング",
-        "花・季節の絶景"
+        "花・季節の絶景",
+        "酒蔵・ワイナリー",
+        "鉄道・乗り物体験"
       ],
       "level": "慣れてきた人向け",
       "price": "大人 2,850円 小児 1,420円",
       "catchcopy": "手持ちのSuicaがそのまま関東広域パスに変身",
       "good_point": "モバイルSuicaや券売機で手持ちのSuicaに搭載可能。鎌倉・高尾山・川越・成田など少し遠くへ行くならこれ。",
-      "caution": "土日祝・長期休み限定。平日には使えず、新幹線も乗れません。"
+      "caution": "土日祝・長期休み限定。平日には使えず、新幹線も乗れません。",
+      "fareSource": "https://www.jreast.co.jp/tickets/info.aspx?GoodsCd=2682"
     },
     {
       "id": 4,
@@ -121,29 +123,25 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
-        "グルメ",
-        "景色",
         "お土産・直売",
-        "鉄道・乗り物体験",
+        "グルメ",
         "レトロ街歩き・歴史散策",
-        "花・季節の絶景"
+        "寺社仏閣",
+        "景色",
+        "花・季節の絶景",
+        "鉄道・乗り物体験"
       ],
       "level": "超初心者向け",
-      "price": "発駅により変動\n例：新宿発 大人1,640円 小児430円\n  町田発 大人1,180円 小児430円",
+      "price": "通常のフリーパス / 新宿発：大人1640円 小児430円\n通常のフリーパス / 新百合ヶ丘発：大人1,330円 小児430円\n通常のフリーパス / 小田急多摩センター発：大人1,490円 小児430円\n通常のフリーパス / 町田発：大人1180円 小児430円\n通常のフリーパス / 大和発：大人1,040円 小児430円",
       "fareVariants": [
         {
           "id": "standard",
           "name": "通常のフリーパス",
-          "summary": "小田急線の往復と江ノ電・小田急線フリー区間を利用",
-          "area": "小田急線（発駅〜藤沢駅の往復）＋小田急線（藤沢〜片瀬江ノ島）＋江ノ電全線",
-          "benefits": [
-            "江ノ電全線が乗り降り自由",
-            "小田急線の藤沢〜片瀬江ノ島間が乗り降り自由",
-            "沿線施設などの優待あり"
-          ]
+          "summary": "",
+          "area": "",
+          "benefits": []
         }
       ],
       "fareStations": [
@@ -157,6 +155,24 @@ const ticketsData = [
           }
         },
         {
+          "name": "新百合ヶ丘",
+          "prices": {
+            "standard": {
+              "adult": 1330,
+              "child": 430
+            }
+          }
+        },
+        {
+          "name": "小田急多摩センター",
+          "prices": {
+            "standard": {
+              "adult": 1490,
+              "child": 430
+            }
+          }
+        },
+        {
           "name": "町田",
           "prices": {
             "standard": {
@@ -164,9 +180,18 @@ const ticketsData = [
               "child": 430
             }
           }
+        },
+        {
+          "name": "大和",
+          "prices": {
+            "standard": {
+              "adult": 1040,
+              "child": 430
+            }
+          }
         }
       ],
-      "fareSource": "https://enokama.jp/feature/4419/",
+      "fareSource": "https://www.odakyu-freepass.jp/enokama/buy.html",
       "catchcopy": "初めての鎌倉・江ノ島ならこれ1枚で完結",
       "good_point": "小田急線の往復＋江ノ電全線乗り放題がセット。スマホ（EMot）でも買えて、沿線施設の割引特典も豊富。",
       "caution": "特急ロマンスカーに乗る場合は、別途特急券の購入が必要です。"
@@ -1542,18 +1567,36 @@ const ticketsData = [
       ],
       "dayCondition": "specific_days",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "seasonBadgeText": "特定日限定（第1日曜・元日・鉄道の日など）",
       "style": [
-        "鉄道・乗り物体験",
+        "レトロ街歩き・歴史散策",
         "花・季節の絶景",
-        "レトロ街歩き・歴史散策"
+        "鉄道・乗り物体験"
       ],
       "level": "慣れてきた人向け",
-      "price": "大人 600円 小児 300円",
+      "price": "大人600円 小児300円",
       "catchcopy": "福島〜宮城を結ぶローカル線「阿武急」の特定日フリー券",
       "good_point": "ワンコイン台でローカル線の旅を楽しめる企画乗車券。桜シーズンや沿線散策と好相性。",
-      "caution": "毎日利用できる切符ではありません。設定日（毎月第1日曜・元日・鉄道の日等）を事前確認してください。"
+      "caution": "毎日利用できる切符ではありません。設定日（毎月第1日曜・元日・鉄道の日等）を事前確認してください。",
+      "scheduleRules": [
+        {
+          "type": "recurring_date",
+          "mode": "nth_weekday",
+          "value": "第1日曜日"
+        },
+        {
+          "type": "recurring_date",
+          "mode": "annual_date",
+          "value": "1/1"
+        },
+        {
+          "type": "recurring_date",
+          "mode": "annual_date",
+          "value": "10/14"
+        }
+      ],
+      "scheduleNote": "毎月第1日曜日、元日、鉄道の日の年14回発売されるフリー切符。"
     },
     {
       "id": 28,
@@ -1573,22 +1616,22 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "2日間有効",
-      "durationSortValue": 2,
+      "durationSortValue": 2.0,
       "style": [
-        "寺社仏閣",
-        "グルメ",
-        "温泉",
-        "景色",
         "お土産・直売",
-        "酒蔵・ワイナリー",
-        "鉄道・乗り物体験",
+        "グルメ",
         "レトロ街歩き・歴史散策",
+        "博物館・美術館めぐり",
+        "寺社仏閣",
+        "景色",
+        "温泉",
         "自然・ハイキング",
         "花・季節の絶景",
-        "博物館・美術館めぐり"
+        "酒蔵・ワイナリー",
+        "鉄道・乗り物体験"
       ],
       "level": "超初心者向け",
-      "price": "大人 2,930円 小児 1,470円",
+      "price": "大人2,930円 小児1,470円",
       "catchcopy": "仙台市内＋松島＋秋保・作並＋仙台空港まで2日間網羅",
       "good_point": "JR・地下鉄・空港アクセス線・観光バスまで1枚でカバーでき、初めての宮城旅行でもルートを組みやすいです。",
       "caution": "デジタル版は購入から使用開始操作までの期限条件があるため、事前に注意事項をご確認ください。"
@@ -1605,18 +1648,19 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "グルメ",
         "お土産・直売",
-        "博物館・美術館めぐり",
-        "レトロ街歩き・歴史散策"
+        "グルメ",
+        "レトロ街歩き・歴史散策",
+        "博物館・美術館めぐり"
       ],
       "level": "超初心者向け",
-      "price": "全日用：大人 840円 小児 420円\n土日祝・年末年始用：大人 620円 小児 310円",
+      "price": "全日用：大人840円 小児420円\n土・日・休日用：大人620円 小児310円",
       "catchcopy": "仙台市内のグルメ・美術館・街歩きを地下鉄でテンポ良く周遊",
       "good_point": "土日祝・年末年始用の割引設定があり、仙台駅周辺のショッピングや国際センター・博物館めぐりに便利。",
-      "caution": "JR線や「るーぷる仙台」バスには乗車できません。"
+      "caution": "JR線や「るーぷる仙台」バスには乗車できません。",
+      "fareSource": "https://www.kotsu.city.sendai.jp/waribiki/"
     },
     {
       "id": 30,
@@ -1630,17 +1674,18 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
         "レトロ街歩き・歴史散策",
-        "博物館・美術館めぐり"
+        "博物館・美術館めぐり",
+        "寺社仏閣"
       ],
       "level": "超初心者向け",
-      "price": "大人 700円 小児 350円（※改定案内・資料表記差あり要確認）",
+      "price": "るーぷる仙台一日乗車券：大人700円 小児350円\nるーぷる仙台・地下鉄共通一日乗車券：大人1000円 小児500円",
       "catchcopy": "瑞鳳殿・仙台城跡・大崎八幡宮をぐるっと回る観光バス券",
-      "good_point": "乗り換えに迷いやすい仙台の歴史スポットを循環バスで効率よく巡れます。",
-      "caution": "運賃改定の案内と資料で表記差が確認されているため、購入前に最新の公式案内をご確認ください。"
+      "good_point": "乗り換えに迷いやすい仙台の歴史スポットを循環バスで効率よく巡れます。3～4回乗れば元が取れます。",
+      "caution": "運賃改定の案内と資料で表記差が確認されているため、購入前に最新の公式案内をご確認ください。",
+      "fareSource": "https://loople-sendai.jp/about/"
     },
     {
       "id": 31,
@@ -1655,18 +1700,804 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
-        "グルメ",
         "お土産・直売",
-        "レトロ街歩き・歴史散策"
+        "グルメ",
+        "レトロ街歩き・歴史散策",
+        "寺社仏閣"
       ],
       "level": "超初心者向け",
-      "price": "発駅により変動（公式案内要確認）",
+      "price": "大人：1660～2070円　小人：860～1060円",
       "catchcopy": "蔵造りの町並みや菓子屋横丁を歩く川越散策向け",
       "good_point": "歴史ある街並みと食べ歩きを1日で組み合わせやすいです。",
-      "caution": "対象路線・発売窓口・最新料金は公式サイトで事前にご確認ください。"
+      "caution": "対象路線・発売窓口・最新料金は公式サイトで事前にご確認ください。",
+      "fareVariants": [
+        {
+          "id": "standard",
+          "name": "東横線",
+          "summary": "",
+          "area": "",
+          "benefits": []
+        }
+      ],
+      "fareStations": [
+        {
+          "name": "代官山",
+          "prices": {
+            "standard": {
+              "adult": 1660,
+              "child": 860
+            }
+          }
+        },
+        {
+          "name": "中目黒",
+          "prices": {
+            "standard": {
+              "adult": 1660,
+              "child": 860
+            }
+          }
+        },
+        {
+          "name": "祐天寺",
+          "prices": {
+            "standard": {
+              "adult": 1720,
+              "child": 890
+            }
+          }
+        },
+        {
+          "name": "学芸大学",
+          "prices": {
+            "standard": {
+              "adult": 1720,
+              "child": 890
+            }
+          }
+        },
+        {
+          "name": "都立大学",
+          "prices": {
+            "standard": {
+              "adult": 1720,
+              "child": 890
+            }
+          }
+        },
+        {
+          "name": "自由が丘",
+          "prices": {
+            "standard": {
+              "adult": 1720,
+              "child": 890
+            }
+          }
+        },
+        {
+          "name": "田園都市",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "多摩川",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "新丸子",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "武蔵小杉",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "元住吉",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "日吉",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "綱島",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "大倉山",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "菊名",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "妙蓮寺",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "白楽",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "東白楽",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "反町",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "横浜",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "目黒",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "不動前",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "武蔵小山",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "西小山",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "洗足",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "大岡山",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "奥沢",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "大井町",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "下神明",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "戸越公園",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "中延",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "荏原町",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "旗の台",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "北千束",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "緑が丘",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "九品仏",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "尾山台",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "等々力",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "上野毛",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "二子玉川",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "溝の口",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "池尻大橋",
+          "prices": {
+            "standard": {
+              "adult": 1660,
+              "child": 860
+            }
+          }
+        },
+        {
+          "name": "三軒茶屋",
+          "prices": {
+            "standard": {
+              "adult": 1720,
+              "child": 890
+            }
+          }
+        },
+        {
+          "name": "駒沢大学",
+          "prices": {
+            "standard": {
+              "adult": 1720,
+              "child": 890
+            }
+          }
+        },
+        {
+          "name": "桜新町",
+          "prices": {
+            "standard": {
+              "adult": 1720,
+              "child": 890
+            }
+          }
+        },
+        {
+          "name": "用賀",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "二子新地",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "高津",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "梶が谷",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "宮崎台",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "宮前平",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "鷲沼",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "たまプラーザ",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "あざみ野",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "江田",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "市が尾",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "藤が丘",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "青葉台",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "田奈",
+          "prices": {
+            "standard": {
+              "adult": 1920,
+              "child": 990
+            }
+          }
+        },
+        {
+          "name": "長津田",
+          "prices": {
+            "standard": {
+              "adult": 1990,
+              "child": 1020
+            }
+          }
+        },
+        {
+          "name": "つくし野",
+          "prices": {
+            "standard": {
+              "adult": 1990,
+              "child": 1020
+            }
+          }
+        },
+        {
+          "name": "すずかけ台",
+          "prices": {
+            "standard": {
+              "adult": 1990,
+              "child": 1020
+            }
+          }
+        },
+        {
+          "name": "南町田グランベリーパーク",
+          "prices": {
+            "standard": {
+              "adult": 1990,
+              "child": 1020
+            }
+          }
+        },
+        {
+          "name": "つきみ野",
+          "prices": {
+            "standard": {
+              "adult": 2070,
+              "child": 1060
+            }
+          }
+        },
+        {
+          "name": "中央林間",
+          "prices": {
+            "standard": {
+              "adult": 2070,
+              "child": 1060
+            }
+          }
+        },
+        {
+          "name": "五反田",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "大崎広小路",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "戸越銀座",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "荏原中延",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "長原",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "洗足池",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "石川台",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "雪が谷大塚",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "御嶽山",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "久が原",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "千鳥町",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "池上",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "蓮沼",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "蒲田",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "沼部",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "鵜の木",
+          "prices": {
+            "standard": {
+              "adult": 1810,
+              "child": 930
+            }
+          }
+        },
+        {
+          "name": "下丸子",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "武蔵新田",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "矢口渡",
+          "prices": {
+            "standard": {
+              "adult": 1840,
+              "child": 950
+            }
+          }
+        },
+        {
+          "name": "新綱島",
+          "prices": {
+            "standard": {
+              "adult": 1890,
+              "child": 970
+            }
+          }
+        },
+        {
+          "name": "新横浜",
+          "prices": {
+            "standard": {
+              "adult": 2010,
+              "child": 1020
+            }
+          }
+        }
+      ],
+      "fareSource": "https://www.tokyu.co.jp/railway/ticket/value-ticket/pdf/koedokawagoe_coupon_pricelist.pdf"
     },
     {
       "id": 32,
@@ -1685,21 +2516,22 @@ const ticketsData = [
       ],
       "dayCondition": "weekend_only",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
         "グルメ",
-        "温泉",
-        "景色",
-        "鉄道・乗り物体験",
         "レトロ街歩き・歴史散策",
-        "自然・ハイキング"
+        "寺社仏閣",
+        "景色",
+        "温泉",
+        "自然・ハイキング",
+        "鉄道・乗り物体験"
       ],
       "level": "慣れてきた人向け",
-      "price": "公式案内要確認（土休日・特定期間）",
+      "price": "大人2,630円 小児1,310円",
       "catchcopy": "岩手県内のJR在来線やBRTを休日にまとめて巡れるパス",
       "good_point": "盛岡・花巻・平泉・三陸方面など広い範囲を1日でつなぎやすい構成です。",
-      "caution": "設定期間や対象路線・新幹線利用時の扱いは発売前に公式案内をご確認ください。"
+      "caution": "設定期間や対象路線・新幹線利用時の扱いは発売前に公式案内をご確認ください。",
+      "fareSource": "https://www.jreast.co.jp/tickets/info.aspx?GoodsCd=3005"
     },
     {
       "id": 33,
@@ -1714,22 +2546,49 @@ const ticketsData = [
       ],
       "dayCondition": "seasonal",
       "validDurationLabel": "連続2日間有効・期間限定",
-      "durationSortValue": 2,
+      "durationSortValue": 2.0,
       "style": [
-        "鉄道・乗り物体験",
-        "レトロ街歩き・歴史散策",
+        "お土産・直売",
         "グルメ",
-        "お土産・直売"
+        "レトロ街歩き・歴史散策",
+        "鉄道・乗り物体験"
       ],
       "level": "慣れてきた人向け",
-      "price": "公式案内要確認（設定期間中）",
+      "price": "大人5,500円 小児2,750円",
       "catchcopy": "盛岡から青森方面へ第3セクター線を2日間乗り放題",
       "good_point": "岩手県北部のローカル移動や途中下車を組み合わせやすい企画券です。",
-      "caution": "通年発売ではないため、旅行日の発売・利用期間を必ず事前確認してください。"
+      "caution": "通年発売ではないため、旅行日の発売・利用期間を必ず事前確認してください。",
+      "fareSource": "https://aoimorirailway.com/archives/otoku-ticket/morimori"
     },
     {
       "id": 34,
-      "name": "三陸鉄道 1日フリー乗車券",
+      "name": "三陸鉄道フリー乗車券　全線用",
+      "railways": "三陸鉄道（リアス線・設定区間）",
+      "coveredLines": [
+        "三陸鉄道"
+      ],
+      "prefectures": [
+        "岩手県"
+      ],
+      "dayCondition": "daily",
+      "validDurationLabel": "2日間有効",
+      "durationSortValue": 2.0,
+      "style": [
+        "お土産・直売",
+        "グルメ",
+        "景色",
+        "鉄道・乗り物体験"
+      ],
+      "level": "超初心者向け",
+      "price": "大人6,500円 小児3,250円",
+      "catchcopy": "太平洋を望む三陸の海岸線を気ままに乗り降り",
+      "good_point": "宮古・久慈・釜石方面の絶景路線を途中下車しながら楽しめます。",
+      "caution": "区間指定や設定日・お座敷列車等の別料金条件を確認してください。",
+      "fareSource": "https://www.sanrikutetsudou.com/%E3%81%8A%E5%BE%97%E3%81%8D%E3%81%A3%E3%81%B7%E6%83%85%E5%A0%B1/%E4%BC%81%E7%94%BB%E4%B9%97%E8%BB%8A%E5%88%B8/#a"
+    },
+    {
+      "id": 35,
+      "name": "三陸鉄道 1日フリー乗車券　区間用",
       "railways": "三陸鉄道（リアス線・設定区間）",
       "coveredLines": [
         "三陸鉄道"
@@ -1739,21 +2598,48 @@ const ticketsData = [
       ],
       "dayCondition": "weekend_only",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "景色",
-        "鉄道・乗り物体験",
+        "お土産・直売",
         "グルメ",
-        "お土産・直売"
+        "景色",
+        "鉄道・乗り物体験"
       ],
-      "level": "超初心者向け",
-      "price": "公式案内要確認（区間・券種別）",
+      "level": "慣れてきた人向け",
+      "price": "久慈～宮古：大人2,900円 小児1,450円\n宮古～釜石：大人2,700円 小児1,350円\n釜石～盛：大人1,700円 小児850円",
       "catchcopy": "太平洋を望む三陸の海岸線を気ままに乗り降り",
       "good_point": "宮古・久慈・釜石方面の絶景路線を途中下車しながら楽しめます。",
-      "caution": "区間指定や設定日・お座敷列車等の別料金条件を確認してください。"
+      "caution": "区間指定や設定日・お座敷列車等の別料金条件を確認してください。",
+      "fareSource": "https://www.sanrikutetsudou.com/%E3%81%8A%E5%BE%97%E3%81%8D%E3%81%A3%E3%81%B7%E6%83%85%E5%A0%B1/%E4%BC%81%E7%94%BB%E4%B9%97%E8%BB%8A%E5%88%B8/#a"
     },
     {
-      "id": 35,
+      "id": 43,
+      "name": "三陸鉄道 1日フリー乗車券　中高生用",
+      "railways": "三陸鉄道（リアス線・設定区間）",
+      "coveredLines": [
+        "三陸鉄道"
+      ],
+      "prefectures": [
+        "岩手県"
+      ],
+      "dayCondition": "weekend_only",
+      "validDurationLabel": "1日間有効",
+      "durationSortValue": 1.0,
+      "style": [
+        "お土産・直売",
+        "グルメ",
+        "景色",
+        "鉄道・乗り物体験"
+      ],
+      "level": "超初心者向け",
+      "price": "釜石～宮古：大人1,700円\n釜石～盛：大人1,200円",
+      "catchcopy": "太平洋を望む三陸の海岸線を気ままに乗り降り",
+      "good_point": "宮古・久慈・釜石方面の絶景路線を途中下車しながら楽しめます。",
+      "caution": "区間指定や設定日・お座敷列車等の別料金条件を確認してください。",
+      "fareSource": "https://www.sanrikutetsudou.com/%E3%81%8A%E5%BE%97%E3%81%8D%E3%81%A3%E3%81%B7%E6%83%85%E5%A0%B1/%E4%BC%81%E7%94%BB%E4%B9%97%E8%BB%8A%E5%88%B8/#a"
+    },
+    {
+      "id": 36,
       "name": "盛岡〜北三陸（106バス＋三陸鉄道2DAYS）フリーパス",
       "railways": "岩手県北バス（106急行バス）・三陸鉄道（宮古〜久慈間）",
       "coveredLines": [
@@ -1765,21 +2651,22 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "2日間有効",
-      "durationSortValue": 2,
+      "durationSortValue": 2.0,
       "style": [
-        "景色",
-        "鉄道・乗り物体験",
         "グルメ",
-        "自然・ハイキング"
+        "景色",
+        "自然・ハイキング",
+        "鉄道・乗り物体験"
       ],
       "level": "慣れてきた人向け",
-      "price": "公式案内要確認（デジタルチケット）",
+      "price": "大人6000円（デジタルチケットのみ）",
       "catchcopy": "内陸の盛岡と北三陸の海・鍾乳洞を2日間でつなぐセット券",
       "good_point": "バスと三陸鉄道を組み合わせたルート設計がしやすく、移動の手間を減らせます。",
-      "caution": "デジタル券の購入・利用条件や対象区間を事前にご確認ください。"
+      "caution": "デジタル券の購入・利用条件や対象区間を事前にご確認ください。",
+      "fareSource": "https://www.iwate-kenpokubus.co.jp/archives/5931/"
     },
     {
-      "id": 36,
+      "id": 37,
       "name": "一関×平泉 ワンデー バス パスポート",
       "railways": "岩手県交通（一関〜平泉・厳美渓・猊鼻渓方面）",
       "coveredLines": [
@@ -1790,21 +2677,21 @@ const ticketsData = [
       ],
       "dayCondition": "seasonal",
       "validDurationLabel": "1日間有効・期間限定",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
-        "景色",
+        "グルメ",
         "レトロ街歩き・歴史散策",
-        "グルメ"
+        "寺社仏閣",
+        "景色"
       ],
       "level": "超初心者向け",
-      "price": "目安：大人 1,200円（季節運行・要確認）",
+      "price": "大人1,200円 小児600円",
       "catchcopy": "世界遺産・平泉と渓谷めぐりを路線バスで効率よく周遊",
       "good_point": "本数が限られるエリアでも、バス乗り継ぎの運賃計算を気にせず回れます。",
       "caution": "運行期間・対象系統・改定有無を必ず事前にご確認ください。"
     },
     {
-      "id": 37,
+      "id": 38,
       "name": "平泉町巡回バス「るんるん」一日フリー乗車券",
       "railways": "平泉町巡回バス（るんるん）",
       "coveredLines": [
@@ -1815,19 +2702,19 @@ const ticketsData = [
       ],
       "dayCondition": "weekend_only",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "寺社仏閣",
-        "レトロ街歩き・歴史散策"
+        "レトロ街歩き・歴史散策",
+        "寺社仏閣"
       ],
       "level": "超初心者向け",
-      "price": "公式案内要確認（土休日・夏期設定日）",
+      "price": "大人550円 小児100円",
       "catchcopy": "中尊寺・毛越寺など平泉の史跡をコンパクトに巡る",
-      "good_point": "徒歩だと少し距離がある寺社間を無理なくつなげられます。",
-      "caution": "運行日・ダイヤが限られるため、当日の運行カレンダーを確認してください。"
+      "good_point": "徒歩だと少し距離がある寺社間を無理なくつなげられます。大人の場合は、3回乗るともとが取れる。",
+      "caution": "運行日・ダイヤが限られるため、当日の運行カレンダーを確認してください。大人も子どもも価格が同じのため、子どもはもとが取りにくい。"
     },
     {
-      "id": 38,
+      "id": 39,
       "name": "浄土ヶ浜＆宮古港 1日エリアフリー券",
       "railways": "宮古エリア対象路線バス",
       "coveredLines": [
@@ -1838,20 +2725,21 @@ const ticketsData = [
       ],
       "dayCondition": "daily",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
-        "景色",
+        "お土産・直売",
         "グルメ",
-        "お土産・直売"
+        "景色"
       ],
       "level": "超初心者向け",
-      "price": "公式案内要確認（改定状況要確認）",
+      "price": "浄土ヶ浜線 1日エリアフリー券：大人350円 小児180円\n浄土ヶ浜＆宮古港 1日エリアフリー券：大人500円 小児300円",
       "catchcopy": "宮古駅周辺から浄土ヶ浜・港エリアを身軽に散策",
       "good_point": "海辺の景勝地と海鮮グルメ・立ち寄りスポットを1日でまとめやすいです。",
-      "caution": "対象系統や運賃改定の有無を事前にご確認ください。"
+      "caution": "対象系統や運賃改定の有無を事前にご確認ください。",
+      "fareSource": "https://www.iwate-kenpokubus.co.jp/archives/25250/"
     },
     {
-      "id": 39,
+      "id": 40,
       "name": "小さな旅ホリデー・パス",
       "railways": "JR東日本（山形・宮城・福島・岩手エリアの普通・快速自由席・BRT）",
       "coveredLines": [
@@ -1862,27 +2750,27 @@ const ticketsData = [
         "JR仙石線"
       ],
       "prefectures": [
-        "山形県",
-        "宮城県",
         "福島県",
-        "岩手県"
+        "宮城県",
+        "岩手県",
+        "山形県"
       ],
       "dayCondition": "weekend_only",
       "validDurationLabel": "1日間有効",
-      "durationSortValue": 1,
+      "durationSortValue": 1.0,
       "style": [
+        "グルメ",
         "寺社仏閣",
-        "温泉",
         "景色",
-        "自然・ハイキング",
-        "グルメ"
+        "温泉",
+        "自然・ハイキング"
       ],
       "level": "超初心者向け",
-      "price": "エリアにより変動（別途料金で新幹線・特急も利用可・公式案内要確認）",
+      "price": "大人2,850円 小児1,420円",
       "catchcopy": "山寺・山形から仙台エリアまで1日で広く巡れる定番ホリデーパス",
       "good_point": "土・休日や特定日の1日旅行で使いやすく、山形県内の移動と仙台方面の行き来を1枚でカバーできる。",
       "caution": "東北新幹線は利用不可。山形新幹線（福島〜新庄間）は別途特急券を購入すれば乗車可能。発売額・利用期間は公式案内要確認。",
-      "fareSource": "",
+      "fareSource": "https://www.jreast.co.jp/tickets/info.aspx?GoodsCd=2992",
       "scheduleRules": [
         {
           "type": "weekday_holiday",
@@ -1891,12 +2779,30 @@ const ticketsData = [
             "日",
             "祝"
           ]
+        },
+        {
+          "type": "period",
+          "start": "04-29",
+          "end": "05-05",
+          "yearEndNewYear": false
+        },
+        {
+          "type": "period",
+          "start": "07-20",
+          "end": "08-31",
+          "yearEndNewYear": false
+        },
+        {
+          "type": "period",
+          "start": "12-23",
+          "end": "01-07",
+          "yearEndNewYear": false
         }
       ],
       "scheduleNote": "主に土・休日および設定日のみ利用可能。最新の発売額・エリア境界は公式案内を確認してください。"
     },
     {
-      "id": 40,
+      "id": 41,
       "name": "あきたホリデーパス",
       "railways": "JR東日本（秋田県内指定区間）・秋田内陸縦貫鉄道（全線）・由利高原鉄道（全線）",
       "coveredLines": [
@@ -1972,7 +2878,7 @@ const ticketsData = [
       "scheduleNote": "2026年11月1日〜2027年2月23日の土・休日、および2026年12月23日〜2027年1月7日は毎日利用可。"
     },
     {
-      "id": 41,
+      "id": 42,
       "name": "旅せよ平日！JR東日本たびキュン♥早割パス（キュン♥パス）",
       "railways": "JR東日本全線（新幹線・特急含む）・対象第三セクター線",
       "coveredLines": [
